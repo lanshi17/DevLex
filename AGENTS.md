@@ -46,6 +46,10 @@ when reporting work; a change is done when the gate passes, not when it compiles
   export TMPDIR="$PWD/target/tmp" && mkdir -p "$TMPDIR"
   ```
 
+  Git needs the same fix: with the default `TMPDIR`, `git commit` dies with
+  `unable to create temporary file: Read-only file system`. Export it before any
+  git write.
+
 - `cargo test` runs bin, lib, and doctest stages separately; `cargo test --lib` passes while
   the doctest stage can still fail, so run the plain command.
 - `target/` is gitignored, so a missing `./target/debug/devlex` means the build was skipped,
