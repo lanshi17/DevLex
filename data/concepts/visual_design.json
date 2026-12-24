@@ -1,0 +1,1195 @@
+[
+  {
+    "concept_id": "visual.glassmorphism",
+    "canonical_term": "Glassmorphism",
+    "chinese_term": "玻璃拟态",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": [
+      "Frosted Glass UI",
+      "Translucent Blur Surface",
+      "毛玻璃风格",
+      "亚克力材质效果"
+    ],
+    "slang": [
+      "毛玻璃效果",
+      "半透明高斯模糊背景",
+      "像 macOS/iOS 那种透光磨砂卡片"
+    ],
+    "slang_records": [
+      {"expr": "毛玻璃效果", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A layered visual style characterized by translucent surfaces, background blur (`backdrop-filter: blur()`), subtle light borders, and vivid underlying gradients that create depth and frosted-glass materiality.",
+    "related_terms": ["Visual Minimalism", "Color Harmony", "Visual Hierarchy"],
+    "confusable_terms": ["Neumorphism", "Neobrutalism"],
+    "disambiguation": "Glassmorphism uses translucent blurred layers floating over colorful backgrounds; Neumorphism uses opaque same-color surfaces sculpted with dual soft shadows.",
+    "search_keywords": ["glassmorphism UI Dribbble", "frosted glass backdrop-filter CSS", "translucent glass UI Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.neumorphism",
+    "canonical_term": "Neumorphism",
+    "chinese_term": "新拟态",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": [
+      "Soft UI",
+      "Neo-Skeuomorphism",
+      "柔和凹凸拟态"
+    ],
+    "slang": [
+      "新拟态",
+      "像塑料压出来的柔和凹凸按钮",
+      "和背景同色靠一明一暗阴影浮起来的卡片"
+    ],
+    "slang_records": [
+      {"expr": "像塑料压出来的柔和凹凸按钮", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A tactile visual style where controls share the same matte hue as their background and appear extruded or pressed into the surface using paired opposing light and dark soft shadows.",
+    "related_terms": ["Affordance", "Web Accessibility"],
+    "confusable_terms": ["Glassmorphism", "Skeuomorphism"],
+    "disambiguation": "Neumorphism sculpts minimal monochromatic reliefs with soft shadows (often risking low contrast); Skeuomorphism mimics realistic physical textures; Glassmorphism relies on frosted translucency.",
+    "search_keywords": ["neumorphism soft UI Dribbble", "extruded soft shadow CSS UI"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.neobrutalism",
+    "canonical_term": "Neobrutalism",
+    "chinese_term": "新粗野主义",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": [
+      "Neo-Brutalism",
+      "Brutalist Web Design",
+      "高饱和粗黑边框风"
+    ],
+    "slang": [
+      "新粗野主义",
+      "粗黑描边加硬阴影撞色风",
+      "像 Gumroad/Figma 社区那种反精致硬核海报风"
+    ],
+    "slang_records": [
+      {"expr": "粗黑描边加硬阴影撞色风", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A bold, high-contrast visual style combining thick dark outlines, unblurred hard offset drop shadows, clashing saturated colors, and expressive grotesque typography.",
+    "related_terms": ["Typography", "Color Harmony", "Visual Hierarchy"],
+    "confusable_terms": ["Visual Minimalism", "Glassmorphism"],
+    "disambiguation": "Neobrutalism embraces raw borders, hard shadows, and deliberate visual tension; Visual Minimalism strips away ornament for calm clarity.",
+    "search_keywords": ["neobrutalism web design Awwwards", "neo-brutalist UI Gumroad style", "hard shadow bold outline UI"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.bento_grid",
+    "canonical_term": "Bento Grid",
+    "chinese_term": "便当盒布局",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": [
+      "Bento Box Layout",
+      "Modular Card Grid",
+      "网格卡片拼接布局"
+    ],
+    "slang": [
+      "便当盒布局",
+      "像苹果发布会 PPT 那种大小不一圆角卡片拼盘",
+      "一格一格展示核心卖点的网格"
+    ],
+    "slang_records": [
+      {"expr": "像苹果发布会 PPT 那种大小不一圆角卡片拼盘", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An asymmetric modular grid of rounded rectangular cards of varying spans that organizes product features, metrics, or visuals into scannable self-contained tiles.",
+    "related_terms": ["Visual Hierarchy", "Responsive Design", "Visual Minimalism"],
+    "confusable_terms": ["Masonry Layout", "Card Grid"],
+    "disambiguation": "Bento Grid uses deliberate rectangular spans aligned to a tight outer rectangle (like a lunchbox); Masonry packs variable-height items vertically with staggered edges.",
+    "search_keywords": ["bento grid UI Dribbble", "Apple style bento layout CSS Grid", "bento box landing page Awwwards"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.hierarchy",
+    "canonical_term": "Visual Hierarchy",
+    "chinese_term": "视觉层次",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "Refined Visual Hierarchy",
+      "Poor Visual Hierarchy",
+      "视觉重点",
+      "信息主次层级",
+      "页面视觉层级"
+    ],
+    "slang": [
+      "页面看起来很廉价",
+      "页面看起来很土不够高级",
+      "页面看起来很乱不知道重点在哪里",
+      "页面没有主次一眼抓不住重点",
+      "所有元素都在抢注意力"
+    ],
+    "slang_records": [
+      {"expr": "页面看起来很廉价", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "页面看起来很乱不知道重点在哪里", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Arranging UI elements by size, weight, contrast, color, spacing, and position so users immediately perceive primary actions, secondary details, and reading order without effort.",
+    "related_terms": ["Typography", "Whitespace", "Visual Consistency", "Information Architecture"],
+    "confusable_terms": ["Information Architecture", "Visual Consistency"],
+    "disambiguation": "Visual Hierarchy uses visual weight (size, contrast, spacing) to guide the eye on a screen; Information Architecture structures navigation, taxonomy, and content grouping across the product.",
+    "search_keywords": ["visual hierarchy UI design", "refined visual hierarchy Awwwards", "clean SaaS visual hierarchy Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.whitespace",
+    "canonical_term": "Whitespace / Negative Space",
+    "chinese_term": "留白与呼吸感",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "Whitespace Management",
+      "Generous Whitespace",
+      "Insufficient Whitespace",
+      "Visual Density",
+      "Negative Space",
+      "负空间",
+      "留白管理"
+    ],
+    "slang": [
+      "页面没有呼吸感",
+      "塞得太满喘不过气",
+      "留白不够太挤了",
+      "像苹果官网那样干净通透有呼吸感",
+      "这个页面看起来很土很拥挤"
+    ],
+    "slang_records": [
+      {"expr": "页面没有呼吸感", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "干净通透有呼吸感", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Intentional empty space around and between text, controls, and sections that reduces cognitive density, clarifies grouping (proximity), and gives an interface an airy, high-craft feel.",
+    "related_terms": ["Visual Hierarchy", "Visual Minimalism", "Typography"],
+    "confusable_terms": ["Empty State", "Visual Minimalism"],
+    "disambiguation": "Whitespace is intentional layout spacing around active content; Empty State is a dedicated screen/message shown when a list or dataset contains zero items.",
+    "search_keywords": ["generous whitespace web design", "negative space UI Awwwards", "airy minimal layout Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.typography",
+    "canonical_term": "Typography",
+    "chinese_term": "字体排版",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "Type Scale",
+      "Typography-led Design",
+      "Editorial Typography",
+      "字阶与行高排版",
+      "文字排版系统"
+    ],
+    "slang": [
+      "字体字重行高看着很土不讲究",
+      "靠高级字体和排版撑起整页质感",
+      "像苹果官网那样字号对比克制有高级感",
+      "中英混排间距和行高太难看"
+    ],
+    "slang_records": [
+      {"expr": "靠高级字体和排版撑起整页质感", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The deliberate selection and rhythm of typefaces, type scale, font weights, line height, letter-spacing (tracking), and measure to establish legibility, tone, and visual hierarchy.",
+    "related_terms": ["Visual Hierarchy", "Whitespace / Negative Space", "Visual Minimalism"],
+    "confusable_terms": ["Copywriting", "Visual Hierarchy"],
+    "disambiguation": "Typography governs the visual styling and proportion of text; Copywriting governs the wording and voice of the message itself.",
+    "search_keywords": ["typography-led web design Awwwards", "modular type scale UI", "editorial typography SaaS Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.color_harmony",
+    "canonical_term": "Color Harmony",
+    "chinese_term": "色彩和谐与配色体系",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "Color System",
+      "Palette Restraint",
+      "Neutral + Accent Palette",
+      "配色和谐",
+      "色彩层级"
+    ],
+    "slang": [
+      "配色太花看着廉价",
+      "颜色打架不高级",
+      "用中性灰底配克制的强调色",
+      "暗黑模式对比度看着刺眼"
+    ],
+    "slang_records": [
+      {"expr": "配色太花看着廉价", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Selecting a restrained, purposeful palette (typically neutral surfaces, balanced contrast ratios, semantic status colors, and one disciplined accent) so colors reinforce meaning without visual noise.",
+    "related_terms": ["Design Tokens", "Visual Consistency", "Web Accessibility"],
+    "confusable_terms": ["Branding", "Visual Consistency"],
+    "disambiguation": "Color Harmony focuses on perceptual balance, surface/text contrast, and accent restraint; Visual Consistency spans color plus spacing, radii, icons, and component styles together.",
+    "search_keywords": ["UI color harmony neutral accent", "restrained SaaS color palette Dribbble", "accessible color tokens"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.ui_polish",
+    "canonical_term": "UI Polish / Visual Refinement",
+    "chinese_term": "界面精细打磨",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Visual Craft",
+      "High Visual Fidelity",
+      "Design Engineering Craft",
+      "视觉精细度",
+      "高完成度 UI"
+    ],
+    "slang": [
+      "抠 UI 细节",
+      "把对齐像素圆角边框阴影打磨到位",
+      "消除塑料感和毛刺",
+      "让界面有大厂精致感"
+    ],
+    "slang_records": [
+      {"expr": "抠 UI 细节", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "消除塑料感和毛刺", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Iterative refinement of optical alignment, hairline borders, shadow softness, hover/focus transitions, icon stroke consistency, and edge states that elevates a working UI into high-craft software.",
+    "related_terms": ["Design-to-Code Implementation", "Micro-interactions", "Visual Consistency"],
+    "confusable_terms": ["Design-to-Code Implementation", "Over-Engineering"],
+    "disambiguation": "Design-to-Code implements the layout and features from a spec; UI Polish / Visual Refinement tunes optical balance, states, and motion details until nothing feels rough.",
+    "search_keywords": ["UI polish visual craft", "design engineering details", "high fidelity interface refinement"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.minimalism",
+    "canonical_term": "Visual Minimalism",
+    "chinese_term": "视觉极简主义",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": [
+      "Minimalist UI",
+      "Swiss Minimalism",
+      "Clean Editorial Aesthetic",
+      "极简高级感设计"
+    ],
+    "slang": [
+      "像苹果官网一样的高级干净通透感",
+      "做减法去掉多余边框和装饰",
+      "性冷淡高级风",
+      "干净克制不花哨"
+    ],
+    "slang_records": [
+      {"expr": "像苹果官网一样的高级干净通透感", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "性冷淡高级风", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A disciplined aesthetic that strips away non-essential chrome, borders, and decorative noise so typography, generous whitespace, photography, and subtle motion carry the entire experience.",
+    "related_terms": ["Whitespace / Negative Space", "Typography", "Subtle Motion", "Visual Hierarchy"],
+    "confusable_terms": ["Empty State", "Neobrutalism"],
+    "disambiguation": "Visual Minimalism deliberately removes visual clutter while keeping clarity and affordances intact; removing needed cues causes poor discoverability rather than minimalism.",
+    "search_keywords": ["Apple style minimalist web design Awwwards", "clean editorial minimalist UI Behance", "high-craft minimal SaaS Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.consistency",
+    "canonical_term": "Visual Consistency",
+    "chinese_term": "视觉一致性",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "Design System Consistency",
+      "UI Coherence",
+      "视觉规范统一"
+    ],
+    "slang": [
+      "页面像拼凑出来的风格不统一",
+      "圆角阴影间距各写各的看着很土",
+      "这个页面很廉价像不同人拼的",
+      "按钮图标粗细大小五花八门"
+    ],
+    "slang_records": [
+      {"expr": "页面像拼凑出来的风格不统一", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Applying unified spacing scales, border radii, elevation tokens, icon stroke weights, and interaction behaviors across every screen so the product feels cohesive and trustworthy.",
+    "related_terms": ["Design Tokens", "Visual Hierarchy", "UI Polish / Visual Refinement"],
+    "confusable_terms": ["Visual Hierarchy", "Atomic Design"],
+    "disambiguation": "Visual Consistency ensures components share a unified visual grammar; Visual Hierarchy differentiates importance within a single view.",
+    "search_keywords": ["UI visual consistency design system", "cohesive interface design tokens"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.subtle_motion",
+    "canonical_term": "Subtle Motion",
+    "chinese_term": "克制动效",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": [
+      "Restrained Motion Design",
+      "Choreographed Transitions",
+      "Spring Physics Transitions",
+      "丝滑克制过渡动画"
+    ],
+    "slang": [
+      "苹果那种自然顺滑但不抢戏的过渡动画",
+      "带阻尼感的高级微动效",
+      "不要炫酷浮夸的特效只要丝滑流畅"
+    ],
+    "slang_records": [
+      {"expr": "苹果那种自然顺滑但不抢戏的过渡动画", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Purposeful, low-amplitude transitions and physics-based easing curves that preserve spatial continuity and responsiveness without slowing the user down or feeling flashy.",
+    "related_terms": ["Micro-interactions", "Visual Minimalism", "UI Polish / Visual Refinement"],
+    "confusable_terms": ["Micro-interactions", "Parallax"],
+    "disambiguation": "Subtle Motion describes the aesthetic restraint and timing curves of transitions overall; Micro-interactions are small functional feedback loops tied to specific user actions.",
+    "search_keywords": ["subtle motion UI Awwwards", "spring animation Framer Motion Apple style", "restrained UI transitions Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.dark_mode",
+    "canonical_term": "Dark Mode Elevation",
+    "chinese_term": "暗色模式层级设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": [
+      "Dark UI Surface Hierarchy",
+      "Linear-style Dark UI",
+      "暗黑模式表面层级"
+    ],
+    "slang": [
+      "像 Linear 那种高级暗黑模式",
+      "暗色主题不要纯黑配纯白刺眼",
+      "靠微亮灰阶和细边框区分卡片层次"
+    ],
+    "slang_records": [
+      {"expr": "像 Linear 那种高级暗黑模式", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Structuring dark interfaces using stepped charcoal/slate surface luminance, low-opacity 1px borders, and desaturated accents instead of pure `#000000` backgrounds and heavy drop shadows.",
+    "related_terms": ["Color Harmony", "Design Tokens", "Visual Hierarchy"],
+    "confusable_terms": ["Color Harmony", "Glassmorphism"],
+    "disambiguation": "Dark Mode Elevation specifically solves depth perception on dark surfaces via luminance steps and specular borders rather than dark drop shadows.",
+    "search_keywords": ["Linear dark mode UI design", "dark UI surface elevation tokens", "dark SaaS dashboard Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.low_fidelity_anti",
+    "canonical_term": "Low Visual Fidelity",
+    "chinese_term": "低视觉保真度",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Unpolished UI",
+      "Template-Looking Interface",
+      "视觉廉价感",
+      "粗糙界面"
+    ],
+    "slang": [
+      "页面看起来很廉价",
+      "一眼就是默认组件库套出来的模板",
+      "满满的 AI 生成感/Bootstrap 味",
+      "画面粗糙没质感"
+    ],
+    "slang_records": [
+      {"expr": "一眼就是默认组件库套出来的模板", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "满满的 AI 生成感", "register": "emerging_concept", "source": "Community (2025)", "recorded_at": "2026-12"}
+    ],
+    "definition": "An interface quality gap caused by uncustomized default styles, weak visual hierarchy, inconsistent spacing, harsh contrast, or generic stock aesthetics—usually fixed via Visual Hierarchy, Typography, Whitespace, and Visual Consistency.",
+    "related_terms": ["Visual Hierarchy", "Typography", "Whitespace / Negative Space", "Visual Consistency", "UI Polish / Visual Refinement"],
+    "confusable_terms": ["Wireframe", "Visual Minimalism"],
+    "disambiguation": "A Wireframe is intentionally low-fidelity for early layout exploration; Low Visual Fidelity in production is an unintended lack of craft.",
+    "search_keywords": ["fixing generic UI visual hierarchy", "elevating SaaS visual fidelity", "UI design polish checklist"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.grid_system",
+    "canonical_term": "Grid System",
+    "chinese_term": "栅格系统",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Layout Grid", "12-Column Grid", "Responsive Grid", "栅格布局"],
+    "slang": ["12列栅格定好间距就好排", "栅格没对齐整页看着就乱", "像 Bootstrap 那种一行十二列的网格"],
+    "slang_records": [
+      {"expr": "12列栅格定好间距就好排", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A structured layout framework of columns, gutters, margins, and rows (commonly 12 columns) that aligns content consistently across breakpoints.",
+    "related_terms": ["Spacing Scale", "Alignment", "Visual Rhythm"],
+    "confusable_terms": ["Bento Grid", "Alignment"],
+    "disambiguation": "A Grid System is the invisible column-and-gutter skeleton behind a layout; Bento Grid is a visible mosaic of rounded cards with varying spans.",
+    "search_keywords": ["grid system web design Dribbble", "12 column responsive layout Behance", "CSS grid layout Awwwards"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.spacing_scale",
+    "canonical_term": "Spacing Scale",
+    "chinese_term": "间距标尺",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Spacing Tokens", "4pt/8pt Spacing System", "Space Scale", "间距系统"],
+    "slang": ["间距全凭感觉随手写不统一", "按 4 的倍数出间距最稳", "元素之间忽远忽近看着很怪"],
+    "slang_records": [
+      {"expr": "按 4 的倍数出间距最稳", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A finite, tokenized set of spacing steps (such as 4/8/12/16/24/32/48px) derived from a base unit and applied consistently to padding, gaps, and margins.",
+    "related_terms": ["Whitespace / Negative Space", "Grid System", "Visual Consistency"],
+    "confusable_terms": ["Whitespace / Negative Space", "Layout Density"],
+    "disambiguation": "A Spacing Scale is the discrete token system used to assign distances; Whitespace / Negative Space is the intentional empty area that results and its perceptual effect.",
+    "search_keywords": ["spacing scale design tokens", "4pt 8pt spacing system UI", "consistent padding spacing Dribbble"],
+    "source": ["DevLex Curated", "Material Design Guidelines"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.type_scale",
+    "canonical_term": "Typography Scale",
+    "chinese_term": "字阶系统",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Modular Scale", "Type Hierarchy Scale", "字号阶梯", "字体阶梯"],
+    "slang": ["字号大小随手填的没有阶梯", "标题正文层级拉开就有高级感", "字号间隔太近主次分不清"],
+    "slang_records": [
+      {"expr": "标题正文层级拉开就有高级感", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A predetermined progression of font sizes (often built from a modular ratio or responsive clamp values) paired with matching line heights and weights to create predictable typographic hierarchy.",
+    "related_terms": ["Typography", "Visual Hierarchy", "Spacing Scale"],
+    "confusable_terms": ["Typography", "Visual Hierarchy"],
+    "disambiguation": "A Typography Scale is the specific numeric size/line-height ladder; Typography is the broader discipline of typeface choice, tracking, measure, and setting; Visual Hierarchy is the overall ordering of attention across all elements.",
+    "search_keywords": ["modular type scale UI", "typography scale line height tokens", "responsive clamp font scale Dribbble"],
+    "source": ["DevLex Curated", "Nielsen Norman Group"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.color_contrast",
+    "canonical_term": "Color Contrast",
+    "chinese_term": "色彩对比度",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Contrast Ratio", "WCAG Contrast", "对比度达标", "文字对比度"],
+    "slang": ["灰底灰字看不清对比度不够", "暗黑模式对比度看着刺眼", "浅色文字放浅底上完全读不了"],
+    "slang_records": [
+      {"expr": "灰底灰字看不清对比度不够", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The luminance difference between foreground and background, measured as a WCAG contrast ratio, requiring at least 4.5:1 for normal body text and 3:1 for large text and meaningful UI boundaries.",
+    "related_terms": ["Color Harmony", "Dark Mode Elevation", "Web Accessibility"],
+    "confusable_terms": ["Color Harmony", "Dark Mode Elevation"],
+    "disambiguation": "Color Contrast is a measurable foreground-to-background luminance ratio for legibility; Color Harmony is the perceptual balance and restraint of the whole palette; Dark Mode Elevation is about surface depth in dark themes.",
+    "search_keywords": ["WCAG contrast ratio checker UI", "accessible color contrast Dribbble", "dark mode text contrast design"],
+    "source": ["DevLex Curated", "W3C WCAG 2.2"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.palette",
+    "canonical_term": "Color Palette",
+    "chinese_term": "配色方案",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Color Scheme", "Palette System", "色彩方案", "主题色板"],
+    "slang": ["配色太花看着廉价", "中性灰打底配一个克制的强调色", "色板里颜色太多分不清主次"],
+    "slang_records": [
+      {"expr": "配色太花看着廉价", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A defined set of brand, surface, text, border, accent, and semantic status colors with tonal ramps (50-950) used as the single source of truth for a product's color decisions.",
+    "related_terms": ["Color Harmony", "Design Tokens", "Dark Mode Elevation"],
+    "confusable_terms": ["Color Harmony", "Branding"],
+    "disambiguation": "A Color Palette is the concrete named list of color values and ramps; Color Harmony is the principle of arranging those colors so they feel balanced and legible; Branding extends palette into logo, voice, and identity.",
+    "search_keywords": ["UI color palette design Dribbble", "brand color palette Behance", "neutral accent color system tokens"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.visual_rhythm",
+    "canonical_term": "Visual Rhythm",
+    "chinese_term": "视觉节奏",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Layout Rhythm", "Repetition Cadence", "版式节奏", "页面韵律"],
+    "slang": ["页面一屏接一屏节奏很舒服", "大小模块穿插排得有韵律", "排版忽大忽小没有节奏感"],
+    "slang_records": [
+      {"expr": "大小模块穿插排得有韵律", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The controlled recurrence of spacing, scale, alignment, and repeated visual motifs that guides the eye down a page with a predictable, pleasing cadence.",
+    "related_terms": ["Grid System", "Visual Hierarchy", "Proximity"],
+    "confusable_terms": ["Proximity", "Visual Hierarchy"],
+    "disambiguation": "Visual Rhythm is the felt cadence of repetition and variation across an entire page or scroll; Proximity is the local grouping of related items; Visual Hierarchy is the rank order of importance within a view.",
+    "search_keywords": ["visual rhythm web layout Awwwards", "page rhythm spacing cadence design", "repeating pattern layout Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.alignment",
+    "canonical_term": "Alignment",
+    "chinese_term": "对齐",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Optical Alignment", "Grid Alignment", "对齐规范", "视觉对齐"],
+    "slang": ["边线没对齐看着就难受", "圆角和图标要做视觉对齐不是死对齐", "左对齐右对齐混着用页面就散了"],
+    "slang_records": [
+      {"expr": "圆角和图标要做视觉对齐不是死对齐", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Placing elements along shared horizontal and vertical edges or centers, with optical corrections for shapes, type, and icons, so the layout feels orderly and intentional.",
+    "related_terms": ["Grid System", "Visual Consistency", "Visual Hierarchy"],
+    "confusable_terms": ["Grid System", "Visual Consistency"],
+    "disambiguation": "Alignment is the edge relationship between elements; Grid System is the underlying column structure that makes alignment repeatable; Visual Consistency covers the unified styling of components.",
+    "search_keywords": ["UI alignment optical correction design", "pixel perfect alignment web design", "grid alignment layout Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.proximity",
+    "canonical_term": "Proximity",
+    "chinese_term": "亲密性",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Proximity Grouping", "Gestalt Proximity", "邻近性原则", "分组间距"],
+    "slang": ["相关内容要挨近不相关要拉开", "标签和输入框离太远看着就不像一对", "所有东西等距排开根本看不出分组"],
+    "slang_records": [
+      {"expr": "相关内容要挨近不相关要拉开", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A Gestalt grouping principle stating that elements placed close together are perceived as related, so spacing between sections must be clearly larger than spacing within groups.",
+    "related_terms": ["Spacing Scale", "Visual Hierarchy", "Whitespace / Negative Space"],
+    "confusable_terms": ["Whitespace / Negative Space", "Alignment"],
+    "disambiguation": "Proximity uses relative spacing to signal which items belong together; Whitespace is the broader intentional empty space that can express many things; Alignment orders items along shared edges.",
+    "search_keywords": ["proximity gestalt UI grouping", "form label spacing UX design", "gestalt principles web design Dribbble"],
+    "source": ["DevLex Curated", "Interaction Design Foundation"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.focal_point",
+    "canonical_term": "Focal Point",
+    "chinese_term": "视觉焦点",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Primary Focal Point", "Hero Focus", "视觉中心", "页面焦点"],
+    "slang": ["第一眼不知道看哪里", "整页都是重点等于没有重点", "主视觉要够突出别被装饰抢戏"],
+    "slang_records": [
+      {"expr": "第一眼不知道看哪里", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The single dominant element in a view, established through size, contrast, color saturation, isolation, or motion, that the eye lands on first before exploring supporting content.",
+    "related_terms": ["Visual Hierarchy", "Typography", "Color Contrast"],
+    "confusable_terms": ["Visual Hierarchy", "Card Design"],
+    "disambiguation": "A Focal Point is the one element that captures first attention; Visual Hierarchy is the complete ordered system of primary, secondary, and tertiary emphasis across the screen.",
+    "search_keywords": ["focal point landing page design Awwwards", "hero section visual focus Dribbble", "eye path composition UI"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.layout_density",
+    "canonical_term": "Layout Density",
+    "chinese_term": "布局密度",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Information Density", "Dense Layout", "紧凑布局", "信息密度"],
+    "slang": ["页面塞得太满喘不过气", "后台表格要紧凑但不能挤成一团", "信息密度太高眼睛看花"],
+    "slang_records": [
+      {"expr": "后台表格要紧凑但不能挤成一团", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The amount of content and interactive elements shown per unit of screen area, balanced against whitespace, progressive disclosure, and the audience's scanning task.",
+    "related_terms": ["Whitespace / Negative Space", "Spacing Scale", "Visual Hierarchy"],
+    "confusable_terms": ["Whitespace / Negative Space", "Bento Grid"],
+    "disambiguation": "Layout Density describes how tightly packed a screen is; Whitespace / Negative Space describes the intentional empty area that offsets that density; Bento Grid is a specific modular card layout style.",
+    "search_keywords": ["dashboard layout density UI", "dense data table design Dribbble", "information density SaaS interface"],
+    "source": ["DevLex Curated", "Nielsen Norman Group"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.card_design",
+    "canonical_term": "Card Design",
+    "chinese_term": "卡片设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "component_pattern",
+    "register": "industry_common",
+    "aliases": ["Card UI", "Card Component", "信息卡片", "内容卡片"],
+    "slang": ["卡片堆太多像板砖墙", "圆角阴影内边距配好卡片才高级", "每张卡片样式都不一样很乱"],
+    "slang_records": [
+      {"expr": "圆角阴影内边距配好卡片才高级", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A self-contained surface container for related content and actions, combining consistent padding, border radius, border/elevation treatment, media handling, and hover or focus states.",
+    "related_terms": ["Bento Grid", "Elevation", "Border Radius", "Visual Consistency"],
+    "confusable_terms": ["Bento Grid", "Elevation"],
+    "disambiguation": "Card Design is the reusable component styling for a single content surface; Bento Grid is a page-level arrangement of many differently sized cards; Elevation is the depth token a card may use.",
+    "search_keywords": ["card UI design Dribbble", "card component hover shadow Behance", "SaaS dashboard cards design"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.imagery",
+    "canonical_term": "Imagery",
+    "chinese_term": "视觉图像与摄影方向",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Photography Direction", "Image Art Direction", "图片素材风格", "影像风格"],
+    "slang": ["配图风格不统一整页就廉价", "用真实场景照片比网图库存高级", "图片色调和品牌色要统一"],
+    "slang_records": [
+      {"expr": "图片色调和品牌色要统一", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The art direction of photographs, renders, and product shots defining subject matter, lighting, color grading, crop, aspect ratio, and texture so images support the brand tone consistently.",
+    "related_terms": ["Illustration", "Color Harmony", "Aspect Ratio"],
+    "confusable_terms": ["Illustration", "Iconography"],
+    "disambiguation": "Imagery covers photographic or rendered visual assets; Illustration covers drawn vector or raster artwork; Iconography covers compact symbolic glyphs.",
+    "search_keywords": ["website imagery art direction Awwwards", "product photography hero section Behance", "consistent photo color grading brand"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.iconography",
+    "canonical_term": "Iconography",
+    "chinese_term": "图标体系",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Icon System", "Icon Set", "Icon Library", "图标规范"],
+    "slang": ["图标粗细圆角风格要统一", "线条图标和面性图标别混用", "图标大小视觉重量要对齐"],
+    "slang_records": [
+      {"expr": "图标粗细圆角风格要统一", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A coherent family of icons sharing stroke weight, corner radius, grid size, optical sizing, metaphor style, and filled or outline states across the product.",
+    "related_terms": ["Visual Consistency", "Icon Consistency", "Illustration"],
+    "confusable_terms": ["Illustration", "Logo Design"],
+    "disambiguation": "Iconography is the full system of functional UI symbols; Illustration is expressive narrative artwork; Logo Design creates one distinctive brand mark rather than a reusable functional set.",
+    "search_keywords": ["icon set design Dribbble", "consistent iconography UI system", "outline filled icon library Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.illustration",
+    "canonical_term": "Illustration",
+    "chinese_term": "插画风格",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Custom Illustration", "Spot Illustration", "品牌插画", "矢量插画"],
+    "slang": ["插画风格和 UI 割裂很出戏", "空状态用一张小插画就不那么空", "品牌插画配色要跟界面一致"],
+    "slang_records": [
+      {"expr": "空状态用一张小插画就不那么空", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Purpose-drawn vector or raster artwork (spot illustrations, hero scenes, empty-state visuals) with a consistent palette, line weight, and character style aligned to the product's tone.",
+    "related_terms": ["Imagery", "Iconography", "Color Harmony"],
+    "confusable_terms": ["Imagery", "Iconography"],
+    "disambiguation": "Illustration is custom drawn artwork that adds narrative or personality; Imagery is photographic or rendered media; Iconography is systematic functional symbols.",
+    "search_keywords": ["UI illustration style Dribbble", "empty state illustration Behance", "brand spot illustration vector"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.gradient",
+    "canonical_term": "Gradient",
+    "chinese_term": "渐变",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": ["Gradient Fill", "Linear Gradient", "Mesh Gradient", "渐变色"],
+    "slang": ["渐变色用得好就是高级氛围感", "颜色过渡太脏像十年前的网页", "彩虹渐变看着很廉价"],
+    "slang_records": [
+      {"expr": "渐变色用得好就是高级氛围感", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A smooth transition between two or more colors applied to backgrounds, surfaces, text, or borders, often with duotone or mesh blends to create depth, glow, or brand atmosphere.",
+    "related_terms": ["Color Harmony", "Color Palette", "Glassmorphism"],
+    "confusable_terms": ["Color Harmony", "Shadow Design"],
+    "disambiguation": "Gradient is a specific color-transition technique; Color Harmony is the overall balance of the palette; Shadow Design uses gradients as one tool for soft falloff but is about depth.",
+    "search_keywords": ["mesh gradient UI design Dribbble", "modern gradient landing page Awwwards", "duotone gradient background Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.shadow",
+    "canonical_term": "Shadow Design",
+    "chinese_term": "阴影设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Drop Shadow", "Box Shadow", "Soft Shadow", "投影设计"],
+    "slang": ["阴影太黑太硬像贴纸", "多层柔和阴影才显得自然", "阴影方向乱打光很假"],
+    "slang_records": [
+      {"expr": "多层柔和阴影才显得自然", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Layered, low-opacity, color-matched shadows with controlled offset, blur, and spread that communicate ambient light, depth, and hover or focus state without looking heavy or dirty.",
+    "related_terms": ["Elevation", "Dark Mode Elevation", "Neumorphism"],
+    "confusable_terms": ["Elevation", "Neumorphism"],
+    "disambiguation": "Shadow Design is the optical rendering of cast shadows; Elevation is the semantic z-axis level token that shadows express; Neumorphism uses paired light and dark shadows on same-color surfaces as an entire style.",
+    "search_keywords": ["soft shadow UI design Dribbble", "multi-layer box shadow CSS", "natural drop shadow elevation tokens"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.elevation",
+    "canonical_term": "Elevation",
+    "chinese_term": "层级与海拔",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Elevation Scale", "Surface Elevation", "Z-axis Depth", "层级高度"],
+    "slang": ["弹窗的层级要明显高于卡片", "卡片飞到导航上面靠阴影区分层级", "所有层都在同一平面看不出谁在上"],
+    "slang_records": [
+      {"expr": "弹窗的层级要明显高于卡片", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A semantic scale of surface depth levels (base, raised, overlay, modal) mapped to consistent shadow, border, and background-luminance tokens that signal stacking order and interactivity.",
+    "related_terms": ["Shadow Design", "Dark Mode Elevation", "Design Tokens"],
+    "confusable_terms": ["Shadow Design", "Dark Mode Elevation"],
+    "disambiguation": "Elevation is the semantic stacking system and its tokens; Shadow Design is one visual technique used to render it; Dark Mode Elevation is the dark-theme-specific surface and border strategy.",
+    "search_keywords": ["elevation design tokens UI", "surface z-index depth shadow system", "modal vs card elevation design"],
+    "source": ["DevLex Curated", "Material Design Guidelines"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.blur",
+    "canonical_term": "Blur",
+    "chinese_term": "模糊",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": ["Gaussian Blur", "Background Blur", "Backdrop Blur", "高斯模糊"],
+    "slang": ["背景高斯模糊一加就有高级层次", "毛玻璃就是把背后内容糊掉", "模糊过头看着像没加载完"],
+    "slang_records": [
+      {"expr": "背景高斯模糊一加就有高级层次", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Applying a soft Gaussian or progressive blur to background content, overlays, or decorative blobs to create depth, separate layers, and reduce visual noise behind foreground content.",
+    "related_terms": ["Glassmorphism", "Elevation", "Shadow Design"],
+    "confusable_terms": ["Glassmorphism", "Low Visual Fidelity"],
+    "disambiguation": "Blur is the standalone softness effect; Glassmorphism is a complete style combining blurred backdrops with translucency, borders, and highlights; Low Visual Fidelity is unintended roughness, not intentional blur.",
+    "search_keywords": ["backdrop blur UI design Dribbble", "glassmorphism blur effect CSS", "progressive blur overlay Awwwards"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.border_radius",
+    "canonical_term": "Border Radius",
+    "chinese_term": "圆角",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Corner Radius", "Rounded Corners", "圆角标尺", "圆角规范"],
+    "slang": ["圆角大小每个组件都不一样很乱", "小控件小圆角大卡片大圆角才协调", "全直角太生硬全大圆又太可爱"],
+    "slang_records": [
+      {"expr": "小控件小圆角大卡片大圆角才协调", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A restrained corner-rounding scale (for example 4/8/12/16/full) matched to component size and hierarchy, applied consistently to buttons, inputs, cards, and media.",
+    "related_terms": ["Spacing Scale", "Visual Consistency", "Card Design"],
+    "confusable_terms": ["Spacing Scale", "Card Design"],
+    "disambiguation": "Border Radius is the corner curvature token; Spacing Scale controls distances and padding; Card Design is the whole component container treatment that may include a radius.",
+    "search_keywords": ["border radius scale design system", "rounded corners UI Dribbble", "consistent corner radius web design"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.aspect_ratio",
+    "canonical_term": "Aspect Ratio",
+    "chinese_term": "宽高比",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": ["Aspect Ratio Lock", "Image Ratio", "画面比例", "宽高比例"],
+    "slang": ["图片比例不统一瀑布流就歪七扭八", "视频封面固定 16:9 最稳", "缩略图一张大一尺寸不齐看着乱"],
+    "slang_records": [
+      {"expr": "缩略图一张大一尺寸不齐看着乱", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The proportional relationship between width and height (such as 16:9, 4:3, 1:1, or 3:4) enforced on images, video, and media containers to prevent layout shift and keep grids uniform.",
+    "related_terms": ["Imagery", "Grid System", "Card Design"],
+    "confusable_terms": ["Imagery", "Grid System"],
+    "disambiguation": "Aspect Ratio is the fixed width-to-height proportion of a media frame; Imagery is the art direction and content of the visual itself; Grid System structures the columns holding those frames.",
+    "search_keywords": ["aspect ratio media grid UI", "16:9 image ratio web design", "uniform thumbnail ratio Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.editorial_design",
+    "canonical_term": "Editorial Design",
+    "chinese_term": "编辑式排版设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Editorial Layout", "Magazine Style Web", "杂志式排版", "编辑设计"],
+    "slang": ["像杂志内页那种大标题配网格排版", "图文穿插留白讲究很有质感", "把网页排成一本杂志的感觉"],
+    "slang_records": [
+      {"expr": "像杂志内页那种大标题配网格排版", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A layout approach borrowed from print magazines that combines strong typographic hierarchy, multi-column grids, intentional image placement, generous margins, and restrained ornament to tell a paced visual story.",
+    "related_terms": ["Typography", "Swiss Style", "Visual Minimalism", "Grid System"],
+    "confusable_terms": ["Typography", "Swiss Style"],
+    "disambiguation": "Editorial Design is a whole layout and storytelling style using magazine conventions; Typography is the craft of setting type; Swiss Style is a stricter grid-driven modernist subset.",
+    "search_keywords": ["editorial web design Awwwards", "magazine style layout Behance", "editorial typography landing page Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.brutalism",
+    "canonical_term": "Brutalism",
+    "chinese_term": "粗野主义设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Brutalist Web Design", "Web Brutalism", "粗野主义网页", "野兽派设计"],
+    "slang": ["网页长得像原始 HTML 加系统字体", "故意不修边幅反精致", "没样式反而成了风格"],
+    "slang_records": [
+      {"expr": "网页长得像原始 HTML 加系统字体", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A raw, anti-polish aesthetic exposing default browser styling, system fonts, harsh contrast, plain boxes, and minimal decoration to foreground content and structure over prettiness.",
+    "related_terms": ["Neobrutalism", "Visual Minimalism", "Swiss Style"],
+    "confusable_terms": ["Neobrutalism", "Low Visual Fidelity"],
+    "disambiguation": "Brutalism is intentionally raw and under-styled; Neobrutalism keeps bold thick borders, hard shadows, and saturated color as a polished commercial style; Low Visual Fidelity is accidental roughness.",
+    "search_keywords": ["brutalist web design Awwwards", "raw HTML brutalist site Behance", "web brutalism layout Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.maximalism",
+    "canonical_term": "Visual Maximalism",
+    "chinese_term": "视觉极繁主义",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Maximalist Design", "Maximalism", "极繁风格", "极繁主义"],
+    "slang": ["元素堆得满满当当但乱中有序", "撞色加图案加超大字很有冲击力", "什么都往页面上堆但不显得乱"],
+    "slang_records": [
+      {"expr": "元素堆得满满当当但乱中有序", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A layered, high-density aesthetic that deliberately stacks saturated color, expressive type, patterns, collage, and ornament while keeping grouping and hierarchy controlled enough to remain readable.",
+    "related_terms": ["Neobrutalism", "Visual Rhythm", "Color Palette"],
+    "confusable_terms": ["Neobrutalism", "Low Visual Fidelity"],
+    "disambiguation": "Visual Maximalism intentionally embraces richness, pattern, and density with controlled composition; Neobrutalism is one specific bold-border, hard-shadow style; Low Visual Fidelity is unplanned visual mess.",
+    "search_keywords": ["maximalist web design Awwwards", "bold collage UI Behance", "layered expressive landing page Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.skeuomorphism",
+    "canonical_term": "Skeuomorphism",
+    "chinese_term": "拟物化设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Skeuomorphic Design", "Realistic UI", "拟物风格", "拟物设计"],
+    "slang": ["按钮做得像真皮革真木纹", "苹果早期那种书本皮革拟物界面", "把真实材质纹理搬到屏幕上"],
+    "slang_records": [
+      {"expr": "按钮做得像真皮革真木纹", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A style that renders digital controls with realistic metaphors—textures, gradients, bevels, stitching, and physical materials—to make affordances immediately recognizable.",
+    "related_terms": ["Neumorphism", "Flat Design", "Texture"],
+    "confusable_terms": ["Neumorphism", "Glassmorphism"],
+    "disambiguation": "Skeuomorphism mimics real-world materials and objects in detail; Neumorphism flattens that into subtle monochrome relief with soft shadows; Glassmorphism emulates frosted translucent glass only.",
+    "search_keywords": ["skeuomorphic UI design Dribbble", "realistic texture interface Behance", "iOS classic skeuomorphism style"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.flat_design",
+    "canonical_term": "Flat Design",
+    "chinese_term": "扁平化设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Flat UI", "Flat 2.0", "扁平化风格", "扁平设计"],
+    "slang": ["去掉所有立体阴影只留色块和图标", "扁得过头按钮都看不出能点", "加一点点长阴影的扁平 2.0"],
+    "slang_records": [
+      {"expr": "扁得过头按钮都看不出能点", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A style using solid color fills, simple geometric shapes, minimal gradients or shadows, and clean iconography to emphasize clarity and speed rather than physical realism.",
+    "related_terms": ["Visual Minimalism", "Material Design", "Skeuomorphism"],
+    "confusable_terms": ["Visual Minimalism", "Material Design"],
+    "disambiguation": "Flat Design is a visual treatment removing dimensional effects; Visual Minimalism is a broader discipline of reducing elements and ornament; Material Design layers printed-surface elevation onto flat design.",
+    "search_keywords": ["flat design UI Dribbble", "flat 2.0 interface Behance", "minimal flat icon illustration"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.material_design",
+    "canonical_term": "Material Design",
+    "chinese_term": "材料设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["Material You", "Google Material", "质感设计", "Material Design 3"],
+    "slang": ["谷歌那套有纸张层级的界面语言", "卡片浮起来带一点阴影的安卓风", "圆角大、色彩动态的 Material 3"],
+    "slang_records": [
+      {"expr": "卡片浮起来带一点阴影的安卓风", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Google's design system built on the metaphor of physical material surfaces with tonal color roles, elevation levels, adaptive layouts, deliberate motion, and dynamic theming.",
+    "related_terms": ["Elevation", "Flat Design", "Design Tokens"],
+    "confusable_terms": ["Flat Design", "Elevation"],
+    "disambiguation": "Material Design is a complete design system and style with surface, motion, and color rules; Flat Design is a surface treatment without elevation; Elevation is just the depth sub-system Material borrows.",
+    "search_keywords": ["Material Design 3 UI Dribbble", "Material You dynamic color Behance", "Google material elevation components"],
+    "source": ["DevLex Curated", "Material Design Guidelines"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.swiss_style",
+    "canonical_term": "Swiss Style",
+    "chinese_term": "瑞士国际主义风格",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "formal_standard",
+    "aliases": ["International Typographic Style", "Swiss Typography", "瑞士风格平面设计", "国际主义排版风格"],
+    "slang": ["严格网格加大号无衬线字体", "左对齐、超多留白、无装饰", "像海报一样干净的字体排版"],
+    "slang_records": [
+      {"expr": "严格网格加大号无衬线字体", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A modernist graphic style defined by strict mathematical grids, asymmetrical layouts, grotesque sans-serif typography, flush-left ragged-right text, generous whitespace, and photographic imagery over decoration.",
+    "related_terms": ["Grid System", "Typography", "Visual Minimalism", "Editorial Design"],
+    "confusable_terms": ["Visual Minimalism", "Editorial Design"],
+    "disambiguation": "Swiss Style is a specific historical modernist system of grids and sans-serif type; Visual Minimalism is the broader reduction of visual noise; Editorial Design is a magazine-inspired storytelling layout.",
+    "search_keywords": ["Swiss style web design Awwwards", "international typographic style layout", "grid sans-serif poster design Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.memphis",
+    "canonical_term": "Memphis Design",
+    "chinese_term": "孟菲斯风格",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": ["Memphis Milano", "Memphis Group", "孟菲斯图案", "孟菲斯风"],
+    "slang": ["八十年代那种彩色几何涂鸦满屏飞", "波浪线加波点加糖果色", "像游乐场一样花哨的图案风"],
+    "slang_records": [
+      {"expr": "八十年代那种彩色几何涂鸦满屏飞", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An 1980s Italian postmodern style featuring playful geometric shapes, squiggles, polka dots, terrazzo patterns, clashing pastel and primary colors, and deliberately anti-functional composition.",
+    "related_terms": ["Y2K Aesthetic", "Visual Maximalism", "Visual Rhythm"],
+    "confusable_terms": ["Visual Maximalism", "Y2K Aesthetic"],
+    "disambiguation": "Memphis Design is a specific 1980s postmodern pattern-and-shape movement; Visual Maximalism is a general high-density layering aesthetic; Y2K Aesthetic leans on chrome, gloss, and early-digital motifs.",
+    "search_keywords": ["Memphis design pattern Behance", "80s postmodern graphic design", "playful geometric shapes UI Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.y2k",
+    "canonical_term": "Y2K Aesthetic",
+    "chinese_term": "千禧年复古风",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": ["Y2K Design", "Millennium Aesthetic", "千禧辣妹风", "千禧风"],
+    "slang": ["金属银渐变加亮面塑料和像素元素", "千禧年那种镭射玻璃和赛博泡泡", "又甜又赛博的复古未来感"],
+    "slang_records": [
+      {"expr": "又甜又赛博的复古未来感", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A late-1990s to early-2000s nostalgia aesthetic combining chrome and liquid-metal gradients, glossy plastic, bright cyan and pink, pixel motifs, futuristic bubbles, and early-web visual cues.",
+    "related_terms": ["Cyberpunk Aesthetic", "Memphis Design", "Gradient"],
+    "confusable_terms": ["Cyberpunk Aesthetic", "Memphis Design"],
+    "disambiguation": "Y2K Aesthetic is optimistic glossy chrome and early-digital nostalgia; Cyberpunk Aesthetic is darker neon-noir dystopia with glitch and dense data overlays; Memphis Design is 1980s playful geometric postmodernism.",
+    "search_keywords": ["Y2K aesthetic web design Awwwards", "chrome gradient 2000s graphic Behance", "y2k UI retro futurism Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.cyberpunk",
+    "canonical_term": "Cyberpunk Aesthetic",
+    "chinese_term": "赛博朋克视觉",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "visual_style",
+    "register": "industry_common",
+    "aliases": ["Cyberpunk UI", "Neon Cyberpunk", "赛博朋克风", "霓虹赛博风"],
+    "slang": ["黑底霓虹紫青加故障艺术", "雨夜霓虹和全息 HUD 那味儿", "高对比荧光色配扫描线网格"],
+    "slang_records": [
+      {"expr": "黑底霓虹紫青加故障艺术", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A dark, high-contrast futuristic style using neon cyan, magenta, and purple glows, grid and scanline overlays, glitch effects, HUD-like data decoration, and dense nocturnal urban atmosphere.",
+    "related_terms": ["Y2K Aesthetic", "Dark Mode Elevation", "Motion Design"],
+    "confusable_terms": ["Y2K Aesthetic", "Dark Mode Elevation"],
+    "disambiguation": "Cyberpunk Aesthetic is dark neon-noir with glitch and HUD motifs; Y2K Aesthetic is brighter, glossier, and nostalgic; Dark Mode Elevation is a neutral legibility and surface-depth practice, not a genre style.",
+    "search_keywords": ["cyberpunk UI design Dribbble", "neon glitch web design Awwwards", "futuristic HUD interface Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.motion_design",
+    "canonical_term": "Motion Design",
+    "chinese_term": "动效设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "motion_pattern",
+    "register": "formal_standard",
+    "aliases": ["UI Motion", "Motion Graphics", "交互动效", "界面动效"],
+    "slang": ["动效是为了解释状态变化不是炫技", "缓动曲线选对才自然", "动效太多太花看着头晕"],
+    "slang_records": [
+      {"expr": "动效是为了解释状态变化不是炫技", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The purposeful use of timing, easing, choreography, and spatial continuity in interface elements to explain hierarchy, state changes, feedback, and navigation.",
+    "related_terms": ["Subtle Motion", "Micro-interactions", "Page Transitions", "Loading Animation"],
+    "confusable_terms": ["Subtle Motion", "Loading Animation"],
+    "disambiguation": "Motion Design is the broad discipline of animated interface behavior; Subtle Motion is a restrained aesthetic of low-amplitude transitions; Loading Animation is one specific feedback pattern.",
+    "search_keywords": ["motion design UI Awwwards", "Framer Motion interaction Dribbble", "choreographed interface animation Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.loading_animation",
+    "canonical_term": "Loading Animation",
+    "chinese_term": "加载动画",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "motion_pattern",
+    "register": "industry_common",
+    "aliases": ["Loading Spinner", "Skeleton Loader", "Progress Indicator", "加载占位"],
+    "slang": ["转圈圈转到用户以为卡死", "用骨架屏比白屏高级多了", "加载动画要和品牌元素呼应"],
+    "slang_records": [
+      {"expr": "用骨架屏比白屏高级多了", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A spinner, progress bar, shimmer skeleton, or branded animation that communicates ongoing work, reduces perceived wait time, and prevents layout shift while content loads.",
+    "related_terms": ["Motion Design", "Page Transitions", "Micro-interactions"],
+    "confusable_terms": ["Page Transitions", "Subtle Motion"],
+    "disambiguation": "Loading Animation signals pending data or processing within a view; Page Transitions animate navigation between views; Subtle Motion is the general restrained animation aesthetic.",
+    "search_keywords": ["loading animation UI Dribbble", "skeleton loader shimmer design", "progress indicator micro animation Behance"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.page_transitions",
+    "canonical_term": "Page Transitions",
+    "chinese_term": "页面转场",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "motion_pattern",
+    "register": "industry_common",
+    "aliases": ["View Transitions", "Route Animation", "路由切换动画", "视图过渡"],
+    "slang": ["切页面时元素从原位置飞过去很丝滑", "转场太长会让用户等得不耐烦", "用共享元素过渡保持空间连续感"],
+    "slang_records": [
+      {"expr": "转场太长会让用户等得不耐烦", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Animations bridging navigation between routes or views using shared-element morphs, fades, slides, or the View Transitions API to preserve spatial context and perceived speed.",
+    "related_terms": ["Motion Design", "Subtle Motion", "Loading Animation"],
+    "confusable_terms": ["Loading Animation", "Motion Design"],
+    "disambiguation": "Page Transitions animate movement from one page or route to another; Loading Animation communicates waiting within a page; Motion Design is the wider discipline covering both.",
+    "search_keywords": ["page transition animation Awwwards", "View Transitions API example", "shared element route transition Dribbble"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.branding",
+    "canonical_term": "Branding",
+    "chinese_term": "品牌视觉识别",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "branding_asset",
+    "register": "formal_standard",
+    "aliases": ["Brand Identity", "Visual Identity", "VI 设计", "品牌视觉系统"],
+    "slang": ["整套 VI 从标志到字体色彩都配套", "品牌感就是整站调性统一有记忆点", "换皮不换品牌只是换了配色"],
+    "slang_records": [
+      {"expr": "品牌感就是整站调性统一有记忆点", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The cohesive visual and verbal identity system—logo, palette, typography, imagery, tone, and recurring motifs—that makes a product or company instantly recognizable and consistent across touchpoints.",
+    "related_terms": ["Logo Design", "Color Palette", "Typography", "Style Guide"],
+    "confusable_terms": ["Logo Design", "Color Harmony"],
+    "disambiguation": "Branding is the complete identity system across all media; Logo Design is the creation of the identifying mark; Color Harmony is the perceptual balance within a palette.",
+    "search_keywords": ["brand identity design Behance", "visual identity system branding Dribbble", "brand guidelines website Awwwards"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.logo_design",
+    "canonical_term": "Logo Design",
+    "chinese_term": "标志设计",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "branding_asset",
+    "register": "formal_standard",
+    "aliases": ["Logo Mark", "Wordmark", "品牌标志", "Logo 设计"],
+    "slang": ["标志要能缩到 favicon 还认得出", "图形加字标组合用起来才灵活", "Logo 太复杂印小了糊成一团"],
+    "slang_records": [
+      {"expr": "标志要能缩到 favicon 还认得出", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The design of a distinctive, scalable brand mark (wordmark, symbol, or combination) that stays legible from favicon to billboard and works in monochrome and across backgrounds.",
+    "related_terms": ["Branding", "Iconography", "Typography"],
+    "confusable_terms": ["Branding", "Iconography"],
+    "disambiguation": "Logo Design is the single identifying mark; Branding is the full identity system around it; Iconography is a set of functional UI symbols rather than one unique mark.",
+    "search_keywords": ["logo design Behance", "minimal logo mark Dribbble", "brand logo grid construction"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "visual.visual_qa",
+    "canonical_term": "Visual QA",
+    "chinese_term": "视觉走查与验收",
+    "domain": "visual_design",
+    "priority": "P1",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": ["Design QA", "Visual Review", "UI 走查", "像素走查"],
+    "slang": ["上线前逐屏对着设计稿走查", "像素级对比设计稿找偏差", "截图叠加设计稿检查对齐间距"],
+    "slang_records": [
+      {"expr": "上线前逐屏对着设计稿走查", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The systematic review of implemented screens against design specs and quality criteria—checking spacing, alignment, typography, color, states, responsiveness, and content—across breakpoints, themes, and locales.",
+    "related_terms": ["UI Polish / Visual Refinement", "Visual Consistency", "Design-to-Code Implementation"],
+    "confusable_terms": ["UI Polish / Visual Refinement", "Low Visual Fidelity"],
+    "disambiguation": "Visual QA is the verification process that detects deviations from spec; UI Polish / Visual Refinement is the iterative design work that fixes them; Low Visual Fidelity is the resulting unpolished state.",
+    "search_keywords": ["visual QA checklist UI", "pixel perfect design review process", "design QA screenshot comparison workflow"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  }
+]

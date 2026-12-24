@@ -1,0 +1,48 @@
+{
+  "feasible": true,
+  "experiment_name": "devlex-e5-small-lora",
+  "partition": "GPU1",
+  "account": null,
+  "qos": "normal",
+  "launcher": "python",
+  "backend": "nccl",
+  "nodes": 1,
+  "gpus_per_node": 1,
+  "gpus_total": 1,
+  "cpus_per_task": 8,
+  "cpus_total": 8,
+  "memory_gb": 32.0,
+  "memory_spec": "32G",
+  "time_limit": "00:30:00",
+  "time_limit_minutes": 30,
+  "gpu_type": "RTX 3090",
+  "gpu_memory_gb": 24.0,
+  "usable_gpu_memory_gb": 21.6,
+  "estimated_gpu_memory_gb": 3.0583212805174504,
+  "required_gpu_memory_gb": 3.5170694725950677,
+  "gpu_memory_headroom_gb": 18.082930527404933,
+  "estimated_host_memory_gb": 32.0,
+  "estimated_walltime_minutes": 30,
+  "walltime_source": "configured",
+  "trainable_params": 589824,
+  "model_params_b": 0.118,
+  "memory_breakdown_gb": {
+    "raw_gb": 3.0583,
+    "weights_gb": 0.236,
+    "adapter_gb": 0.0083,
+    "activations_gb": 0.0341,
+    "logits_gb": 1.28,
+    "workspace_gb": 1.5,
+    "comm_gb": 0.0
+  },
+  "memory_safety_factor": 1.15,
+  "time_safety_factor": 1.3,
+  "errors": [],
+  "warnings": [
+    "partition 'GPU1' was not verified against live Slurm data"
+  ],
+  "assumptions": [
+    "base weights use 2 bytes/param",
+    "gradient checkpointing reduces saved activations by 1/sqrt(layers); estimates still include activation recomputation workspace"
+  ]
+}

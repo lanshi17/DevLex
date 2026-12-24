@@ -1,0 +1,1601 @@
+[
+  {
+    "concept_id": "ai.assisted_programming",
+    "canonical_term": "AI-Assisted Programming",
+    "chinese_term": "AI 辅助编程",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "AI Coding",
+      "AI Pair Programming",
+      "LLM-assisted coding",
+      "AI 辅助开发",
+      "智能编程助手"
+    ],
+    "slang": [
+      "AI 写代码",
+      "让 AI 帮我写",
+      "用大模型撸代码",
+      "AI 结对写码"
+    ],
+    "slang_records": [
+      {"expr": "AI 写代码", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用大模型撸代码", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Using large language models and coding assistants (autocomplete, chat, inline edits) to write, explain, refactor, or debug code while a human developer stays in direct control of design and review.",
+    "related_terms": ["Vibe Coding", "Agentic Coding", "Context Engineering"],
+    "confusable_terms": ["Vibe Coding", "Agentic Coding"],
+    "disambiguation": "AI-Assisted Programming is the broad umbrella where humans still drive architecture and edits; Vibe Coding relaxes code inspection, while Agentic Coding delegates multi-step autonomous execution with verification.",
+    "search_keywords": ["AI-assisted programming", "AI pair programming workflow", "LLM code generation"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.vibe_coding",
+    "canonical_term": "Vibe Coding",
+    "chinese_term": "氛围编程",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "emerging_concept",
+    "aliases": [
+      "Prompt-only coding",
+      "直觉编程",
+      "全托管式 AI 编程"
+    ],
+    "slang": [
+      "氛围编程",
+      "凭感觉让 AI 写",
+      "完全不看代码直接 Accept",
+      "纯嘴遁写项目",
+      "一直点 Accept All"
+    ],
+    "slang_records": [
+      {"expr": "氛围编程", "register": "emerging_concept", "source": "Andrej Karpathy / Community (2025)", "recorded_at": "2026-12"},
+      {"expr": "纯嘴遁写项目", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An informal, exploratory style of building prototypes by prompting an LLM and accepting generated changes iteratively based on observed behavior, without closely auditing the underlying code.",
+    "related_terms": ["AI-Assisted Programming", "Agentic Coding", "Rapid Prototyping"],
+    "confusable_terms": ["Agentic Coding", "AI-Assisted Programming"],
+    "disambiguation": "Vibe Coding prioritizes speed and intuition over formal verification; Agentic Coding (Agentic Engineering) uses similar tools but enforces specs, automated tests, and review gates.",
+    "search_keywords": ["vibe coding workflow", "AI rapid prototyping", "prompt driven prototyping"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.agentic_coding",
+    "canonical_term": "Agentic Coding",
+    "chinese_term": "智能体工程编程",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "emerging_concept",
+    "aliases": [
+      "Agentic Engineering",
+      "Agentic DevOps",
+      "Spec-Driven Development",
+      "Agent 驱动开发",
+      "智能体编程"
+    ],
+    "slang": [
+      "让 Agent 自己跑闭环",
+      "AI 自主写代码加跑测试",
+      "有护栏的 AI 编程",
+      "挂机让 Agent 修 bug 提 PR"
+    ],
+    "slang_records": [
+      {"expr": "让 Agent 自己跑闭环", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Disciplined software engineering with autonomous coding agents directed through explicit specifications, planning, automated test suites, and verification guardrails so agents execute multi-step tasks without sacrificing code quality.",
+    "related_terms": ["Harness Engineering", "Context Engineering", "Agent Orchestration"],
+    "confusable_terms": ["Vibe Coding", "AI-Assisted Programming"],
+    "disambiguation": "Unlike Vibe Coding, Agentic Coding is defined by verification machinery (specs, tests, linters, CI gates) proving the agent's output works.",
+    "search_keywords": ["agentic coding", "agentic engineering", "spec-driven AI development", "coding agent verification"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.context_engineering",
+    "canonical_term": "Context Engineering",
+    "chinese_term": "上下文工程",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "Context Management",
+      "Context Window Design",
+      "上下文管理",
+      "上下文编排"
+    ],
+    "slang": [
+      "给 AI 喂上下文",
+      "把背景资料塞给模型",
+      "控制 token 别把上下文撑爆",
+      "给模型喂项目规范",
+      "喂好料让 AI 懂业务"
+    ],
+    "slang_records": [
+      {"expr": "给 AI 喂上下文", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别把上下文撑爆", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The systematic discipline of selecting, structuring, compressing, and dynamically injecting instructions, memory, retrieved documents, and tool outputs into an LLM's context window to maximize task reliability.",
+    "related_terms": ["RAG", "Memory Management", "Harness Engineering"],
+    "confusable_terms": ["Prompt Engineering", "RAG", "Harness Engineering"],
+    "disambiguation": "Prompt Engineering focuses on wording a single prompt; Context Engineering governs the full dynamic state (system rules, history, memory, tool schemas, retrieval snippets) entering every model turn.",
+    "search_keywords": ["context engineering LLM", "agent context window management", "dynamic context assembly"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.harness_engineering",
+    "canonical_term": "Harness Engineering",
+    "chinese_term": "智能体运行框架工程",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "emerging_concept",
+    "aliases": [
+      "Agent-Computer Interface",
+      "ACI",
+      "Agent Harness",
+      "Agent 脚手架与护栏",
+      "智能体外壳工程"
+    ],
+    "slang": [
+      "给模型套壳和工具链",
+      "调教 Agent 执行环境",
+      "优化 Agent 看到的文件和报错反馈",
+      "给大模型搭脚手架和沙箱"
+    ],
+    "slang_records": [
+      {"expr": "给模型套壳和工具链", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Designing and iterating on the runtime shell around an LLM—tool interfaces, sandbox execution, state transitions, error feedback formatting, loop control, and verification hooks—called Agent-Computer Interface (ACI) in academic literature.",
+    "related_terms": ["Context Engineering", "Tool Calling", "Agentic Coding"],
+    "confusable_terms": ["Context Engineering", "Agent Orchestration"],
+    "disambiguation": "Context Engineering curates what information goes into the prompt window; Harness Engineering designs the executable environment, tool contracts, and feedback loop wrapping the model.",
+    "search_keywords": ["agent harness engineering", "agent-computer interface ACI", "coding agent runtime"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.tool_calling",
+    "canonical_term": "Tool Calling",
+    "chinese_term": "工具调用",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Function Calling",
+      "Structured Tool Use",
+      "函数调用",
+      "API 调用能力"
+    ],
+    "slang": [
+      "让 AI 调接口",
+      "给大模型挂插件",
+      "让模型自己查库跑命令",
+      "模型吐 JSON 调函数"
+    ],
+    "slang_records": [
+      {"expr": "让 AI 调接口", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A model capability where an LLM emits structured arguments conforming to a declared schema so the host runtime can invoke external functions, APIs, databases, or shell tools and return the result to the model.",
+    "related_terms": ["Model Context Protocol", "Harness Engineering", "Agent Orchestration"],
+    "confusable_terms": ["Model Context Protocol", "RAG"],
+    "disambiguation": "Tool Calling is the model-to-runtime invocation mechanism; MCP is the standardized protocol for discovering and connecting external tool servers across clients.",
+    "search_keywords": ["LLM tool calling", "function calling schema", "structured tool use"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.mcp",
+    "canonical_term": "Model Context Protocol",
+    "chinese_term": "模型上下文协议",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "protocol_standard",
+    "register": "formal_standard",
+    "aliases": [
+      "MCP",
+      "MCP Server",
+      "工具上下文标准协议"
+    ],
+    "slang": [
+      "AI 的 USB-C 接口",
+      "接外部工具的标准插槽",
+      "写个 MCP 给 Claude/Cursor 用"
+    ],
+    "slang_records": [
+      {"expr": "AI 的 USB-C 接口", "register": "community_slang", "source": "Community (2025)", "recorded_at": "2026-12"}
+    ],
+    "definition": "An open client-server protocol that standardizes how LLM applications and coding agents discover and invoke external tools, read data resources, and load reusable prompt templates over stdio or HTTP.",
+    "related_terms": ["Tool Calling", "Skill Evolution", "Context Engineering"],
+    "confusable_terms": ["Tool Calling", "Plugin"],
+    "disambiguation": "Tool Calling is the per-request LLM schema feature; MCP is the cross-vendor transport and discovery standard that decouples tool servers from specific AI clients.",
+    "search_keywords": ["Model Context Protocol MCP", "MCP server JSON-RPC", "MCP tool integration"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.rag",
+    "canonical_term": "Retrieval-Augmented Generation",
+    "chinese_term": "检索增强生成",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "RAG",
+      "Knowledge Retrieval",
+      "外挂知识库检索"
+    ],
+    "slang": [
+      "给大模型挂知识库",
+      "先搜文档再让 AI 答",
+      "切块存向量库检索",
+      "防止模型胡说八道查资料"
+    ],
+    "slang_records": [
+      {"expr": "给大模型挂知识库", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An architecture that retrieves relevant passages from an external index (dense vector, BM25, or hybrid) at query time and injects them into the LLM context to ground generated answers in up-to-date or private data.",
+    "related_terms": ["Graph RAG", "Hybrid Retrieval", "Context Engineering"],
+    "confusable_terms": ["Graph RAG", "Fine-Tuning", "Memory Management"],
+    "disambiguation": "RAG injects external facts at inference time without updating weights; Fine-Tuning adapts model weights for style, domain mapping, or behavior; Graph RAG adds entity-relation graph traversal.",
+    "search_keywords": ["retrieval augmented generation RAG", "hybrid dense BM25 retrieval", "grounded LLM"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.graph_rag",
+    "canonical_term": "Graph RAG",
+    "chinese_term": "图检索增强生成",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "Knowledge-Graph RAG",
+      "Graph-based Retrieval",
+      "知识图谱增强检索"
+    ],
+    "slang": [
+      "用知识图谱做 RAG",
+      "跨文档多跳关联检索",
+      "把实体关系连成网再搜"
+    ],
+    "slang_records": [
+      {"expr": "用知识图谱做 RAG", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An extension of RAG that constructs or queries a knowledge graph of entities, relations, and community summaries to answer multi-hop, global-sensemaking questions that flat chunk similarity misses.",
+    "related_terms": ["Retrieval-Augmented Generation", "Context Engineering"],
+    "confusable_terms": ["Retrieval-Augmented Generation", "Memory Management"],
+    "disambiguation": "Standard RAG retrieves independent text chunks by similarity; Graph RAG traverses explicit entity relationships and hierarchical communities for multi-hop reasoning.",
+    "search_keywords": ["GraphRAG knowledge graph", "multi-hop retrieval LLM", "graph retrieval augmented generation"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.memory_management",
+    "canonical_term": "Agent Memory",
+    "chinese_term": "智能体记忆管理",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "emerging_concept",
+    "aliases": [
+      "Memory Management",
+      "Episodic Memory",
+      "Long-Term Memory",
+      "长期记忆",
+      "跨会话记忆"
+    ],
+    "slang": [
+      "让 AI 记住我之前的偏好",
+      "别一开新对话就失忆",
+      "给 Agent 装记忆体",
+      "记住上次聊过的内容"
+    ],
+    "slang_records": [
+      {"expr": "别一开新对话就失忆", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Persistent storage and recall mechanisms (working, episodic, semantic, procedural memory) that allow an AI agent to retain user preferences, past decisions, and learned facts across sessions.",
+    "related_terms": ["Context Engineering", "Retrieval-Augmented Generation", "Skill Evolution"],
+    "confusable_terms": ["Retrieval-Augmented Generation", "Context Engineering"],
+    "disambiguation": "RAG typically queries static shared corpora; Agent Memory stores and evolves user- or session-specific experiences and state over time.",
+    "search_keywords": ["LLM agent memory", "episodic semantic memory agents", "persistent AI memory"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.skill_evolution",
+    "canonical_term": "Skill Evolution",
+    "chinese_term": "技能演化",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "Agent Skills",
+      "Self-Evolving Skills",
+      "Procedural Skill Library",
+      "技能沉淀与迭代",
+      "智能体技能库"
+    ],
+    "slang": [
+      "把踩过的坑沉淀成 Skill",
+      "让 Agent 越用越聪明自动长技能",
+      "把 SOP 封装成可复用技能包"
+    ],
+    "slang_records": [
+      {"expr": "把踩过的坑沉淀成 Skill", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Packaging reusable instructions, scripts, and domain procedures as progressive-disclosure Agent Skills and iteratively refining, validating, and versioning them from real execution feedback.",
+    "related_terms": ["Agent Memory", "Harness Engineering", "Agent Orchestration"],
+    "confusable_terms": ["Fine-Tuning", "Agent Memory"],
+    "disambiguation": "Fine-Tuning updates model weights; Skill Evolution updates inspectable, versioned procedural artifacts (instructions, tools, evals) outside the weights.",
+    "search_keywords": ["agent skill evolution", "procedural skill library LLM", "progressive disclosure agent skills"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.agent_orchestration",
+    "canonical_term": "Agent Orchestration",
+    "chinese_term": "多智能体编排",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Multi-Agent Orchestration",
+      "Agent Workflow Orchestration",
+      "多 Agent 协同",
+      "智能体调度"
+    ],
+    "slang": [
+      "让一群 Agent 分工干活",
+      "主 Agent 派活给子 Agent",
+      "把多个 AI 串成流水线",
+      "搞个 Agent 团队互相 review"
+    ],
+    "slang_records": [
+      {"expr": "让一群 Agent 分工干活", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Coordinating multiple specialized agents through deterministic pipelines, hierarchical handoffs, parallel fan-out/fan-in, or supervisor delegation to solve complex multi-stage tasks.",
+    "related_terms": ["Harness Engineering", "Tool Calling", "Agentic Coding"],
+    "confusable_terms": ["Harness Engineering", "Prompt Chaining"],
+    "disambiguation": "Harness Engineering builds the single-agent runtime interface; Agent Orchestration governs control flow, delegation, and synchronization across multiple agents.",
+    "search_keywords": ["multi-agent orchestration", "agent workflow graph", "hierarchical agent delegation"],
+    "source": ["Microsoft AI Decision Framework Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.peft",
+    "canonical_term": "Parameter-Efficient Fine-Tuning",
+    "chinese_term": "参数高效微调",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "PEFT",
+      "LoRA",
+      "QLoRA",
+      "低秩适配微调",
+      "轻量微调"
+    ],
+    "slang": [
+      "不动底座权重只训小插件",
+      "挂个 LoRA 微调模型",
+      "低显存微调大模型",
+      "训个小外挂改模型风格"
+    ],
+    "slang_records": [
+      {"expr": "挂个 LoRA 微调模型", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Adapting a pretrained model to a target domain or task by freezing most base weights and training only a small fraction of injected adapter parameters (e.g., LoRA low-rank matrices or 4-bit QLoRA).",
+    "related_terms": ["Contrastive Learning", "Retrieval-Augmented Generation"],
+    "confusable_terms": ["Retrieval-Augmented Generation", "Prompt Engineering"],
+    "disambiguation": "PEFT modifies model representations via lightweight trainable adapters; RAG retrieves external text at runtime without changing model behavior or embedding geometry.",
+    "search_keywords": ["PEFT LoRA fine-tuning", "QLoRA adapter training", "bi-encoder LoRA"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.hybrid_retrieval",
+    "canonical_term": "Hybrid Retrieval",
+    "chinese_term": "混合检索",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Dense + Sparse Retrieval",
+      "BM25 + Vector Search",
+      "Reciprocal Rank Fusion",
+      "RRF 融合检索",
+      "语义加关键词双路召回"
+    ],
+    "slang": [
+      "关键词搜和向量搜混着用",
+      "既能精确搜缩写又能懂意思",
+      "全文索引加语义召回"
+    ],
+    "slang_records": [
+      {"expr": "关键词搜和向量搜混着用", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Combining lexical full-text retrieval (e.g., BM25/FTS5) with dense semantic vector retrieval—typically fused via Reciprocal Rank Fusion (RRF)—to capture both exact jargon/acronyms and fuzzy natural-language intent.",
+    "related_terms": ["Retrieval-Augmented Generation", "Semantic Search"],
+    "confusable_terms": ["Retrieval-Augmented Generation", "Reranking"],
+    "disambiguation": "Hybrid Retrieval merges first-stage sparse and dense candidate lists; Reranking applies a heavier cross-encoder to rescore top candidates afterwards.",
+    "search_keywords": ["hybrid search BM25 dense RRF", "SQLite FTS5 vector hybrid search", "reciprocal rank fusion"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.prompt_engineering",
+    "canonical_term": "Prompt Engineering",
+    "chinese_term": "提示词工程",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Prompt Design",
+      "System Prompting",
+      "Few-Shot Prompting",
+      "写提示词"
+    ],
+    "slang": [
+      "调咒语",
+      "念咒语让 AI 听话",
+      "改几句话术让模型稳一点",
+      "写 System Prompt"
+    ],
+    "slang_records": [
+      {"expr": "调咒语", "register": "community_slang", "source": "Community (2023)", "recorded_at": "2026-12"}
+    ],
+    "definition": "Crafting clear instructions, role framing, output constraints, and few-shot demonstrations inside a prompt to elicit accurate, consistent responses from a language model.",
+    "related_terms": ["Context Engineering", "Structured Outputs"],
+    "confusable_terms": ["Context Engineering", "Parameter-Efficient Fine-Tuning"],
+    "disambiguation": "Prompt Engineering optimizes static instruction phrasing; Context Engineering manages the entire dynamic runtime information budget across turns and tools.",
+    "search_keywords": ["prompt engineering best practices", "few-shot system prompt design"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.hallucination",
+    "canonical_term": "LLM Hallucination",
+    "chinese_term": "大模型幻觉",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "quality_antipattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Confabulation",
+      "Unfaithful Generation",
+      "AI 幻觉",
+      "模型编造"
+    ],
+    "slang": [
+      "AI 瞎编",
+      "一本正经胡说八道",
+      "模型编造不存在的 API",
+      "AI 满嘴跑火车"
+    ],
+    "slang_records": [
+      {"expr": "一本正经胡说八道", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A failure mode where a language model generates fluent, confident assertions—such as nonexistent APIs, fake citations, or fabricated facts—that are ungrounded in reality or the supplied context.",
+    "related_terms": ["Retrieval-Augmented Generation", "Context Engineering"],
+    "confusable_terms": ["Model Drift", "Overfitting"],
+    "disambiguation": "Hallucination is ungrounded fabrication during inference; Overfitting is memorizing training samples with poor generalization.",
+    "search_keywords": ["LLM hallucination mitigation", "grounding verification RAG"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.embeddings",
+    "canonical_term": "Embeddings",
+    "chinese_term": "向量嵌入",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Embedding Vectors",
+      "Dense Vectors",
+      "Vector Embeddings",
+      "词句向量",
+      "嵌入表示"
+    ],
+    "slang": [
+      "把文本变成一串数字",
+      "语义变成向量",
+      "算一下 cosine 相似度",
+      "给每句话编码成向量"
+    ],
+    "slang_records": [
+      {"expr": "把文本变成一串数字", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "算一下 cosine 相似度", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Dense numeric vector representations produced by an encoder model that map text, code, or other objects into a shared semantic space where vector proximity reflects relatedness.",
+    "related_terms": ["Vector Database", "Semantic Search", "Dense Retrieval"],
+    "confusable_terms": ["Semantic Search", "Vector Database"],
+    "disambiguation": "Embeddings are the vector representations themselves; Semantic Search is the retrieval workflow built on them, and Vector Database is the storage and indexing layer serving nearest-neighbor queries.",
+    "search_keywords": ["text embeddings", "dense vector representation", "semantic similarity vectors"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.vector_database",
+    "canonical_term": "Vector Database",
+    "chinese_term": "向量数据库",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "infrastructure",
+    "register": "formal_standard",
+    "aliases": [
+      "Vector Store",
+      "ANN Index",
+      "向量检索库",
+      "近似最近邻索引库"
+    ],
+    "slang": [
+      "存向量的库",
+      "把 embedding 塞进索引里",
+      "做近邻搜索的数据库",
+      "给 RAG 配个向量库"
+    ],
+    "slang_records": [
+      {"expr": "给 RAG 配个向量库", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "把 embedding 塞进索引里", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A storage and indexing system optimized for high-dimensional vectors that supports approximate nearest-neighbor search, metadata filtering, and persistent retrieval over large embedding collections.",
+    "related_terms": ["Embeddings", "Hybrid Retrieval", "Semantic Search"],
+    "confusable_terms": ["Embeddings", "Hybrid Retrieval"],
+    "disambiguation": "A Vector Database stores and indexes embeddings for nearest-neighbor search; Embeddings are the vectors stored; Hybrid Retrieval fuses dense vector results with lexical BM25/FTS5 search.",
+    "search_keywords": ["vector database ANN", "vector store retrieval", "approximate nearest neighbor index"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.chunking",
+    "canonical_term": "Chunking",
+    "chinese_term": "文档切块",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "industry_common",
+    "aliases": [
+      "Document Chunking",
+      "Text Splitting",
+      "文本分块",
+      "文档切片"
+    ],
+    "slang": [
+      "把长文档切成小段",
+      "按 token 切块再入库",
+      "切完 chunk 塞向量库",
+      "别切太大否则检索不准"
+    ],
+    "slang_records": [
+      {"expr": "把长文档切成小段", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "切完 chunk 塞向量库", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Splitting long documents into smaller passages or overlapping chunks, often with metadata and structural boundaries, so each unit fits embedding and retrieval limits and can be indexed independently.",
+    "related_terms": ["Retrieval-Augmented Generation", "Tokenization", "Embeddings"],
+    "confusable_terms": ["Tokenization", "Context Window"],
+    "disambiguation": "Chunking splits documents into retrieval-sized passages for indexing; Tokenization splits text into model vocabulary tokens for encoding and billing; Context Window is the maximum token capacity of the model.",
+    "search_keywords": ["document chunking RAG", "text splitting strategies", "chunk size overlap retrieval"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.reranking",
+    "canonical_term": "Reranking",
+    "chinese_term": "重排序",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Reranker",
+      "Cross-Encoder Reranking",
+      "Retrieval Reranking",
+      "精排",
+      "重排"
+    ],
+    "slang": [
+      "初筛之后再精排一遍",
+      "用 cross-encoder 重新打分",
+      "把最相关的拉到前面",
+      "召回后加个 reranker"
+    ],
+    "slang_records": [
+      {"expr": "召回后加个 reranker", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A second-stage retrieval step that rescores a shortlist of candidate documents with a heavier query-document model, such as a cross-encoder, to improve ranking precision before context injection.",
+    "related_terms": ["Hybrid Retrieval", "Retrieval-Augmented Generation", "Semantic Search"],
+    "confusable_terms": ["Hybrid Retrieval", "Semantic Search"],
+    "disambiguation": "Hybrid Retrieval fuses first-stage BM25 and dense candidates via rank fusion; Reranking scores that shortlist with a cross-encoder to reorder results; Semantic Search is the broader retrieval capability.",
+    "search_keywords": ["reranking cross-encoder", "two-stage retrieval reranker", "RAG rerank top candidates"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.lora",
+    "canonical_term": "LoRA",
+    "chinese_term": "低秩适配",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Low-Rank Adaptation",
+      "LoRA Adapter",
+      "低秩适配器",
+      "LoRA 微调"
+    ],
+    "slang": [
+      "挂个低秩小插件",
+      "只训两个小矩阵",
+      "不动底座权重",
+      "省显存微调法"
+    ],
+    "slang_records": [
+      {"expr": "挂个低秩小插件", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "不动底座权重", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A parameter-efficient fine-tuning method that freezes pretrained base weights and trains small injected low-rank adapter matrices in selected layers, cutting trainable parameters and memory while preserving base model behavior.",
+    "related_terms": ["Parameter-Efficient Fine-Tuning", "QLoRA", "Model Quantization"],
+    "confusable_terms": ["Parameter-Efficient Fine-Tuning", "QLoRA"],
+    "disambiguation": "LoRA is one specific low-rank adapter method; Parameter-Efficient Fine-Tuning is the broader umbrella including adapters, prefix tuning, and IA3; QLoRA adds 4-bit quantized base weights to LoRA training.",
+    "search_keywords": ["LoRA low-rank adaptation", "LoRA adapter fine-tuning", "rank decomposition matrices PEFT"],
+    "source": ["Edward J. Hu et al., LoRA (ICLR 2022)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.qlora",
+    "canonical_term": "QLoRA",
+    "chinese_term": "量化低秩适配",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Quantized LoRA",
+      "4-bit LoRA",
+      "量化 LoRA",
+      "4bit 低秩微调"
+    ],
+    "slang": [
+      "4bit 底座挂 LoRA 微调",
+      "一张消费卡微调大模型",
+      "用量化底座省显存",
+      "双重量化加 paged optimizer"
+    ],
+    "slang_records": [
+      {"expr": "4bit 底座挂 LoRA 微调", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "一张消费卡微调大模型", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A fine-tuning recipe that keeps the frozen base model in 4-bit NormalFloat quantization and trains LoRA adapters on top, using double quantization and paged optimizers to fit large models on limited GPU memory.",
+    "related_terms": ["LoRA", "Model Quantization", "Parameter-Efficient Fine-Tuning"],
+    "confusable_terms": ["LoRA", "Model Quantization"],
+    "disambiguation": "QLoRA trains LoRA adapters while base weights are 4-bit quantized; LoRA keeps base weights in higher precision; Model Quantization compresses weights for inference without necessarily training adapters.",
+    "search_keywords": ["QLoRA 4-bit fine-tuning", "quantized LoRA NF4", "low-memory LLM fine-tuning"],
+    "source": ["Tim Dettmers et al., QLoRA (NeurIPS 2023)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.quantization",
+    "canonical_term": "Model Quantization",
+    "chinese_term": "模型量化",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Quantization",
+      "Weight Quantization",
+      "INT8/INT4 Quantization",
+      "权重量化",
+      "低比特量化"
+    ],
+    "slang": [
+      "把模型权重压成 8bit 或 4bit",
+      "模型瘦身省显存",
+      "量化后跑在消费卡上",
+      "砍精度换速度"
+    ],
+    "slang_records": [
+      {"expr": "模型瘦身省显存", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "砍精度换速度", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Converting model weights and sometimes activations from higher-precision floats to lower-bit formats such as INT8, INT4, or FP8 to reduce memory footprint and accelerate inference with acceptable accuracy loss.",
+    "related_terms": ["QLoRA", "Inference Serving", "Knowledge Distillation"],
+    "confusable_terms": ["QLoRA", "Knowledge Distillation"],
+    "disambiguation": "Quantization reduces the numeric precision of existing weights; QLoRA combines 4-bit base-model quantization with LoRA training; Knowledge Distillation transfers behavior into a separately trained smaller model.",
+    "search_keywords": ["LLM quantization INT4 INT8", "weight-only quantization", "post-training quantization"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.model_evaluation",
+    "canonical_term": "Model Evaluation",
+    "chinese_term": "模型评测",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Model Eval",
+      "LLM Evaluation",
+      "Model Benchmarking",
+      "模型评估",
+      "跑分评测"
+    ],
+    "slang": [
+      "给模型跑 benchmark 打分",
+      "拿评测集测模型好不好",
+      "看模型跑分",
+      "离线评测对比两个模型"
+    ],
+    "slang_records": [
+      {"expr": "给模型跑 benchmark 打分", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Systematically measuring a model's quality, safety, and robustness against datasets, benchmarks, or judge models before and after training, fine-tuning, or prompt changes.",
+    "related_terms": ["Evaluation Harness", "RAG Evaluation", "Hallucination Mitigation"],
+    "confusable_terms": ["Evaluation Harness", "RAG Evaluation"],
+    "disambiguation": "Model Evaluation defines metrics and assessment for a model; Evaluation Harness is the reusable automation infrastructure; RAG Evaluation specifically scores a retrieval-plus-generation pipeline.",
+    "search_keywords": ["LLM model evaluation", "benchmarking language models", "model quality assessment"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.guardrails",
+    "canonical_term": "Guardrails",
+    "chinese_term": "安全护栏",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "AI Guardrails",
+      "Safety Guardrails",
+      "Model Guardrails",
+      "内容安全护栏",
+      "输入输出护栏"
+    ],
+    "slang": [
+      "给 AI 套安全护栏",
+      "拦住敏感和越权请求",
+      "输出前过一道审核",
+      "别让模型乱说话乱操作"
+    ],
+    "slang_records": [
+      {"expr": "给 AI 套安全护栏", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "输出前过一道审核", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Policy and runtime controls that validate model inputs and outputs—blocking harmful content, enforcing permissions, redacting sensitive data, and constraining tool actions—before or after LLM calls.",
+    "related_terms": ["Prompt Injection", "Agent Sandbox", "Harness Engineering"],
+    "confusable_terms": ["Prompt Injection", "Agent Sandbox"],
+    "disambiguation": "Guardrails enforce policy checks around model I/O and actions; Prompt Injection is an adversarial input attack those checks try to stop; Agent Sandbox isolates where executed tool code can run.",
+    "search_keywords": ["LLM guardrails safety", "AI input output policy filters", "model safety controls"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.prompt_injection",
+    "canonical_term": "Prompt Injection",
+    "chinese_term": "提示词注入",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "security_risk",
+    "register": "formal_standard",
+    "aliases": [
+      "Indirect Prompt Injection",
+      "Prompt Hijacking",
+      "Instruction Injection",
+      "提示词攻击",
+      "指令注入"
+    ],
+    "slang": [
+      "在文档里埋指令骗模型",
+      "让 AI 忽略之前的规则",
+      "把恶意指令塞进 RAG 资料",
+      "越狱提示词绕过限制"
+    ],
+    "slang_records": [
+      {"expr": "让 AI 忽略之前的规则", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "在文档里埋指令骗模型", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An adversarial attack where untrusted text in user input, retrieved documents, tool outputs, or web pages contains instructions that override the model's system prompt or trigger unauthorized actions.",
+    "related_terms": ["Guardrails", "Agent Sandbox", "Retrieval-Augmented Generation"],
+    "confusable_terms": ["Guardrails", "Prompt Engineering"],
+    "disambiguation": "Prompt Injection is malicious instruction smuggling through untrusted content; Prompt Engineering is legitimate instruction authoring; Guardrails are defenses designed to detect or constrain injection.",
+    "search_keywords": ["prompt injection attack", "indirect prompt injection RAG", "LLM instruction hijacking"],
+    "source": ["OWASP Top 10 for LLM Applications", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.context_window",
+    "canonical_term": "Context Window",
+    "chinese_term": "上下文窗口",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "model_architecture",
+    "register": "formal_standard",
+    "aliases": [
+      "Context Length",
+      "Token Context Limit",
+      "Maximum Context",
+      "上下文长度",
+      "最大上下文"
+    ],
+    "slang": [
+      "模型一次能看多少 token",
+      "上下文别超长",
+      "窗口塞满就忘前面",
+      "long context 大窗口"
+    ],
+    "slang_records": [
+      {"expr": "模型一次能看多少 token", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "窗口塞满就忘前面", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The maximum number of tokens, including instructions, history, retrieved material, and generated output, that a language model can attend to in a single inference call.",
+    "related_terms": ["Context Engineering", "Context Compression", "Tokenization"],
+    "confusable_terms": ["Context Engineering", "Context Compression"],
+    "disambiguation": "Context Window is the finite token capacity of a model; Context Engineering is the discipline of deciding what fills that capacity; Context Compression shrinks content so it fits.",
+    "search_keywords": ["LLM context window size", "context length tokens", "long-context capacity"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.agent_planning",
+    "canonical_term": "Agent Planning",
+    "chinese_term": "智能体规划",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "LLM Planning",
+      "Agentic Planning",
+      "Plan-and-Execute",
+      "任务规划",
+      "智能体计划生成"
+    ],
+    "slang": [
+      "先让模型列个计划",
+      "把大任务拆成步骤再执行",
+      "Agent 自己规划路径",
+      "边做边改计划"
+    ],
+    "slang_records": [
+      {"expr": "Agent 自己规划路径", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "边做边改计划", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The process by which an agent decomposes a goal into ordered steps, selects tools, and revises its plan as new observations arrive before and during execution.",
+    "related_terms": ["Task Decomposition", "ReAct", "Agent Orchestration"],
+    "confusable_terms": ["Task Decomposition", "Agent Loop"],
+    "disambiguation": "Agent Planning is the decide-and-adapt planning process inside an agent; Task Decomposition splits a goal into subtasks; Agent Loop is the runtime iteration that executes steps and feeds observations back.",
+    "search_keywords": ["LLM agent planning", "plan-and-execute agent", "agentic task planning"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.structured_outputs",
+    "canonical_term": "Structured Outputs",
+    "chinese_term": "结构化输出",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "JSON Mode",
+      "Schema-Constrained Generation",
+      "JSON Schema Output",
+      "结构化生成",
+      "JSON 输出模式"
+    ],
+    "slang": [
+      "让模型必须吐合法 JSON",
+      "用 schema 约束输出",
+      "解析别报错",
+      "按字段格式返回"
+    ],
+    "slang_records": [
+      {"expr": "让模型必须吐合法 JSON", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Constraining an LLM response to a declared schema such as JSON Schema, a typed model, a context-free grammar, or JSON mode so downstream code can parse and validate it deterministically.",
+    "related_terms": ["Tool Calling", "Prompt Engineering", "Harness Engineering"],
+    "confusable_terms": ["Tool Calling", "Prompt Engineering"],
+    "disambiguation": "Structured Outputs constrain response text to a schema; Tool Calling lets the model emit a function invocation with arguments for runtime execution; Prompt Engineering is broader instruction authoring.",
+    "search_keywords": ["structured outputs JSON schema", "constrained decoding JSON mode", "schema-validated LLM response"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.synthetic_data",
+    "canonical_term": "Synthetic Data",
+    "chinese_term": "合成数据",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "data_method",
+    "register": "formal_standard",
+    "aliases": [
+      "Synthetic Data Generation",
+      "Generated Training Data",
+      "合成训练数据",
+      "AI 造数据"
+    ],
+    "slang": [
+      "让大模型造训练集",
+      "用 AI 生成样本",
+      "自己编一批 QA 数据",
+      "生成合成数据"
+    ],
+    "slang_records": [
+      {"expr": "让大模型造训练集", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "自己编一批 QA 数据", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Training or evaluation examples generated by models or programmatic templates rather than collected from real users, used to cover edge cases and scale fine-tuning or benchmark datasets.",
+    "related_terms": ["Knowledge Distillation", "Model Evaluation", "Parameter-Efficient Fine-Tuning"],
+    "confusable_terms": ["Knowledge Distillation", "Model Evaluation"],
+    "disambiguation": "Synthetic Data is artificially generated example data; Knowledge Distillation trains a student model to imitate a teacher's outputs; Model Evaluation measures performance on benchmark data, synthetic or real.",
+    "search_keywords": ["synthetic data generation LLM", "AI-generated training data", "synthetic evaluation dataset"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.distillation",
+    "canonical_term": "Knowledge Distillation",
+    "chinese_term": "知识蒸馏",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Model Distillation",
+      "Distillation",
+      "Teacher-Student Distillation",
+      "蒸馏",
+      "小模型学大模型"
+    ],
+    "slang": [
+      "把大模型知识蒸馏给小模型",
+      "让小模型抄老师的输出",
+      "用 teacher 生成标签训 student",
+      "压缩模型留能力"
+    ],
+    "slang_records": [
+      {"expr": "把大模型知识蒸馏给小模型", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "让小模型抄老师的输出", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Training a smaller student model to reproduce the behavior, soft outputs, or reasoning traces of a larger teacher model, reducing inference cost while retaining much of the teacher's capability.",
+    "related_terms": ["Synthetic Data", "Model Quantization", "Parameter-Efficient Fine-Tuning"],
+    "confusable_terms": ["Model Quantization", "Synthetic Data"],
+    "disambiguation": "Knowledge Distillation creates a new smaller model trained from teacher outputs; Model Quantization compresses the existing model's precision; Synthetic Data is generated example data that may be used during distillation.",
+    "search_keywords": ["knowledge distillation LLM", "teacher student model compression", "distillation training"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.inference_serving",
+    "canonical_term": "Inference Serving",
+    "chinese_term": "推理服务",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "infrastructure",
+    "register": "formal_standard",
+    "aliases": [
+      "Model Serving",
+      "LLM Serving",
+      "Inference Engine",
+      "模型推理服务",
+      "在线推理部署"
+    ],
+    "slang": [
+      "把模型部署成 API",
+      "上 vLLM 跑推理",
+      "并发压测加批处理",
+      "模型上线服务化"
+    ],
+    "slang_records": [
+      {"expr": "把模型部署成 API", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "上 vLLM 跑推理", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Deploying and running trained models to handle production requests efficiently through continuous batching, caching, parallel workers, and serving APIs backed by engines such as vLLM, TGI, or TensorRT-LLM.",
+    "related_terms": ["Model Quantization", "Speculative Decoding", "Context Window"],
+    "confusable_terms": ["Model Quantization", "Speculative Decoding"],
+    "disambiguation": "Inference Serving is the deployment system handling requests; Model Quantization and Speculative Decoding are inference optimizations it may apply; Evaluation Harness benchmarks quality offline rather than serving traffic.",
+    "search_keywords": ["LLM inference serving", "vLLM model serving", "production model inference API"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.tokenization",
+    "canonical_term": "Tokenization",
+    "chinese_term": "分词与标记化",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Tokenizer",
+      "Subword Tokenization",
+      "BPE",
+      "分词器",
+      "子词切分"
+    ],
+    "slang": [
+      "把文本切成 token",
+      "数 token 算钱",
+      "BPE 切词",
+      "一个汉字几个 token"
+    ],
+    "slang_records": [
+      {"expr": "数 token 算钱", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "一个汉字几个 token", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Converting raw text into discrete vocabulary tokens—through algorithms such as byte-pair encoding or SentencePiece—that the model encodes numerically and that determine context limits and billing.",
+    "related_terms": ["Context Window", "Chunking", "Embeddings"],
+    "confusable_terms": ["Chunking", "Context Window"],
+    "disambiguation": "Tokenization converts text into model vocabulary units for encoding and context accounting; Chunking splits documents into larger retrieval passages; Context Window is the token capacity limit.",
+    "search_keywords": ["LLM tokenization BPE", "subword tokenizer", "token counting context"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.temperature",
+    "canonical_term": "Sampling Temperature",
+    "chinese_term": "采样温度",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Temperature",
+      "LLM Temperature",
+      "Decoding Temperature",
+      "解码温度",
+      "采样温度参数"
+    ],
+    "slang": [
+      "把温度调到 0 让回答稳定",
+      "温度高就放飞",
+      "调 temperature 控随机性",
+      "0.7 万能温度"
+    ],
+    "slang_records": [
+      {"expr": "把温度调到 0 让回答稳定", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "温度高就放飞", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A decoding hyperparameter that scales logits before softmax sampling, where lower values make generation more deterministic and higher values increase diversity and randomness.",
+    "related_terms": ["Prompt Engineering", "Self-Consistency", "Structured Outputs"],
+    "confusable_terms": ["Self-Consistency", "Prompt Engineering"],
+    "disambiguation": "Sampling Temperature controls per-token randomness during decoding; Self-Consistency samples multiple reasoning paths and votes across them; Prompt Engineering shapes input instructions rather than decoding parameters.",
+    "search_keywords": ["LLM sampling temperature", "decoding randomness parameter", "temperature top-p sampling"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.hallucination_mitigation",
+    "canonical_term": "Hallucination Mitigation",
+    "chinese_term": "幻觉缓解",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "industry_common",
+    "aliases": [
+      "Hallucination Reduction",
+      "Grounding",
+      "Factuality Alignment",
+      "幻觉治理",
+      "事实性校验"
+    ],
+    "slang": [
+      "让模型别瞎编",
+      "加检索和引用防幻觉",
+      "输出后校验事实",
+      "不确定就说不知道"
+    ],
+    "slang_records": [
+      {"expr": "加检索和引用防幻觉", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "不确定就说不知道", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Engineering techniques—retrieval grounding, citation requirements, self-verification, constrained decoding, and confidence thresholds—that reduce unsupported or fabricated model outputs.",
+    "related_terms": ["LLM Hallucination", "Retrieval-Augmented Generation", "RAG Evaluation"],
+    "confusable_terms": ["LLM Hallucination", "Retrieval-Augmented Generation"],
+    "disambiguation": "Hallucination Mitigation is the set of preventive and corrective techniques; LLM Hallucination is the failure mode itself; RAG is one grounding architecture used for mitigation rather than a complete strategy.",
+    "search_keywords": ["hallucination mitigation LLM", "grounding citations verification", "LLM factuality guardrails"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.multi_agent_debate",
+    "canonical_term": "Multi-Agent Debate",
+    "chinese_term": "多智能体辩论",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "Agent Debate",
+      "Debate Prompting",
+      "Multi-Agent Discussion",
+      "多 Agent 辩论",
+      "智能体辩论"
+    ],
+    "slang": [
+      "让几个 Agent 互相吵架找答案",
+      "正反方辩论再投票",
+      "多角色互怼提高准确率",
+      "让 Agent 互相挑错"
+    ],
+    "slang_records": [
+      {"expr": "让几个 Agent 互相吵架找答案", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "让 Agent 互相挑错", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A prompting and orchestration pattern where multiple agent instances propose answers, critique each other's reasoning over rounds, and converge through a judge or vote to improve factuality and reasoning.",
+    "related_terms": ["Agent Orchestration", "Self-Consistency", "Agent Sandbox"],
+    "confusable_terms": ["Agent Orchestration", "Self-Consistency"],
+    "disambiguation": "Multi-Agent Debate uses adversarial or collaborative agent rounds to refine an answer; Agent Orchestration is general control-flow infrastructure; Self-Consistency samples independent single-model paths and aggregates votes without inter-agent critique.",
+    "search_keywords": ["multi-agent debate LLM", "agent debate prompting", "collaborative critique agent"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.agent_sandbox",
+    "canonical_term": "Agent Sandbox",
+    "chinese_term": "智能体沙箱",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "infrastructure",
+    "register": "industry_common",
+    "aliases": [
+      "Execution Sandbox",
+      "Secure Agent Runtime",
+      "Code Execution Sandbox",
+      "代码执行沙箱",
+      "隔离执行环境"
+    ],
+    "slang": [
+      "给 Agent 关进隔离沙箱跑代码",
+      "别让 AI 删我文件",
+      "容器里跑工具调用",
+      "权限最小化的执行盒子"
+    ],
+    "slang_records": [
+      {"expr": "给 Agent 关进隔离沙箱跑代码", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别让 AI 删我文件", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An isolated execution environment—container, VM, or restricted runtime—with scoped filesystem, network, and resource limits where an agent can run generated code and tools without damaging the host.",
+    "related_terms": ["Harness Engineering", "Guardrails", "Tool Calling"],
+    "confusable_terms": ["Harness Engineering", "Guardrails"],
+    "disambiguation": "Agent Sandbox isolates execution of agent actions; Harness Engineering designs the full agent runtime and feedback loop including tools; Guardrails enforce content and policy checks on model I/O.",
+    "search_keywords": ["agent sandbox isolation", "code execution sandbox LLM", "secure agent runtime container"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.rag_evaluation",
+    "canonical_term": "RAG Evaluation",
+    "chinese_term": "RAG 评估",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "emerging_concept",
+    "aliases": [
+      "Retrieval Evaluation",
+      "RAG Metrics",
+      "RAGAS",
+      "检索问答评测",
+      "知识库问答评测"
+    ],
+    "slang": [
+      "测 RAG 答得准不准",
+      "看召回率和忠实度",
+      "评 faithfulness 和 context precision",
+      "给知识库问答打分"
+    ],
+    "slang_records": [
+      {"expr": "测 RAG 答得准不准", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "看召回率和忠实度", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Evaluating retrieval-augmented systems across retrieval quality (recall, context precision) and generation quality (faithfulness, answer relevance, citation correctness), often with LLM-as-judge frameworks such as RAGAS.",
+    "related_terms": ["Retrieval-Augmented Generation", "Evaluation Harness", "Hallucination Mitigation"],
+    "confusable_terms": ["Model Evaluation", "Retrieval-Augmented Generation"],
+    "disambiguation": "RAG Evaluation scores the combined retriever-plus-generator pipeline and separates retrieval failures from generation failures; Model Evaluation benchmarks standalone model capability; RAG is the architecture being evaluated.",
+    "search_keywords": ["RAG evaluation metrics RAGAS", "retrieval faithfulness context precision", "RAG benchmark pipeline"],
+    "source": ["RAGAS / Community (2023-2024)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.semantic_search",
+    "canonical_term": "Semantic Search",
+    "chinese_term": "语义搜索",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Vector Search",
+      "Dense Semantic Search",
+      "自然语言语义检索",
+      "向量相似度搜索"
+    ],
+    "slang": [
+      "按意思搜而不是按关键词搜",
+      "搜意思相近的文档",
+      "用 embedding 做检索",
+      "相似度召回"
+    ],
+    "slang_records": [
+      {"expr": "按意思搜而不是按关键词搜", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Retrieval based on embedding similarity that matches queries to documents by meaning and intent rather than exact lexical overlap, enabling natural-language search over unstructured corpora.",
+    "related_terms": ["Embeddings", "Vector Database", "Dense Retrieval", "Hybrid Retrieval"],
+    "confusable_terms": ["Dense Retrieval", "Embeddings"],
+    "disambiguation": "Semantic Search is the broader application capability matching queries by meaning; Dense Retrieval is the specific dense-vector retrieval method; Embeddings are the underlying representations.",
+    "search_keywords": ["semantic search embeddings", "meaning-based retrieval", "vector similarity search"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.eval_harness",
+    "canonical_term": "Evaluation Harness",
+    "chinese_term": "评测框架",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Eval Harness",
+      "Eval Framework",
+      "Automated Evaluation Pipeline",
+      "评测工具链",
+      "自动化评测框架"
+    ],
+    "slang": [
+      "搭一套自动跑评测的架子",
+      "用 lm-eval-harness 跑分",
+      "把评测用例和打分脚本串起来",
+      "CI 里自动跑评测"
+    ],
+    "slang_records": [
+      {"expr": "搭一套自动跑评测的架子", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Reusable tooling that standardizes loading evaluation datasets, executing model or agent runs, applying metrics or judges, and reporting reproducible scores, often integrated into CI pipelines.",
+    "related_terms": ["Model Evaluation", "RAG Evaluation", "Agentic Coding"],
+    "confusable_terms": ["Model Evaluation", "RAG Evaluation"],
+    "disambiguation": "Evaluation Harness is the automation framework executing evals; Model Evaluation is the assessment practice and metric definition; RAG Evaluation is a domain-specific evaluation target.",
+    "search_keywords": ["LLM evaluation harness", "eval framework automation", "lm-eval-harness benchmark runner"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.react_agent",
+    "canonical_term": "ReAct",
+    "chinese_term": "ReAct 推理行动模式",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "ReAct Agent",
+      "Reasoning and Acting",
+      "Reason-Act Loop",
+      "推理行动循环"
+    ],
+    "slang": [
+      "边想边做循环",
+      "Thought/Action/Observation 循环",
+      "先思考再调工具看结果",
+      "ReAct 套路"
+    ],
+    "slang_records": [
+      {"expr": "先思考再调工具看结果", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "边想边做循环", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An agent prompting and control pattern that interleaves explicit reasoning traces (Thought) with tool actions (Action) and observations (Observation) so the model can plan, act, and adapt iteratively.",
+    "related_terms": ["Agent Loop", "Agent Planning", "Chain-of-Thought", "Tool Calling"],
+    "confusable_terms": ["Agent Loop", "Chain-of-Thought"],
+    "disambiguation": "ReAct is a specific Thought-Action-Observation prompting pattern; Agent Loop is the general runtime that repeatedly calls the model and executes actions; Chain-of-Thought is reasoning-only prompting without tool actions.",
+    "search_keywords": ["ReAct agent reasoning acting", "Thought Action Observation loop", "tool-using LLM pattern"],
+    "source": ["Shunyu Yao et al., ReAct (ICLR 2023)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.chain_of_thought",
+    "canonical_term": "Chain-of-Thought",
+    "chinese_term": "思维链",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "CoT",
+      "Chain of Thought Prompting",
+      "Step-by-Step Reasoning",
+      "推理链",
+      "逐步推理提示"
+    ],
+    "slang": [
+      "让模型一步步想",
+      "先写推理过程再给答案",
+      "加一句 think step by step",
+      "把思路链写出来"
+    ],
+    "slang_records": [
+      {"expr": "让模型一步步想", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "加一句 think step by step", "register": "community_slang", "source": "Community (2022)", "recorded_at": "2026-12"}
+    ],
+    "definition": "A prompting technique that elicits intermediate reasoning steps before a final answer, improving performance on multi-step arithmetic, logic, and planning tasks.",
+    "related_terms": ["Tree of Thoughts", "ReAct", "Self-Consistency"],
+    "confusable_terms": ["Tree of Thoughts", "ReAct"],
+    "disambiguation": "Chain-of-Thought produces a single linear reasoning trace; Tree of Thoughts explores and backtracks across candidate thought branches; ReAct interleaves reasoning with external tool actions and observations.",
+    "search_keywords": ["chain-of-thought prompting", "step-by-step reasoning LLM", "CoT reasoning trace"],
+    "source": ["Jason Wei et al., Chain-of-Thought Prompting (NeurIPS 2022)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.task_decomposition",
+    "canonical_term": "Task Decomposition",
+    "chinese_term": "任务分解",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "industry_common",
+    "aliases": [
+      "Problem Decomposition",
+      "Subtask Decomposition",
+      "任务拆解",
+      "子任务划分"
+    ],
+    "slang": [
+      "把大任务拆小任务",
+      "先拆步骤再逐个搞定",
+      "分而治之喂给 Agent",
+      "拆成 checklist 执行"
+    ],
+    "slang_records": [
+      {"expr": "把大任务拆小任务", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "拆成 checklist 执行", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Breaking a complex goal into smaller, independently executable subtasks or milestones that can be routed to tools, prompts, or sub-agents and verified separately.",
+    "related_terms": ["Agent Planning", "Agent Orchestration", "Chain-of-Thought"],
+    "confusable_terms": ["Agent Planning", "Agent Orchestration"],
+    "disambiguation": "Task Decomposition is the structural splitting of work into subtasks; Agent Planning sequences subtasks and adapts them; Agent Orchestration executes and coordinates the resulting work across agents.",
+    "search_keywords": ["task decomposition LLM", "goal decomposition agent", "subtask planning"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.agent_loop",
+    "canonical_term": "Agent Loop",
+    "chinese_term": "智能体循环",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "emerging_concept",
+    "aliases": [
+      "Agentic Loop",
+      "Observe-Plan-Act Loop",
+      "Reason-Act Loop",
+      "Agent 主循环"
+    ],
+    "slang": [
+      "Agent 主循环转起来",
+      "想一步做一步看反馈",
+      "循环到任务完成",
+      "while 循环调模型和工具"
+    ],
+    "slang_records": [
+      {"expr": "想一步做一步看反馈", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "while 循环调模型和工具", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The runtime control loop that repeatedly assembles context, calls the model, parses tool calls, executes actions, observes results, and decides whether to continue or terminate.",
+    "related_terms": ["ReAct", "Harness Engineering", "Agent Planning"],
+    "confusable_terms": ["ReAct", "Harness Engineering"],
+    "disambiguation": "Agent Loop is the runtime iteration mechanism; ReAct is a reasoning-and-acting prompt pattern executed inside it; Harness Engineering is the broader design of tools, sandboxes, and feedback around the loop.",
+    "search_keywords": ["agent execution loop", "observe plan act loop", "LLM agent control loop"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.in_context_learning",
+    "canonical_term": "In-Context Learning",
+    "chinese_term": "上下文学习",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "ICL",
+      "In-Context Prompting",
+      "Few-Shot Learning in Context",
+      "上下文内学习",
+      "少样本上下文学习"
+    ],
+    "slang": [
+      "不用微调直接给例子",
+      "在 prompt 里塞几个示例",
+      "现场教模型做事",
+      "靠上下文学会任务"
+    ],
+    "slang_records": [
+      {"expr": "不用微调直接给例子", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A model's ability to adapt to a task from instructions and demonstrations supplied in the prompt context alone, without gradient updates to its weights.",
+    "related_terms": ["Prompt Engineering", "Context Engineering", "Retrieval-Augmented Generation"],
+    "confusable_terms": ["Prompt Engineering", "Parameter-Efficient Fine-Tuning"],
+    "disambiguation": "In-Context Learning is the capability to learn from prompt examples without weight updates; Prompt Engineering is how prompts and demonstrations are authored; PEFT actually updates small sets of weights.",
+    "search_keywords": ["in-context learning LLM", "few-shot prompting capability", "ICL no weight update"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.tree_of_thoughts",
+    "canonical_term": "Tree of Thoughts",
+    "chinese_term": "思维树",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "ToT",
+      "Tree-of-Thought Prompting",
+      "思维树推理",
+      "树状推理搜索"
+    ],
+    "slang": [
+      "让模型多线程思考再剪枝",
+      "生成多个思路分支比较",
+      "像下棋一样搜索推理路径",
+      "思维树搜索"
+    ],
+    "slang_records": [
+      {"expr": "生成多个思路分支比较", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A reasoning framework that expands multiple candidate thoughts, evaluates them with a heuristic or model, and searches or backtracks over branches to solve problems requiring exploration.",
+    "related_terms": ["Chain-of-Thought", "Self-Consistency", "Agent Planning"],
+    "confusable_terms": ["Chain-of-Thought", "Self-Consistency"],
+    "disambiguation": "Tree of Thoughts explores branching thoughts with evaluation and backtracking; Chain-of-Thought follows one linear trace; Self-Consistency samples independent complete chains and majority-votes.",
+    "search_keywords": ["Tree of Thoughts prompting", "branching reasoning search", "ToT LLM"],
+    "source": ["Shunyu Yao et al., Tree of Thoughts (NeurIPS 2023)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.self_consistency",
+    "canonical_term": "Self-Consistency",
+    "chinese_term": "自洽性采样",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Self-Consistency Decoding",
+      "Majority-Vote Sampling",
+      "自洽解码",
+      "多路径投票"
+    ],
+    "slang": [
+      "多跑几次投票取多数",
+      "采样多条推理链选一致答案",
+      "让它自己和自己对齐",
+      "多次生成取众数"
+    ],
+    "slang_records": [
+      {"expr": "多跑几次投票取多数", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A decoding and prompting strategy that samples multiple independent reasoning paths at non-zero temperature and selects the most consistent final answer by majority vote or aggregation.",
+    "related_terms": ["Chain-of-Thought", "Sampling Temperature", "Multi-Agent Debate"],
+    "confusable_terms": ["Multi-Agent Debate", "Sampling Temperature"],
+    "disambiguation": "Self-Consistency aggregates independent samples from one model without interaction; Multi-Agent Debate uses agents that critique each other across rounds; Sampling Temperature is the randomness knob enabling diverse samples.",
+    "search_keywords": ["self-consistency decoding", "majority vote reasoning samples", "multi-sample LLM aggregation"],
+    "source": ["Xuezhi Wang et al., Self-Consistency (ICLR 2023)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.speculative_decoding",
+    "canonical_term": "Speculative Decoding",
+    "chinese_term": "推测解码",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Speculative Sampling",
+      "Draft-Target Decoding",
+      "推测采样",
+      "草稿模型加速解码"
+    ],
+    "slang": [
+      "小模型先猜大模型来验",
+      "草稿模型并行提速",
+      "白嫖几倍解码速度",
+      "先猜几个 token 再验证"
+    ],
+    "slang_records": [
+      {"expr": "先猜几个 token 再验证", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An inference acceleration technique where a small draft model proposes several tokens and a larger target model verifies them in one forward pass, preserving the target distribution while reducing latency.",
+    "related_terms": ["Inference Serving", "Model Quantization", "Context Window"],
+    "confusable_terms": ["Model Quantization", "Inference Serving"],
+    "disambiguation": "Speculative Decoding accelerates generation by parallel verification of draft tokens; Model Quantization reduces weight precision; Inference Serving is the deployment system that can enable either optimization.",
+    "search_keywords": ["speculative decoding LLM", "draft model verification inference", "speculative sampling latency"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.dense_retrieval",
+    "canonical_term": "Dense Retrieval",
+    "chinese_term": "稠密检索",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "formal_standard",
+    "aliases": [
+      "Dense Vector Retrieval",
+      "Bi-Encoder Retrieval",
+      "双塔稠密检索",
+      "向量召回"
+    ],
+    "slang": [
+      "用双塔模型做召回",
+      "把 query 和文档都编码成向量比相似度",
+      "做 embedding 检索",
+      "向量近邻召回"
+    ],
+    "slang_records": [
+      {"expr": "用双塔模型做召回", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "向量近邻召回", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A retrieval method that encodes queries and documents into dense vectors using learned encoders, such as bi-encoders, and retrieves nearest neighbors by similarity to capture paraphrases beyond keyword match.",
+    "related_terms": ["Embeddings", "Semantic Search", "Hybrid Retrieval", "Vector Database"],
+    "confusable_terms": ["Semantic Search", "Hybrid Retrieval"],
+    "disambiguation": "Dense Retrieval is the dense-vector retrieval method using learned encoders; Semantic Search is the broader application capability; Hybrid Retrieval fuses lexical BM25 with dense candidates.",
+    "search_keywords": ["dense retrieval bi-encoder", "dense passage retrieval DPR", "embedding nearest neighbor recall"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "ai.context_compression",
+    "canonical_term": "Context Compression",
+    "chinese_term": "上下文压缩",
+    "domain": "ai_agent",
+    "priority": "P0",
+    "concept_type": "ai_technique",
+    "register": "emerging_concept",
+    "aliases": [
+      "Prompt Compression",
+      "Context Summarization",
+      "上下文压缩管理",
+      "长上下文压缩"
+    ],
+    "slang": [
+      "把历史对话摘要压缩",
+      "token 太多了先压一压",
+      "压缩上下文省窗口",
+      "把长文档浓缩成要点再喂"
+    ],
+    "slang_records": [
+      {"expr": "token 太多了先压一压", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "把历史对话摘要压缩", "register": "emerging_concept", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Reducing the token footprint of instructions, conversation history, retrieved passages, or tool outputs—via summarization, pruning, or learned compression—to fit the context window while preserving task-critical information.",
+    "related_terms": ["Context Window", "Context Engineering", "Chunking"],
+    "confusable_terms": ["Context Window", "Context Engineering"],
+    "disambiguation": "Context Compression shrinks content to fit a token budget; Context Window is the model's capacity limit; Context Engineering is the broader discipline deciding what enters the window and how it is structured.",
+    "search_keywords": ["context compression LLM", "prompt compression summarization", "context window token budget"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  }
+]

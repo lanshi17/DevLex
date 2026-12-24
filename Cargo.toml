@@ -3,7 +3,7 @@ name = "devlex"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "DevLex: a Rust developer-tooling CLI with a reusable library core."
+description = "DevLex: Developer Language & Terminology Retrieval CLI with a reusable library core."
 license = "GPL-3.0-only"
 
 [dependencies]

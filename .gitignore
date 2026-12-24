@@ -4,3 +4,17 @@
 .dsh-pi/
 .env
 .env.local
+.venv/
+__pycache__/
+*.pyc
+artifacts/
+*.sqlite
+*.db
+*.safetensors
+*.bin
+*.pt
+
+data/training/train.jsonl
+data/training/val.jsonl
+data/training_v3/train.jsonl
+data/training_v3/val.jsonl

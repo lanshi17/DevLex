@@ -1,62 +1,72 @@
 # AGENTS.md
 
-DevLex is a Rust developer-tooling CLI, published as a binary (`devlex`) over a reusable
-library (`devlex::*`). The tree was initialized on 2026-12-11 from nothing, so the scaffold
-below is the whole spec: the first substantive commit defines the tool's scope, and this
-file is expected to change with it.
+DevLex (**Developer Language & Terminology Retrieval**) is a developer jargon translator
+and professional terminology mapping engine (`Jargon / Natural Language -> Canonical Concept
+Retrieval` + `Reverse Terminology Search`). It pairs a zero-dependency Rust CLI/library
+(`devlex`) with a Python PEFT/LoRA fine-tuning, SQLite FTS5 + Dense hybrid retrieval, and
+MCP (`resolve_term`) stack.
 
 ## Layout
 
-- `src/lib.rs` — all logic lives here behind `pub` items, so `cargo test` can reach it.
-- `src/main.rs` — argument parsing and output only; keep it a thin wrapper.
-- `Cargo.toml` — package metadata, edition 2024, `rust-version = "1.85"`, zero dependencies.
-- `Cargo.lock` — committed on purpose: this is a binary crate, so the lockfile is build input.
+- `src/` — zero-dependency Rust crate (`devlex` bin + lib, edition 2024, `rust-version = "1.85"`):
+  - `src/lib.rs` — library root exposing `version()`, `json`, `catalog`, `retriever`, `cli`.
+  - `src/json.rs` — zero-dependency JSON parser and escaper.
+  - `src/catalog.rs` — 6-domain concept schema, slang register/provenance types, validator.
+  - `src/retriever.rs` — CJK-bigram + ASCII BM25-like lexical/alias/slang & reverse retriever.
+  - `src/cli.rs` — `run(args, out, err)` dispatcher (`version`, `validate`, `list`, `resolve`, `reverse`, `help`).
+  - `src/main.rs` — thin entry point forwarding to `devlex::cli::run`.
+- `data/concepts/` — 6 verified domain concept catalogs (`ai_agent`, `software_engineering`,
+  `frontend_architecture`, `visual_design`, `ui_ux`, `community_slang`).
+- `data/training/` — generated contrastive triplets (`train.jsonl`, `val.jsonl`,
+  `eval_benchmark.jsonl`, `dataset_stats.json`) with 35/25/20/10/10 ratios and hard negatives.
+- `python/devlex_ml/` — PEFT LoRA fine-tuning of `intfloat/multilingual-e5-small`
+  (`build_dataset.py`, `train_encoder.py`, `eval_encoder.py`, `export_adapter.py`),
+  SQLite FTS5 + Dense indexer/retriever (`index_sqlite.py`, `retriever.py`), and JSON-RPC
+  stdio MCP server (`mcp_server.py` exposing `resolve_term`).
+- `cluster/` — `peft-cluster-finetuning` Slurm config (`config.yaml`), resource plan
+  (`resource_plan.json`), and syntax-verified Slurm batch script (`job.sbatch`) for `furong`.
+- `tests/test_devlex_ml.py` — Python unit/integration test suite.
+- `artifacts/` (gitignored) — trained LoRA checkpoints, adapters, eval reports, `devlex.sqlite`.
+- `Cargo.toml` / `Cargo.lock` — Rust package metadata and committed lockfile.
 
 ## Build and test
 
-Run from the repo root. Each command was executed on this machine (cargo 1.100.1,
-rustc 1.100.1, clippy 0.1.100, rustfmt 1.11.0) and passed:
+Run from the repo root with writable `TMPDIR`:
 
 ```bash
+export TMPDIR="$PWD/target/tmp" && mkdir -p "$TMPDIR"
 cargo build                                  # compile bin + lib
 cargo test                                   # unit tests + doctests
 cargo clippy --all-targets -- -D warnings    # lint
 cargo fmt --check                            # formatting
 ./target/debug/devlex                        # smoke test -> prints "devlex 0.1.0"
+./target/debug/devlex validate               # validate 6-domain concept catalog
+PYTHONPATH=python .venv/bin/python -m unittest discover -s tests -v
 ```
 
-The **gate** is all four of build/test/clippy/fmt green. Quote the command and its result
-when reporting work; a change is done when the gate passes, not when it compiles.
+The Rust **gate** is all four of build/test/clippy/fmt green. Quote the command and its
+result when reporting work; a change is done when the gate passes, not when it compiles.
 
 ## Conventions
 
-- Land behaviour as a `pub` fn in `src/lib.rs` with a `#[cfg(test)] mod tests` case beside
-  it, then call it from `src/main.rs`. Logic with no unit test is unfinished work.
-- Prefer std. When a crate is genuinely needed, add it with a one-line note on what it buys.
-- Bump `edition` and `rust-version` together, and only when a real feature needs the bump.
-- Keep `main.rs` free of business logic; if a function needs a test, it belongs in the lib.
-- Document public items with `///` — that is what makes `cargo doc` and doctests useful.
+- Land Rust behaviour as `pub` items under `src/` with `#[cfg(test)] mod tests` beside them;
+  keep `src/main.rs` free of business logic.
+- Prefer `std` in Rust. When a crate is genuinely needed, add it with a one-line note on what
+  it buys.
+- Keep `artifacts/`, `.venv/`, weights, and SQLite build outputs gitignored.
+- Follow `peft-cluster-finetuning` rules for Slurm runs: never submit/cancel without explicit
+  user confirmation, never assume cluster partition/account/QoS/GPU memory, and validate
+  checkpoints with `validate_checkpoint.py`.
 
 ## Known pitfalls
 
-- **`TMPDIR` is read-only here.** `/mnt/data/tmp/lanshi` is mounted read-only, so the doctest
-  stage of `cargo test` dies with `ReadOnlyFilesystem`. Fix per shell:
-
-  ```bash
-  export TMPDIR="$PWD/target/tmp" && mkdir -p "$TMPDIR"
-  ```
-
-  Git needs the same fix: with the default `TMPDIR`, `git commit` dies with
-  `unable to create temporary file: Read-only file system`. Export it before any
-  git write.
-
-- `cargo test` runs bin, lib, and doctest stages separately; `cargo test --lib` passes while
-  the doctest stage can still fail, so run the plain command.
-- `target/` is gitignored, so a missing `./target/debug/devlex` means the build was skipped,
-  not that the binary is broken.
-- Bin and lib share the name `devlex`: `devlex::version()` resolves from `main.rs` with no
-  `extern crate` line. Don't "fix" that by renaming the lib.
-- The repo is initialized with `origin` = `git@github.com:lanshi17/DevLex.git` (branch `master`).
-- **Plain `ssh` fails here**: `/etc/ssh/ssh_config.d` is owned by `nobody:nogroup`, so `ssh` exits
-  with `Bad owner or permissions ...` before reading the key. Git over SSH needs the user config
-  explicitly: `GIT_SSH_COMMAND="ssh -F ~/.ssh/config" git push -u origin master`.
+- **`TMPDIR` is read-only here.** `/mnt/data/tmp/lanshi` is mounted read-only, so `cargo test`
+  doctests and `git commit` fail unless `export TMPDIR="$PWD/target/tmp" && mkdir -p "$TMPDIR"`.
+- **`HF_ENDPOINT` redirect**: `hf-mirror.com` may return HTTP 308 to `huggingface.co`; set
+  `HF_ENDPOINT=https://huggingface.co` (with local proxy `127.0.0.1:7890`) when fetching
+  models from Hugging Face Hub.
+- **Plain `ssh` fails here**: `/etc/ssh/ssh_config.d` is owned by `nobody:nogroup`; use
+  `ssh -F ~/.ssh/config ...` and `GIT_SSH_COMMAND="ssh -F ~/.ssh/config" git push`.
+- `cargo test` runs bin, lib, and doctest stages separately; run plain `cargo test`.
+- Bin and lib share the name `devlex`: `devlex::version()` resolves from `main.rs` cleanly.
+- The repo is initialized with `origin` = `git@github.com:lanshi17/DevLex.git` (`master`).

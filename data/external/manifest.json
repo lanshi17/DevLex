@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-22T04:35:59Z",
+  "collector": "python/devlex_ml/collect_external_data.py",
+  "concept_count": 300,
+  "sources": [
+    {
+      "name": "wikidata",
+      "file": "wikidata_concepts.jsonl",
+      "rows": 84,
+      "url": "https://www.wikidata.org/w/api.php",
+      "license": "CC0-1.0",
+      "notes": "High-precision exact Wikidata label matches for canonical/slash-part/zh terms with domain-keyword description filtering; batch entity details include en/zh labels, aliases, descriptions, sitelinks."
+    },
+    {
+      "name": "wikipedia",
+      "file": "wikipedia_concepts.jsonl",
+      "rows": 130,
+      "url": "https://www.wikipedia.org/",
+      "license": {
+        "en": {
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+        },
+        "zh": {
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh"
+        }
+      },
+      "notes": "Intro extracts for Wikidata-matched en/zh articles."
+    },
+    {
+      "name": "wiktionary",
+      "file": "wiktionary_entries.jsonl",
+      "rows": 20,
+      "url": "https://www.wiktionary.org/",
+      "license": {
+        "en": {
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+        },
+        "zh": {
+          "license": "Creative Commons Attribution-Share Alike 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh"
+        }
+      },
+      "notes": "Exact-title dictionary extracts; matched_concept_ids populated by normalized term overlap."
+    },
+    {
+      "name": "mdn-glossary",
+      "file": "mdn_glossary.jsonl",
+      "rows": 24,
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary",
+      "license": "CC-BY-SA-2.5",
+      "notes": "Matched via normalized term/alias equality plus curated slug mappings; 615 glossary slugs scanned.",
+      "slug_count": 615
+    },
+    {
+      "name": "github-glossaries",
+      "file": "github_glossaries.jsonl",
+      "rows": 298,
+      "url": {
+        "do-community/developer-glossary": "https://github.com/do-community/developer-glossary",
+        "setube/github-chinese": "https://github.com/setube/github-chinese",
+        "microsoft/Microsoft-AI-Decision-Framework": "https://github.com/microsoft/Microsoft-AI-Decision-Framework"
+      },
+      "license": "MIT",
+      "repo_row_counts": {
+        "do-community/developer-glossary": 48,
+        "setube/github-chinese": 153,
+        "microsoft/Microsoft-AI-Decision-Framework": 97
+      },
+      "notes": "Markdown glossaries parsed into term/definition/translation rows with source URLs."
+    },
+    {
+      "name": "stackoverflow",
+      "file": "stackoverflow_queries.jsonl",
+      "rows": 2459,
+      "url": "https://api.stackexchange.com/2.3/questions",
+      "license": "CC BY-SA 4.0 (per item content_license)",
+      "notes": "Real developer question titles from selected Stack Overflow tags; domains are weak tag-based hints, not canonical concept labels.",
+      "input_tag_count": 30,
+      "requests_used": 30,
+      "skipped_tags": [],
+      "quota_remaining": 270
+    },
+    {
+      "name": "alias_candidates",
+      "file": "alias_candidates.jsonl",
+      "rows": 203,
+      "url": "derived from wikidata, github-glossaries, mdn-glossary",
+      "license": "mixed (see per-row license)",
+      "notes": "Unreviewed alias/translation candidates mapped by exact normalized term match; requires curation before merging into data/concepts."
+    },
+    {
+      "name": "stackoverflow_labeled",
+      "file": "stackoverflow_labeled.jsonl",
+      "rows": 343,
+      "url": "derived from stackoverflow_queries.jsonl",
+      "license": "CC BY-SA (per item; see source rows)",
+      "notes": "Rule-based silver labels (rule_lexical_silver), not human annotations; high-confidence single-label rows only.",
+      "input_count": 2459,
+      "auto_labeled_count": 343,
+      "concepts_covered": 43,
+      "status_counts": {
+        "unmatched": 2098,
+        "auto_labeled": 343,
+        "needs_review": 18
+      },
+      "top_concepts": [
+        [
+          "se.caching",
+          80
+        ],
+        [
+          "se.microservices",
+          55
+        ],
+        [
+          "ux.wcag",
+          37
+        ],
+        [
+          "se.unit_test",
+          29
+        ],
+        [
+          "se.design_patterns",
+          23
+        ],
+        [
+          "ai.embeddings",
+          15
+        ],
+        [
+          "se.refactoring",
+          15
+        ],
+        [
+          "se.mocking",
+          12
+        ],
+        [
+          "se.dependency_injection",
+          8
+        ],
+        [
+          "ai.tokenization",
+          8
+        ],
+        [
+          "visual.aspect_ratio",
+          7
+        ],
+        [
+          "fe.hooks",
+          6
+        ],
+        [
+          "ux.navigation",
+          6
+        ],
+        [
+          "ai.vector_database",
+          4
+        ],
+        [
+          "ai.structured_outputs",
+          3
+        ],
+        [
+          "se.ddd",
+          2
+        ],
+        [
+          "slang.dead_code",
+          2
+        ],
+        [
+          "ai.context_window",
+          2
+        ],
+        [
+          "se.legacy_code",
+          2
+        ],
+        [
+          "ux.keyboard_shortcuts",
+          2
+        ]
+      ]
+    },
+    {
+      "name": "stackoverflow_candidates",
+      "file": "stackoverflow_candidates.jsonl",
+      "rows": 361,
+      "url": "derived from stackoverflow_queries.jsonl",
+      "license": "CC BY-SA (per item; see source rows)",
+      "notes": "Candidate concept shortlists with label_status (auto_labeled/needs_review/unmatched) for review."
+    }
+  ],
+  "license_notice": "External rows retain their upstream licenses and source URLs; review before redistribution or merging. No real query logs are fabricated; Stack Overflow rows are genuine public questions."
+}

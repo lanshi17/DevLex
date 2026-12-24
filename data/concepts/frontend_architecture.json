@@ -1,0 +1,1500 @@
+[
+  {
+    "concept_id": "fe.component_composition",
+    "canonical_term": "Component Composition",
+    "chinese_term": "组件组合",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Composable Components",
+      "UI Composition",
+      "组合式组件设计"
+    ],
+    "slang": [
+      "组件拼装",
+      "像搭乐高一样拼页面",
+      "别用一堆布尔 props 堆大组件而是拼小组件"
+    ],
+    "slang_records": [
+      {"expr": "组件拼装", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "像搭乐高一样拼页面", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Building complex user interfaces by combining small, single-purpose components via children/slots rather than deep inheritance hierarchies or bloated prop flags.",
+    "related_terms": ["Compound Components", "Atomic Design", "Modularization / Decoupling"],
+    "confusable_terms": ["Compound Components", "Atomic Design"],
+    "disambiguation": "Component Composition is the general principle of combining small components; Compound Components is a specific API pattern sharing implicit state among subcomponents; Atomic Design is a 5-tier taxonomy.",
+    "search_keywords": ["React component composition", "slot based UI architecture", "composable frontend components"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.atomic_design",
+    "canonical_term": "Atomic Design",
+    "chinese_term": "原子设计",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Atoms Molecules Organisms",
+      "原子化设计系统",
+      "分层组件体系"
+    ],
+    "slang": [
+      "按原子分子组织模板拆组件",
+      "从小按钮一层层拼成大模块和页面"
+    ],
+    "slang_records": [
+      {"expr": "从小按钮一层层拼成大模块和页面", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A design-system methodology by Brad Frost that organizes UI building blocks into five hierarchical levels: atoms, molecules, organisms, templates, and pages.",
+    "related_terms": ["Component Composition", "Design Tokens", "Visual Consistency"],
+    "confusable_terms": ["Component Composition", "Design Tokens"],
+    "disambiguation": "Atomic Design is a hierarchical naming/structuring methodology for UI systems; Design Tokens are the low-level visual variables (color, spacing, type) styling those components.",
+    "search_keywords": ["atomic design system", "atoms molecules organisms UI", "component library taxonomy"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.headless_ui",
+    "canonical_term": "Headless UI",
+    "chinese_term": "无头组件",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Unstyled Primitives",
+      "Headless Component Library",
+      "无样式交互组件"
+    ],
+    "slang": [
+      "只管交互和无障碍不管样式的组件",
+      "把逻辑和皮分开的组件库",
+      "像 Radix/Headless UI 那样自己画皮肤"
+    ],
+    "slang_records": [
+      {"expr": "把逻辑和皮分开的组件库", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "UI component primitives that provide state management, keyboard navigation, focus trapping, and ARIA accessibility behavior without imposing default visual styles.",
+    "related_terms": ["Compound Components", "Design Tokens", "Component Composition"],
+    "confusable_terms": ["Component Library", "CSS-in-JS"],
+    "disambiguation": "Traditional UI kits ship fixed visual themes; Headless UI ships behavior and accessibility primitives while leaving visual styling completely to your design system.",
+    "search_keywords": ["headless UI components", "Radix primitives unstyled accessible", "headless design system"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.compound_components",
+    "canonical_term": "Compound Components",
+    "chinese_term": "复合组件模式",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Compound Component Pattern",
+      "Shared-Context Subcomponents",
+      "组合子组件 API"
+    ],
+    "slang": [
+      "用 Tabs.List Tabs.Item 这种点号拼组件",
+      "父子组件暗中共享状态不用一层层传 props"
+    ],
+    "slang_records": [
+      {"expr": "父子组件暗中共享状态不用一层层传 props", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A component API pattern where a parent component and cooperating subcomponents (e.g., `<Tabs>`, `<Tabs.List>`, `<Tabs.Panel>`) share implicit state via context while letting callers control markup order.",
+    "related_terms": ["Component Composition", "Headless UI", "State Management"],
+    "confusable_terms": ["Component Composition", "Higher-Order Component"],
+    "disambiguation": "Compound Components is a specific shared-context subcomponent pattern; Component Composition is the broader concept of assembling UI from smaller pieces.",
+    "search_keywords": ["compound components pattern React", "Radix compound component API"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.design_tokens",
+    "canonical_term": "Design Tokens",
+    "chinese_term": "设计令牌",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Semantic Theme Variables",
+      "Design System Tokens",
+      "视觉变量规范",
+      "主题 Token"
+    ],
+    "slang": [
+      "把颜色间距圆角全抽成语义变量",
+      "不要写死色值方便一键切暗黑模式",
+      "设计和前端共用的样式字典"
+    ],
+    "slang_records": [
+      {"expr": "不要写死色值方便一键切暗黑模式", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Platform-agnostic, named semantic variables storing core visual design decisions—colors, typography scales, spacing, radii, shadows, and motion timings—shared across Figma and production code.",
+    "related_terms": ["Visual Consistency", "Atomic Design", "Color Harmony"],
+    "confusable_terms": ["CSS Custom Properties", "Theme Config"],
+    "disambiguation": "CSS custom properties are one web delivery format; Design Tokens are the cross-platform semantic specification (primitive -> semantic -> component tiers) bridging design tools and code.",
+    "search_keywords": ["design tokens W3C", "semantic design tokens Figma CSS", "multi-theme token architecture"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.css_in_js",
+    "canonical_term": "CSS-in-JS",
+    "chinese_term": "JS 内联样式方案",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Runtime CSS-in-JS",
+      "Zero-Runtime CSS-in-JS",
+      "Styled Components",
+      "JS 写样式"
+    ],
+    "slang": [
+      "把 CSS 写在 JS/TS 组件里",
+      "用 styled-components 或 Emotion 写样式"
+    ],
+    "slang_records": [
+      {"expr": "把 CSS 写在 JS/TS 组件里", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A styling approach where CSS rules are authored inside JavaScript or TypeScript modules, scoped automatically to components, and extracted either at runtime or build time.",
+    "related_terms": ["Design Tokens", "Component Composition"],
+    "confusable_terms": ["Utility-First CSS", "CSS Modules"],
+    "disambiguation": "CSS-in-JS authors styles in JS/TS; CSS Modules scopes plain `.css` files; Utility-First CSS (e.g., Tailwind) composes predefined utility classes in markup.",
+    "search_keywords": ["CSS-in-JS zero runtime", "styled-components vs CSS modules Tailwind"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.responsive_design",
+    "canonical_term": "Responsive Design",
+    "chinese_term": "响应式设计",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "RWD",
+      "Fluid Layout",
+      "Mobile-First Responsive",
+      "多端自适应排版"
+    ],
+    "slang": [
+      "电脑手机打开都不变形",
+      "拉宽拉窄窗口页面自己跟着流式排",
+      "一套页面适配所有屏幕尺寸"
+    ],
+    "slang_records": [
+      {"expr": "电脑手机打开都不变形", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Designing a single fluid layout using flexible grids, relative units, container queries, and CSS media queries so the UI continuously adapts across arbitrary viewport sizes.",
+    "related_terms": ["Adaptive Layout", "Bento Grid"],
+    "confusable_terms": ["Adaptive Layout"],
+    "disambiguation": "Responsive Design flows continuously with fluid grids across any width; Adaptive Layout snaps between distinct fixed layouts tailored to specific device breakpoints.",
+    "search_keywords": ["responsive web design fluid grid", "CSS container queries responsive"],
+    "source": ["Developer Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.adaptive_layout",
+    "canonical_term": "Adaptive Layout",
+    "chinese_term": "自适应断点布局",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Adaptive Design",
+      "AWD",
+      "Breakpoint-Specific Layouts",
+      "按设备切换布局"
+    ],
+    "slang": [
+      "桌面端和移动端分别做几套固定布局切换",
+      "按屏幕档位直接换一套排版结构"
+    ],
+    "slang_records": [
+      {"expr": "按屏幕档位直接换一套排版结构", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A multi-device layout strategy that detects screen size or device class and serves distinct, purpose-built fixed layout templates for discrete breakpoints (e.g., mobile, tablet, desktop).",
+    "related_terms": ["Responsive Design", "Information Architecture"],
+    "confusable_terms": ["Responsive Design"],
+    "disambiguation": "Adaptive Layout switches between discrete fixed templates per device tier; Responsive Design smoothly reflows one continuous fluid layout.",
+    "search_keywords": ["adaptive vs responsive layout", "multi-breakpoint adaptive UI"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.state_management",
+    "canonical_term": "State Management",
+    "chinese_term": "前端状态管理",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Client State",
+      "Server Cache State",
+      "Global Store",
+      "状态同步与存储"
+    ],
+    "slang": [
+      "多组件共享数据别到处 prop drilling",
+      "管好页面数据和接口缓存同步",
+      "把本地状态和服务端状态分开管"
+    ],
+    "slang_records": [
+      {"expr": "别到处 prop drilling", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Patterns and libraries for owning, updating, deriving, and synchronizing UI state, URL state, and asynchronous server-cache state predictably across components.",
+    "related_terms": ["Compound Components", "Hydration"],
+    "confusable_terms": ["Hydration", "Caching"],
+    "disambiguation": "State Management governs reactive application state updates in the client; Hydration attaches client interactivity and initial state to server-rendered HTML.",
+    "search_keywords": ["frontend state management architecture", "server state vs client state Zustand TanStack Query"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.hydration",
+    "canonical_term": "Hydration",
+    "chinese_term": "水合",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Client Hydration",
+      "SSR Hydration",
+      "Partial Hydration",
+      "服务端渲染注水"
+    ],
+    "slang": [
+      "给服务端吐出来的静态 HTML 绑事件活过来",
+      "报 Hydration mismatch 服务端客户端渲染不一致",
+      "首屏先出静态页再注水激活交互"
+    ],
+    "slang_records": [
+      {"expr": "报 Hydration mismatch", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The browser process of attaching JavaScript event listeners and reconciling component state onto server-rendered (SSR/SSG) HTML markup so a static page becomes interactive.",
+    "related_terms": ["State Management", "Server-Side Rendering"],
+    "confusable_terms": ["Server-Side Rendering", "State Management"],
+    "disambiguation": "SSR generates HTML on the server; Hydration is the client-side step that activates that HTML with JS event handlers and state.",
+    "search_keywords": ["React hydration SSR", "partial hydration islands architecture", "hydration mismatch"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.design_to_code",
+    "canonical_term": "Design-to-Code Implementation",
+    "chinese_term": "设计稿代码还原",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Pixel-Accurate Implementation",
+      "Figma-to-Code",
+      "UI Implementation",
+      "切图还原",
+      "高保真还原"
+    ],
+    "slang": [
+      "设计稿还原",
+      "照着 Figma 1 比 1 切出来",
+      "把设计图写成前端页面",
+      "像素级复刻设计稿"
+    ],
+    "slang_records": [
+      {"expr": "设计稿还原", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "照着 Figma 1 比 1 切出来", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Translating visual design artifacts (Figma specs, design tokens, responsive behaviors, and interaction states) into accessible, maintainable production frontend code.",
+    "related_terms": ["Design Tokens", "UI Polish / Visual Refinement", "Component Composition"],
+    "confusable_terms": ["UI Polish / Visual Refinement", "Scaffolding"],
+    "disambiguation": "Design-to-Code Implementation builds the functional UI faithfully from a design spec; UI Polish refines micro-details, alignment, contrast, and feel beyond the rough implementation.",
+    "search_keywords": ["design to code Figma workflow", "pixel accurate UI implementation", "design engineering"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.accessibility",
+    "canonical_term": "Web Accessibility",
+    "chinese_term": "无障碍访问",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "a11y",
+      "WCAG Compliance",
+      "ARIA Semantics",
+      "键盘导航与读屏支持"
+    ],
+    "slang": [
+      "全键盘 Tab 能走通、读屏软件能念出来",
+      "色弱也能看清对比度",
+      "别全用 div 写按钮"
+    ],
+    "slang_records": [
+      {"expr": "别全用 div 写按钮", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Engineering interfaces with semantic HTML, keyboard operability, focus management, ARIA roles, and sufficient color contrast (WCAG) so people using assistive technologies can use them effectively.",
+    "related_terms": ["Headless UI", "Affordance", "Color Harmony"],
+    "confusable_terms": ["Usability", "Discoverability"],
+    "disambiguation": "Accessibility ensures interfaces work for users with disabilities and assistive tech (WCAG/ARIA); Usability covers general ease of use for all users.",
+    "search_keywords": ["web accessibility a11y WCAG", "ARIA keyboard focus management"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.optimistic_ui",
+    "canonical_term": "Optimistic UI",
+    "chinese_term": "乐观更新交互",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "interaction_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Optimistic Update",
+      "Instant Feedback Mutation",
+      "乐观界面更新"
+    ],
+    "slang": [
+      "点赞发消息先立刻变亮失败了再回滚",
+      "不等接口返回先假装成功让手感丝滑"
+    ],
+    "slang_records": [
+      {"expr": "不等接口返回先假装成功让手感丝滑", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Updating the client UI immediately upon a user action assuming the server mutation will succeed, and rolling back with an error notification only if the network request fails.",
+    "related_terms": ["Feedback", "State Management", "Micro-interactions"],
+    "confusable_terms": ["Skeleton Screen", "Caching"],
+    "disambiguation": "Optimistic UI predicts mutation success immediately with rollback; Skeleton Screen shows structural placeholders while initial read data is loading.",
+    "search_keywords": ["optimistic UI update React", "perceived performance mutation rollback"],
+    "source": ["DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.ssr",
+    "canonical_term": "Server-Side Rendering",
+    "chinese_term": "服务端渲染",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "SSR",
+      "Streaming SSR",
+      "服务端直出 HTML"
+    ],
+    "slang": [
+      "服务端先把页面拼好吐给浏览器加快首屏和 SEO",
+      "别让首屏白屏等 JS 下载完再画"
+    ],
+    "slang_records": [
+      {"expr": "服务端先把页面拼好吐给浏览器", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Rendering page HTML on the server per request before sending it to the browser to improve First Contentful Paint and search engine indexability, followed by client Hydration.",
+    "related_terms": ["Hydration", "State Management"],
+    "confusable_terms": ["Hydration", "Static Site Generation"],
+    "disambiguation": "SSR renders HTML dynamically on each server request; SSG pre-renders HTML at build time; Hydration activates the delivered HTML in the browser.",
+    "search_keywords": ["server-side rendering SSR streaming", "SSR vs SSG vs CSR"],
+    "source": ["Developer Glossary (MIT)", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.micro_frontends",
+    "canonical_term": "Micro-Frontends",
+    "chinese_term": "微前端",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Microfrontends",
+      "MFE",
+      "Frontend Microservices",
+      "微前端架构"
+    ],
+    "slang": [
+      "把一个大后台拆成几个独立部署的小应用拼起来",
+      "不同团队各管一块页面独立发版",
+      "用 qiankun 或 Module Federation 拼装子应用"
+    ],
+    "slang_records": [
+      {"expr": "不同团队各管一块页面独立发版", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用 qiankun 或 Module Federation 拼装子应用", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An architectural pattern that splits a large web application into independently developed, tested, deployed, and versioned frontend slices ('micro apps') composed at runtime or build time behind a unified shell.",
+    "related_terms": ["Module Federation", "Code Splitting", "Design Systems"],
+    "confusable_terms": ["Monolithic SPA", "Microservices"],
+    "disambiguation": "Micro-Frontends decompose the browser UI into independently deployable apps; Microservices decompose backend services; Code Splitting splits one app's bundles for loading efficiency.",
+    "search_keywords": ["micro frontends architecture", "Module Federation qiankun", "independently deployable frontend apps"],
+    "source": ["DevLex Curated", "micro-frontends.org"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.code_splitting",
+    "canonical_term": "Code Splitting",
+    "chinese_term": "代码分割",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "build_optimization",
+    "register": "formal_standard",
+    "aliases": [
+      "Bundle Splitting",
+      "Dynamic Import Splitting",
+      "Route-Level Splitting",
+      "按路由拆包"
+    ],
+    "slang": [
+      "别把整个站打成一个几兆的大 bundle",
+      "按路由和组件按需加载 JS",
+      "首屏只下需要的代码其他点开再加载"
+    ],
+    "slang_records": [
+      {"expr": "按路由和组件按需加载 JS", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别把整个站打成一个几兆的大 bundle", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Breaking a JavaScript bundle into smaller chunks loaded on demand via dynamic import(), route-level splits, or manual chunk configuration so the initial page load ships less code.",
+    "related_terms": ["Tree Shaking", "Lazy Loading", "Micro-Frontends"],
+    "confusable_terms": ["Tree Shaking", "Lazy Loading"],
+    "disambiguation": "Code Splitting divides output into chunks loaded on demand; Tree Shaking removes unused exports from bundles; Lazy Loading defers loading components, images, or chunks until needed.",
+    "search_keywords": ["code splitting dynamic import", "webpack vite route based splitting", "bundle splitting frontend"],
+    "source": ["DevLex Curated", "web.dev"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.tree_shaking",
+    "canonical_term": "Tree Shaking",
+    "chinese_term": "代码摇树优化",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "build_optimization",
+    "register": "formal_standard",
+    "aliases": [
+      "Dead Code Elimination",
+      "ES Module Tree Shaking",
+      "未使用代码剔除"
+    ],
+    "slang": [
+      "把没用到的导出和死代码从打包结果里摇掉",
+      "打包器自动删掉没 import 的模块代码",
+      "别整包引入 lodash 只引一个函数"
+    ],
+    "slang_records": [
+      {"expr": "打包器自动删掉没 import 的模块代码", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别整包引入 lodash 只引一个函数", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A build-time optimization that statically analyzes ES module import/export graphs and removes unreferenced exports and side-effect-free dead code from the production bundle.",
+    "related_terms": ["Code Splitting", "Core Web Vitals", "Lazy Loading"],
+    "confusable_terms": ["Code Splitting", "Minification"],
+    "disambiguation": "Tree Shaking eliminates unused module code via static analysis; Code Splitting creates additional chunks; Minification compresses names and whitespace without removing modules.",
+    "search_keywords": ["tree shaking webpack rollup", "sideEffects package.json", "dead code elimination JavaScript"],
+    "source": ["DevLex Curated", "web.dev"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.lazy_loading",
+    "canonical_term": "Lazy Loading",
+    "chinese_term": "懒加载",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "performance_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Deferred Loading",
+      "On-Demand Loading",
+      "按需加载"
+    ],
+    "slang": [
+      "滚到哪加载到哪",
+      "图片进视口才请求",
+      "先不加载点开再说"
+    ],
+    "slang_records": [
+      {"expr": "图片进视口才请求", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "滚到哪加载到哪", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Deferring the loading of non-critical resources—images, components, routes, or JavaScript chunks—until they approach the viewport or are explicitly requested, using techniques such as loading='lazy', IntersectionObserver, or React.lazy.",
+    "related_terms": ["Code Splitting", "Responsive Images", "Suspense"],
+    "confusable_terms": ["Code Splitting", "Responsive Images"],
+    "disambiguation": "Lazy Loading delays resource requests; Code Splitting changes how JavaScript is chunked; Responsive Images selects an appropriately sized image source per viewport rather than deferring its request.",
+    "search_keywords": ["lazy loading images IntersectionObserver", "React lazy Suspense", "native loading lazy"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.virtual_dom",
+    "canonical_term": "Virtual DOM",
+    "chinese_term": "虚拟 DOM",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "rendering_concept",
+    "register": "formal_standard",
+    "aliases": [
+      "VDOM",
+      "Virtual DOM Tree",
+      "虚拟节点树"
+    ],
+    "slang": [
+      "用 JS 对象树描述 DOM 再做 diff",
+      "别直接乱改真实 DOM 先算最小变更",
+      "一层虚拟节点缓存真实页面结构"
+    ],
+    "slang_records": [
+      {"expr": "用 JS 对象树描述 DOM 再做 diff", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别直接乱改真实 DOM 先算最小变更", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "An in-memory JavaScript object representation of the UI tree that framework renderers diff against the previous version and patch onto the real DOM with minimal mutations.",
+    "related_terms": ["Reconciliation", "Shadow DOM", "Reactive Signals"],
+    "confusable_terms": ["Shadow DOM", "Reconciliation"],
+    "disambiguation": "Virtual DOM is the in-memory UI tree; Reconciliation is the diffing algorithm comparing trees; Shadow DOM is a browser-native DOM encapsulation boundary, not a JavaScript representation.",
+    "search_keywords": ["virtual DOM React", "virtual dom vs shadow dom", "diffing UI tree"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.reconciliation",
+    "canonical_term": "Reconciliation",
+    "chinese_term": "协调与 Diff 算法",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "rendering_concept",
+    "register": "formal_standard",
+    "aliases": [
+      "Diffing Algorithm",
+      "Virtual DOM Reconciliation",
+      "React Reconciliation"
+    ],
+    "slang": [
+      "新旧两棵虚拟树对比只更新变化的部分",
+      "给列表加 key 让 diff 能对上节点",
+      "别乱改 key 否则整棵子树重建"
+    ],
+    "slang_records": [
+      {"expr": "给列表加 key 让 diff 能对上节点", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别乱改 key 否则整棵子树重建", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The algorithm by which a UI framework compares the previous render tree with the next one, matches keyed children, and computes the minimal set of DOM updates while preserving component state.",
+    "related_terms": ["Virtual DOM", "Reactive Signals", "Immutability"],
+    "confusable_terms": ["Virtual DOM", "Hydration"],
+    "disambiguation": "Reconciliation is the diffing and commit process between render trees; Virtual DOM is the tree data structure it compares; Hydration reconciles server HTML with the first client render.",
+    "search_keywords": ["React reconciliation diffing", "key prop reconciliation list", "virtual DOM patch algorithm"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.reactive_signals",
+    "canonical_term": "Reactive Signals",
+    "chinese_term": "响应式信号",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "state_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Signals",
+      "Fine-Grained Reactivity",
+      "Observable Primitives",
+      "信号机制"
+    ],
+    "slang": [
+      "一个变量变了只更新用到它的地方",
+      "不用整棵组件树重渲染的细粒度响应",
+      "Solid 和 Vue 那种自动追踪依赖的响应式原语"
+    ],
+    "slang_records": [
+      {"expr": "一个变量变了只更新用到它的地方", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "Solid 和 Vue 那种自动追踪依赖的响应式原语", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Fine-grained reactive primitives that store values and automatically track which computations or effects read them, re-running only dependent updates instead of re-rendering whole component trees.",
+    "related_terms": ["Reconciliation", "State Management", "Hooks"],
+    "confusable_terms": ["State Management", "Observer Pattern"],
+    "disambiguation": "Signals are fine-grained reactive value primitives with automatic dependency tracking; State Management is the broader architecture of storing and synchronizing app state; Hooks are framework APIs for state and effects inside components.",
+    "search_keywords": ["reactivity signals SolidJS", "fine grained reactivity frontend", "Vue ref reactive"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.server_components",
+    "canonical_term": "Server Components",
+    "chinese_term": "服务端组件",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "React Server Components",
+      "RSC",
+      "Server Component Model"
+    ],
+    "slang": [
+      "只在服务端跑的组件不进客户端 bundle",
+      "组件里直接连数据库查数据不用写接口",
+      "用 async 组件返回流式 UI"
+    ],
+    "slang_records": [
+      {"expr": "只在服务端跑的组件不进客户端 bundle", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "组件里直接连数据库查数据不用写接口", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A component model where components render exclusively on the server, can access server resources directly, and serialize their output into client payloads without shipping their own JavaScript to the browser.",
+    "related_terms": ["Server-Side Rendering", "Suspense", "Hydration"],
+    "confusable_terms": ["Server-Side Rendering", "Static Site Generation"],
+    "disambiguation": "SSR renders HTML on every request but still ships the same component code to the client; Server Components never ship their component code to the client and can run async data access directly.",
+    "search_keywords": ["React Server Components RSC", "server components vs SSR", "Next.js app router server components"],
+    "source": ["React Docs", "DevLex Curated"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.islands_architecture",
+    "canonical_term": "Islands Architecture",
+    "chinese_term": "岛屿架构",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Islands",
+      "Partial Hydration Architecture",
+      "孤岛架构"
+    ],
+    "slang": [
+      "静态 HTML 海里只给需要交互的小块注水",
+      "大部分页面是静态的只激活几个交互岛",
+      "Astro 那种按组件按需 hydration"
+    ],
+    "slang_records": [
+      {"expr": "静态 HTML 海里只给需要交互的小块注水", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "Astro 那种按组件按需 hydration", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A web architecture that ships mostly static HTML and hydrates only isolated interactive regions ('islands') with their own client JavaScript, avoiding full-page hydration cost.",
+    "related_terms": ["Hydration", "Progressive Enhancement", "Server-Side Rendering"],
+    "confusable_terms": ["Partial Hydration", "Progressive Enhancement"],
+    "disambiguation": "Islands Architecture is an HTML-first page composition where each interactive region hydrates independently; Progressive Enhancement layers optional JavaScript on working semantic HTML; Hydration is the general activation process.",
+    "search_keywords": ["islands architecture Astro", "partial hydration islands", "HTML first frontend architecture"],
+    "source": ["DevLex Curated", "astro.build Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.progressive_enhancement",
+    "canonical_term": "Progressive Enhancement",
+    "chinese_term": "渐进增强",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "PE",
+      "Graceful Enhancement",
+      "渐进式增强"
+    ],
+    "slang": [
+      "先保证没 JS 也能用再往上加交互",
+      "HTML 打底 JS 只是锦上添花",
+      "老浏览器也别直接白屏"
+    ],
+    "slang_records": [
+      {"expr": "先保证没 JS 也能用再往上加交互", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "HTML 打底 JS 只是锦上添花", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A strategy of building a baseline experience with semantic HTML and server-rendered content that works without JavaScript, then layering CSS and client-side interactivity on top where supported.",
+    "related_terms": ["Islands Architecture", "Web Accessibility", "Server-Side Rendering"],
+    "confusable_terms": ["Graceful Degradation", "Islands Architecture"],
+    "disambiguation": "Progressive Enhancement starts from a universally working HTML baseline and adds enhancements; Graceful Degradation starts from a full-featured modern experience and degrades for older environments.",
+    "search_keywords": ["progressive enhancement CSS JS", "HTML first web design", "noscript fallback"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.spa",
+    "canonical_term": "Single-Page Application",
+    "chinese_term": "单页应用",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "SPA",
+      "Client-Side App Shell",
+      "单页前端应用"
+    ],
+    "slang": [
+      "整站只加载一次 HTML 后续全走前端路由",
+      "切页面不刷新浏览器只换视图",
+      "前端路由接管所有跳转和请求"
+    ],
+    "slang_records": [
+      {"expr": "切页面不刷新浏览器只换视图", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "整站只加载一次 HTML 后续全走前端路由", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A web application that loads a single HTML document and then manages navigation, rendering, and data fetching entirely in the browser via client-side routing and JavaScript.",
+    "related_terms": ["Multi-Page Application", "Client-Side Routing", "Hydration"],
+    "confusable_terms": ["Multi-Page Application", "Progressive Web App"],
+    "disambiguation": "SPA renders views in the browser after one initial document load; MPA requests a fresh server-rendered document per navigation; PWA is an installable offline-capable web app that may use SPA architecture.",
+    "search_keywords": ["single page application SPA", "client side routing SPA", "SPA vs MPA"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.mpa",
+    "canonical_term": "Multi-Page Application",
+    "chinese_term": "多页应用",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "MPA",
+      "Server-Routed Pages",
+      "多页面整页刷新架构"
+    ],
+    "slang": [
+      "每次点链接都找服务器要一个新 HTML",
+      "传统多页面整页刷新架构",
+      "路由和页面都在服务端"
+    ],
+    "slang_records": [
+      {"expr": "每次点链接都找服务器要一个新 HTML", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "传统多页面整页刷新架构", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A web architecture where every navigation requests a new HTML document rendered on the server, with each page owning its own scripts and styles.",
+    "related_terms": ["Single-Page Application", "Server-Side Rendering", "Static Site Generation"],
+    "confusable_terms": ["Single-Page Application", "Server-Side Rendering"],
+    "disambiguation": "MPA is a navigation model serving distinct server documents per route; SSR is a rendering technique that can serve a single page or be combined with client routing; SPA keeps one document and swaps views client-side.",
+    "search_keywords": ["multi page application MPA", "MPA vs SPA", "server routed pages"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.routing",
+    "canonical_term": "Client-Side Routing",
+    "chinese_term": "前端路由",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Client Routing",
+      "SPA Routing",
+      "前端 Router"
+    ],
+    "slang": [
+      "用 hash 或 history API 切页面不刷新",
+      "点链接改 URL 然后前端渲染对应页面",
+      "路由守卫拦截未登录跳转"
+    ],
+    "slang_records": [
+      {"expr": "点链接改 URL 然后前端渲染对应页面", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "路由守卫拦截未登录跳转", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Browser-side navigation that maps URL paths (via the History API or hash fragments) to views, handling route parameters, nested layouts, lazy route chunks, and navigation guards without full page reloads.",
+    "related_terms": ["Single-Page Application", "Code Splitting", "Middleware"],
+    "confusable_terms": ["Server Routing", "Middleware"],
+    "disambiguation": "Client-Side Routing changes views in the browser without document reloads; Server Routing maps requests to server handlers; Middleware intercepts requests or navigations before route handling or rendering.",
+    "search_keywords": ["client side routing React Router", "history API SPA routing", "route based code splitting"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.middleware",
+    "canonical_term": "Middleware",
+    "chinese_term": "中间件",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Edge Middleware",
+      "Request Middleware",
+      "Middleware Pipeline"
+    ],
+    "slang": [
+      "在请求到页面之前先拦一道做鉴权重定向",
+      "请求进页面渲染前的拦截层",
+      "按 header 做 A/B、改写和重定向"
+    ],
+    "slang_records": [
+      {"expr": "在请求到页面之前先拦一道做鉴权重定向", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "请求进页面渲染前的拦截层", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Composable request/response hooks that run before a route handler or page render, used for authentication, redirects, locale detection, header rewriting, and A/B routing at edge or server runtime.",
+    "related_terms": ["Client-Side Routing", "Server-Side Rendering", "Edge Rendering"],
+    "confusable_terms": ["Interceptors", "Edge Functions"],
+    "disambiguation": "Middleware runs in the request pipeline before rendering or route handling; Interceptors wrap client HTTP calls; Edge Functions are compute deployed close to users, which may host middleware or API logic.",
+    "search_keywords": ["Next.js middleware", "edge middleware auth redirect", "request middleware pipeline"],
+    "source": ["DevLex Curated", "Next.js Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.state_machines",
+    "canonical_term": "State Machines",
+    "chinese_term": "状态机",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "state_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Finite State Machine",
+      "FSM",
+      "XState",
+      "有限状态机"
+    ],
+    "slang": [
+      "用状态图管复杂交互别写一堆 if 嵌套",
+      "把 loading success error 画成状态和转移",
+      "用 XState 建模按钮和流程"
+    ],
+    "slang_records": [
+      {"expr": "把 loading success error 画成状态和转移", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用状态图管复杂交互别写一堆 if 嵌套", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Modeling UI behavior as an explicit finite set of states, events, and transitions (often via libraries like XState) so complex flows are deterministic, testable, and impossible states are unrepresentable.",
+    "related_terms": ["State Management", "Reactive Signals", "Stores"],
+    "confusable_terms": ["State Management", "Redux Reducer"],
+    "disambiguation": "State Machines define legal states and guarded transitions via an explicit statechart; State Management is the broader storage and synchronization of state; a Redux reducer is a pure update function often with implicit states.",
+    "search_keywords": ["XState finite state machine UI", "frontend state machine pattern", "statecharts React"],
+    "source": ["DevLex Curated", "XState Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.stores",
+    "canonical_term": "Stores",
+    "chinese_term": "状态仓库",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "state_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Store Pattern",
+      "Reactive Store",
+      "Observable Store",
+      "全局状态仓库"
+    ],
+    "slang": [
+      "把共享状态放一个 store 里谁用谁订阅",
+      "别每个组件各存一份全局数据",
+      "Zustand/Pinia 那种集中管理和订阅"
+    ],
+    "slang_records": [
+      {"expr": "把共享状态放一个 store 里谁用谁订阅", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "Zustand/Pinia 那种集中管理和订阅", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Centralized reactive containers that hold shared application state, expose actions or mutations to update it, and notify subscribed components to re-render on changes.",
+    "related_terms": ["State Management", "Reactive Signals", "State Machines"],
+    "confusable_terms": ["State Management", "Context API"],
+    "disambiguation": "Stores are concrete state containers with actions and subscriptions; State Management is the overarching discipline of choosing where and how state lives; Context is a dependency-propagation mechanism that may hold state but has no store semantics.",
+    "search_keywords": ["Zustand store pattern", "reactive store frontend", "state store vs context"],
+    "source": ["DevLex Curated", "Zustand Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.immutability",
+    "canonical_term": "Immutability",
+    "chinese_term": "不可变性",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "state_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Immutable Data",
+      "Immutable Updates",
+      "Immutable State"
+    ],
+    "slang": [
+      "别直接改原对象要返回新引用",
+      "用展开运算符复制一份再改",
+      "改数据要生成新对象方便 diff 和撤销"
+    ],
+    "slang_records": [
+      {"expr": "别直接改原对象要返回新引用", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用展开运算符复制一份再改", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A discipline where state and data structures are never mutated in place; updates create new references, enabling cheap reference-equality checks, predictable diffing, time-travel debugging, and safe concurrent rendering.",
+    "related_terms": ["Stores", "Reconciliation", "State Management"],
+    "confusable_terms": ["Deep Copy", "Mutable State"],
+    "disambiguation": "Immutability is a policy of producing new references on every update; Deep Copy is a one-off cloning operation; mutating in place changes shared objects and breaks referential-equality-based rendering.",
+    "search_keywords": ["immutability React state", "immutable update spread operator", "Immer immutable state frontend"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.hooks",
+    "canonical_term": "Hooks",
+    "chinese_term": "钩子函数",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "component_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "React Hooks",
+      "Composable Logic Hooks",
+      "Hooks API"
+    ],
+    "slang": [
+      "useState useEffect 这种在函数组件里复用状态逻辑",
+      "别写 class 了用 hooks 抽公共逻辑",
+      "自定义 hook 封装副作用和数据请求"
+    ],
+    "slang_records": [
+      {"expr": "useState useEffect 这种在函数组件里复用状态逻辑", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别写 class 了用 hooks 抽公共逻辑", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Functions such as useState, useEffect, useMemo, and custom use* functions that let function components tap into framework state, lifecycle, context, and side effects while keeping logic reusable and composable.",
+    "related_terms": ["State Management", "Reactive Signals", "Component Composition"],
+    "confusable_terms": ["Composables", "Higher-Order Components"],
+    "disambiguation": "Hooks are framework functions called inside render to reuse stateful logic; Composables are Vue's equivalent composition functions; Higher-Order Components wrap components to inject props.",
+    "search_keywords": ["React hooks useState useEffect", "custom hooks pattern", "hooks vs HOC render props"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.props_drilling",
+    "canonical_term": "Prop Drilling",
+    "chinese_term": "属性透传",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "component_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Props Drilling",
+      "Prop Threading",
+      "属性传递地狱"
+    ],
+    "slang": [
+      "一层层往下传 props 中间组件根本不用还得接",
+      "把数据从爷爷组件手动传到孙子组件",
+      "避免 prop drilling 用 context 或状态库"
+    ],
+    "slang_records": [
+      {"expr": "一层层往下传 props 中间组件根本不用还得接", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "把数据从爷爷组件手动传到孙子组件", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "The anti-pattern of passing data through many intermediate components solely as props to reach a deeply nested consumer, even though those intermediates do not use the data themselves.",
+    "related_terms": ["Context API", "State Management", "Component Composition"],
+    "confusable_terms": ["Context API", "Prop Passing"],
+    "disambiguation": "Prop Drilling is the incidental multi-layer forwarding of props; normal Prop Passing supplies data directly to the component that needs it; Context API broadcasts values to distant consumers.",
+    "search_keywords": ["prop drilling React", "avoid prop drilling context", "passing props deep component tree"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.portals",
+    "canonical_term": "Portals",
+    "chinese_term": "传送门渲染",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "rendering_concept",
+    "register": "formal_standard",
+    "aliases": [
+      "React Portals",
+      "DOM Portals",
+      "Portal API"
+    ],
+    "slang": [
+      "把弹窗渲染到 body 下面但还在组件树里",
+      "解决 overflow hidden 把弹窗裁掉的问题",
+      "用 createPortal 把 modal 挂到根节点"
+    ],
+    "slang_records": [
+      {"expr": "把弹窗渲染到 body 下面但还在组件树里", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用 createPortal 把 modal 挂到根节点", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A rendering feature that mounts a component's DOM output into another part of the document (usually document.body) while preserving its logical parent, event bubbling, and context.",
+    "related_terms": ["Shadow DOM", "Virtual DOM", "Headless UI"],
+    "confusable_terms": ["Shadow DOM", "iframe"],
+    "disambiguation": "Portals relocate DOM nodes while retaining logical component ownership and event bubbling; Shadow DOM attaches an encapsulated DOM subtree with scoped styles; iframes create independent documents.",
+    "search_keywords": ["React createPortal modal", "portal DOM overlay", "portal vs shadow DOM"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.suspense",
+    "canonical_term": "Suspense",
+    "chinese_term": "异步边界 Suspense",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "rendering_concept",
+    "register": "formal_standard",
+    "aliases": [
+      "React Suspense",
+      "Async Boundary",
+      "Suspense Boundary"
+    ],
+    "slang": [
+      "组件还没加载好先用 fallback 占位",
+      "用 Suspense 包住异步组件显示 loading",
+      "数据或代码没就绪时挂起子树"
+    ],
+    "slang_records": [
+      {"expr": "用 Suspense 包住异步组件显示 loading", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "组件还没加载好先用 fallback 占位", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A declarative boundary that catches asynchronous work (lazy-loaded components, data fetches) in its subtree and renders a fallback UI until the pending work resolves.",
+    "related_terms": ["Lazy Loading", "Error Boundaries", "Server Components"],
+    "confusable_terms": ["Error Boundaries", "Skeleton Screen"],
+    "disambiguation": "Suspense shows a pending fallback while async work is in flight; Error Boundaries catch thrown render errors and show recovery UI; Skeleton Screen is a visual placeholder style rather than a framework boundary.",
+    "search_keywords": ["React Suspense fallback", "Suspense data fetching", "async boundary frontend"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.error_boundaries",
+    "canonical_term": "Error Boundaries",
+    "chinese_term": "错误边界",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "component_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Error Boundary",
+      "React Error Boundaries",
+      "渲染错误边界"
+    ],
+    "slang": [
+      "子组件炸了别让整页白屏兜住它",
+      "把崩溃限制在一块区域显示降级 UI",
+      "componentDidCatch/getDerivedStateFromError 接住渲染错误"
+    ],
+    "slang_records": [
+      {"expr": "子组件炸了别让整页白屏兜住它", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "把崩溃限制在一块区域显示降级 UI", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Component boundaries that catch rendering, lifecycle, and descendant errors during render, log them, and render fallback UI instead of unmounting the entire application tree.",
+    "related_terms": ["Suspense", "Hydration", "Server-Side Rendering"],
+    "confusable_terms": ["Suspense", "try/catch"],
+    "disambiguation": "Error Boundaries catch errors thrown during rendering by components; Suspense handles pending async states; try/catch handles synchronous exceptions in event handlers and async functions.",
+    "search_keywords": ["React error boundary", "componentDidCatch fallback UI", "error boundary vs suspense"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.hydration_mismatch",
+    "canonical_term": "Hydration Mismatch",
+    "chinese_term": "水合不一致",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "rendering_concept",
+    "register": "formal_standard",
+    "aliases": [
+      "Hydration Error",
+      "Client-Server Markup Mismatch",
+      "注水差异"
+    ],
+    "slang": [
+      "服务端和客户端渲染结果不一致报 hydration error",
+      "首屏 HTML 和 JS 渲染的树对不上",
+      "用了 Date.now 或随机数导致水合失败"
+    ],
+    "slang_records": [
+      {"expr": "服务端和客户端渲染结果不一致报 hydration error", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用了 Date.now 或随机数导致水合失败", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A runtime error that occurs when the client-rendered virtual DOM does not match the server-rendered HTML during hydration, often caused by non-deterministic values, invalid nesting, or environment-dependent rendering.",
+    "related_terms": ["Hydration", "Server-Side Rendering", "Server Components"],
+    "confusable_terms": ["Hydration", "Reconciliation"],
+    "disambiguation": "Hydration Mismatch is a specific client/server markup discrepancy during hydration; Hydration is the broader activation process; Reconciliation is the normal diffing step once both trees agree.",
+    "search_keywords": ["React hydration mismatch", "hydration error server client", "date random hydration SSR"],
+    "source": ["DevLex Curated", "React Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.view_transitions",
+    "canonical_term": "View Transitions API",
+    "chinese_term": "视图过渡 API",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "browser_api",
+    "register": "formal_standard",
+    "aliases": [
+      "View Transitions",
+      "View Transition API",
+      "页面过渡动画"
+    ],
+    "slang": [
+      "切换页面自动做旧新快照的过渡动画",
+      "不用手封一堆动画库就能做页面转场",
+      "给路由切换加原生淡入淡出 morph"
+    ],
+    "slang_records": [
+      {"expr": "切换页面自动做旧新快照的过渡动画", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "不用手封一堆动画库就能做页面转场", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A browser API (and router integration) that captures old and new DOM snapshots and animates between them with CSS pseudo-elements, enabling smooth route and state transitions without manual animation orchestration.",
+    "related_terms": ["Client-Side Routing", "Optimistic UI", "Motion Design"],
+    "confusable_terms": ["CSS Transitions", "Animation Library"],
+    "disambiguation": "View Transitions API animates between two rendered states using browser snapshots; CSS Transitions animate property changes on one persistent element; animation libraries orchestrate keyframes and timelines in JS or CSS.",
+    "search_keywords": ["View Transitions API", "cross-document view transitions", "SPA page transition animation"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.web_components",
+    "canonical_term": "Web Components",
+    "chinese_term": "Web 组件",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "browser_api",
+    "register": "formal_standard",
+    "aliases": [
+      "Custom Elements",
+      "WC",
+      "原生组件标准"
+    ],
+    "slang": [
+      "浏览器原生自定义标签别绑框架",
+      "用 customElements.define 注册自己的标签",
+      "跨框架复用的原生组件"
+    ],
+    "slang_records": [
+      {"expr": "用 customElements.define 注册自己的标签", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "浏览器原生自定义标签别绑框架", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A set of standardized browser APIs—Custom Elements, Shadow DOM, HTML Templates, and ES Modules—for defining reusable, encapsulated custom HTML elements that work across frameworks.",
+    "related_terms": ["Shadow DOM", "Design Systems", "Component Composition"],
+    "confusable_terms": ["UI Component Library", "React Components"],
+    "disambiguation": "Web Components are browser-native custom elements usable anywhere; React/Vue components are framework-specific abstractions; a UI Component Library is a distributable set of styled components.",
+    "search_keywords": ["Web Components custom elements", "Lit web components", "shadow DOM custom element"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.shadow_dom",
+    "canonical_term": "Shadow DOM",
+    "chinese_term": "影子 DOM",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "browser_api",
+    "register": "formal_standard",
+    "aliases": [
+      "Shadow Tree",
+      "Shadow Root",
+      "DOM 封装边界"
+    ],
+    "slang": [
+      "组件自己的小 DOM 树样式不串出去",
+      "用 shadow root 隔离样式和选择器",
+      "封装内部结构不被外面 CSS 污染"
+    ],
+    "slang_records": [
+      {"expr": "用 shadow root 隔离样式和选择器", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "封装内部结构不被外面 CSS 污染", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A browser DOM API that attaches an encapsulated subtree with its own style scope, event retargeting, and slot-based composition to a host element, preventing external CSS and selectors from leaking in or out.",
+    "related_terms": ["Web Components", "CSS Modules", "Virtual DOM"],
+    "confusable_terms": ["Virtual DOM", "CSS Modules"],
+    "disambiguation": "Shadow DOM is a native browser encapsulation boundary with scoped styles and slots; Virtual DOM is a JavaScript in-memory UI tree; CSS Modules scopes class names at build time without DOM encapsulation.",
+    "search_keywords": ["Shadow DOM CSS encapsulation", "attachShadow custom element", "shadow DOM vs virtual DOM"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.design_systems",
+    "canonical_term": "Design Systems",
+    "chinese_term": "设计系统",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Design System",
+      "UI System",
+      "组件设计规范体系"
+    ],
+    "slang": [
+      "设计规范组件库和 token 打包成一套系统",
+      "公司统一的设计语言代码资产",
+      "别再各页面自己造按钮样式"
+    ],
+    "slang_records": [
+      {"expr": "公司统一的设计语言代码资产", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "别再各页面自己造按钮样式", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A shared, versioned system of design tokens, reusable components, guidelines, and governance that keeps product UI consistent and speeds up teams building accessible interfaces.",
+    "related_terms": ["Design Tokens", "Atomic Design", "Web Components"],
+    "confusable_terms": ["Component Library", "Style Guide"],
+    "disambiguation": "Design Systems combine tokens, components, docs, and governance; a Component Library is the code package of components; a Style Guide documents visual and writing conventions.",
+    "search_keywords": ["design system architecture", "design tokens components documentation", "design system vs component library"],
+    "source": ["DevLex Curated", "Design System Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.css_modules",
+    "canonical_term": "CSS Modules",
+    "chinese_term": "CSS 模块化",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "styling_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Scoped CSS Modules",
+      "CSS Modules Scope",
+      "局部作用域 CSS"
+    ],
+    "slang": [
+      "每个组件一份 css 类名自动加哈希不冲突",
+      "写 .module.css 样式只在组件里生效",
+      "不用起 BEM 类名也能隔离样式"
+    ],
+    "slang_records": [
+      {"expr": "每个组件一份 css 类名自动加哈希不冲突", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "不用起 BEM 类名也能隔离样式", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A build-time styling approach where plain CSS files imported by components have their class names locally scoped and hashed, producing unique identifiers that avoid global name collisions.",
+    "related_terms": ["CSS-in-JS", "Utility-First CSS", "Shadow DOM"],
+    "confusable_terms": ["CSS-in-JS", "Scoped CSS"],
+    "disambiguation": "CSS Modules keeps plain CSS files and scopes selectors at build time; CSS-in-JS writes styles in JS/TS with runtime or zero-runtime extraction; Scoped CSS is Vue's attribute-based style scoping.",
+    "search_keywords": ["CSS modules class hashes", "CSS modules vs CSS-in-JS", "component scoped styles"],
+    "source": ["DevLex Curated", "webpack Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.utility_css",
+    "canonical_term": "Utility-First CSS",
+    "chinese_term": "原子化 CSS",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "styling_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Utility CSS",
+      "Atomic CSS",
+      "Tailwind CSS",
+      "功能类优先 CSS"
+    ],
+    "slang": [
+      "直接在 class 里写 flex p-4 text-sm 拼样式",
+      "写一堆原子类不写自定义 css 文件",
+      "Tailwind 那种用工具类堆页面"
+    ],
+    "slang_records": [
+      {"expr": "直接在 class 里写 flex p-4 text-sm 拼样式", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "Tailwind 那种用工具类堆页面", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A styling methodology that applies small, single-purpose, composable utility classes directly in markup (e.g., Tailwind CSS) instead of authoring bespoke CSS rules per component.",
+    "related_terms": ["Design Tokens", "CSS Modules", "CSS-in-JS"],
+    "confusable_terms": ["Atomic Design", "Inline Styles"],
+    "disambiguation": "Utility-First CSS composes predefined utility classes in markup; Atomic Design is a component-hierarchy methodology unrelated to utility classes; Inline Styles apply declarations via the style attribute.",
+    "search_keywords": ["Tailwind utility first CSS", "atomic CSS classes", "utility css vs css modules"],
+    "source": ["DevLex Curated", "Tailwind CSS Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.container_queries",
+    "canonical_term": "Container Queries",
+    "chinese_term": "容器查询",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "browser_api",
+    "register": "formal_standard",
+    "aliases": [
+      "CSS Container Queries",
+      "Container Query",
+      "@container"
+    ],
+    "slang": [
+      "按父容器宽度而不是屏幕宽度调样式",
+      "组件放进窄卡片自己变竖排",
+      "用 @container 写自适应组件"
+    ],
+    "slang_records": [
+      {"expr": "按父容器宽度而不是屏幕宽度调样式", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "组件放进窄卡片自己变竖排", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A CSS feature that lets an element's descendants respond to the size or style of their nearest query container using @container rules and container-type, enabling component-level responsive layouts.",
+    "related_terms": ["Responsive Design", "Fluid Typography", "Component Composition"],
+    "confusable_terms": ["Media Queries", "Responsive Design"],
+    "disambiguation": "Container Queries adapt styles to an ancestor container's dimensions; Media Queries adapt to viewport or device characteristics; Responsive Design is the overarching fluid-layout strategy.",
+    "search_keywords": ["CSS container queries @container", "container-type responsive component", "container queries vs media queries"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.fluid_typography",
+    "canonical_term": "Fluid Typography",
+    "chinese_term": "流体排版",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "styling_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Fluid Type",
+      "Responsive Type Scale",
+      "clamp() Typography"
+    ],
+    "slang": [
+      "字号用 clamp 随屏幕平滑缩放不用一堆断点",
+      "标题从手机到桌面连续变大",
+      "用 vw 和 clamp 做流式字体"
+    ],
+    "slang_records": [
+      {"expr": "字号用 clamp 随屏幕平滑缩放不用一堆断点", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用 vw 和 clamp 做流式字体", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Scaling font sizes and type scales continuously with viewport width using relative units and CSS clamp()/min()/max() so text remains readable between explicit breakpoints.",
+    "related_terms": ["Responsive Design", "Container Queries", "Design Tokens"],
+    "confusable_terms": ["Responsive Typography", "Fixed Breakpoint Typography"],
+    "disambiguation": "Fluid Typography interpolates continuously with clamp() and viewport units; breakpoint-based responsive typography switches fixed sizes at discrete media queries.",
+    "search_keywords": ["fluid typography clamp CSS", "responsive font size vw", "fluid type scale frontend"],
+    "source": ["DevLex Curated", "web.dev"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.responsive_images",
+    "canonical_term": "Responsive Images",
+    "chinese_term": "响应式图片",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "performance_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Adaptive Images",
+      "srcset sizes",
+      "多分辨率图片"
+    ],
+    "slang": [
+      "同一张图按屏幕出不同尺寸别让手机下 4K 大图",
+      "用 srcset 和 sizes 让浏览器选图",
+      "用 picture 给不同设备切格式"
+    ],
+    "slang_records": [
+      {"expr": "用 srcset 和 sizes 让浏览器选图", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "同一张图按屏幕出不同尺寸别让手机下 4K 大图", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Delivering appropriately sized and formatted images per device using srcset, sizes, the picture element, modern formats (AVIF/WebP), and lazy loading to avoid wasted bytes and layout shift.",
+    "related_terms": ["Lazy Loading", "Core Web Vitals", "Responsive Design"],
+    "confusable_terms": ["Lazy Loading", "Image Optimization"],
+    "disambiguation": "Responsive Images selects resolution or format based on viewport and DPR; Lazy Loading defers image requests until needed; Image Optimization covers compression, resizing, and format conversion pipelines.",
+    "search_keywords": ["responsive images srcset sizes", "picture AVIF WebP", "image responsive frontend"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.core_web_vitals",
+    "canonical_term": "Core Web Vitals",
+    "chinese_term": "核心网页指标",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "performance_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "CWV",
+      "Web Vitals",
+      "核心性能指标"
+    ],
+    "slang": [
+      "LCP CLS INP 三个指标决定体验和 SEO",
+      "首屏加载稳不稳、布局抖不抖、点击响应快不快",
+      "Google 性能考核三项指标"
+    ],
+    "slang_records": [
+      {"expr": "LCP CLS INP 三个指标决定体验和 SEO", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "Google 性能考核三项指标", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "Google's set of user-centric performance metrics—Largest Contentful Paint (loading), Cumulative Layout Shift (visual stability), and Interaction to Next Paint (responsiveness)—used to quantify real-world page experience.",
+    "related_terms": ["Responsive Images", "Resource Hints", "Lazy Loading"],
+    "confusable_terms": ["Lighthouse Score", "Performance Budget"],
+    "disambiguation": "Core Web Vitals are field metrics for loading, stability, and responsiveness; Lighthouse Score is a lab audit aggregate; Performance Budget is a team-defined threshold for bundle size and metrics.",
+    "search_keywords": ["Core Web Vitals LCP CLS INP", "web vitals performance metrics", "Google page experience"],
+    "source": ["DevLex Curated", "web.dev"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.resource_hints",
+    "canonical_term": "Resource Hints",
+    "chinese_term": "资源提示",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "performance_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Preload Prefetch Preconnect",
+      "dns-prefetch preconnect",
+      "加载提示"
+    ],
+    "slang": [
+      "提前 DNS 解析和连上 CDN 域名",
+      "用 preload 让关键字体提前下载",
+      "用 prefetch 预取下一个页面资源"
+    ],
+    "slang_records": [
+      {"expr": "用 preload 让关键字体提前下载", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "用 prefetch 预取下一个页面资源", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "HTML link hints—preconnect, dns-prefetch, preload, prefetch, and prerender—that tell the browser to resolve connections or fetch resources early based on expected navigation or rendering needs.",
+    "related_terms": ["Core Web Vitals", "Lazy Loading", "Code Splitting"],
+    "confusable_terms": ["Preload vs Prefetch", "Caching"],
+    "disambiguation": "Resource Hints prioritize and schedule network work for resources the page will likely need; Caching stores already-fetched responses; Lazy Loading delays non-critical resources until later.",
+    "search_keywords": ["preload prefetch preconnect", "resource hints HTML", "dns-prefetch performance"],
+    "source": ["DevLex Curated", "web.dev"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.service_workers",
+    "canonical_term": "Service Workers",
+    "chinese_term": "Service Worker",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "browser_api",
+    "register": "formal_standard",
+    "aliases": [
+      "Service Worker",
+      "SW",
+      "离线代理线程"
+    ],
+    "slang": [
+      "浏览器后台脚本拦截请求做缓存离线可用",
+      "给页面当网络代理实现离线打开",
+      "注册 sw.js 缓存静态资源和接口"
+    ],
+    "slang_records": [
+      {"expr": "给页面当网络代理实现离线打开", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "浏览器后台脚本拦截请求做缓存离线可用", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A browser background script that acts as a programmable network proxy, enabling offline caching, background sync, push notifications, and request interception for a web origin.",
+    "related_terms": ["Progressive Web App", "Offline Caching", "Lazy Loading"],
+    "confusable_terms": ["Web Worker", "Offline Caching"],
+    "disambiguation": "Service Workers proxy network requests and can work offline across pages; Web Workers run CPU-heavy tasks off the main thread without intercepting network requests; Offline Caching is the caching strategy a Service Worker implements.",
+    "search_keywords": ["service worker offline cache", "service worker vs web worker", "PWA service worker"],
+    "source": ["DevLex Curated", "MDN Web Docs"],
+    "status": "verified"
+  },
+  {
+    "concept_id": "fe.pwa",
+    "canonical_term": "Progressive Web App",
+    "chinese_term": "渐进式 Web 应用",
+    "domain": "frontend_architecture",
+    "priority": "P0",
+    "concept_type": "platform_capability",
+    "register": "formal_standard",
+    "aliases": [
+      "PWA",
+      "Installable Web App",
+      "离线 Web 应用"
+    ],
+    "slang": [
+      "能装到桌面像原生 App 的网页",
+      "有 manifest 和 service worker 可离线可推送",
+      "网页加到主屏幕全屏启动"
+    ],
+    "slang_records": [
+      {"expr": "能装到桌面像原生 App 的网页", "register": "industry_common", "source": "DevLex Curated", "recorded_at": "2026-12"},
+      {"expr": "有 manifest 和 service worker 可离线可推送", "register": "community_slang", "source": "DevLex Curated", "recorded_at": "2026-12"}
+    ],
+    "definition": "A web application built with modern platform capabilities—service worker offline support, a web app manifest, HTTPS, responsive UI, and push notifications—so it behaves like an installable native app.",
+    "related_terms": ["Service Workers", "Offline Caching", "Single-Page Application"],
+    "confusable_terms": ["Single-Page Application", "Hybrid App"],
+    "disambiguation": "PWA is a web app enhanced with installability, offline caching, and platform integrations; SPA is a client-rendered navigation architecture; Hybrid App wraps web content in a native shell via WebView.",
+    "search_keywords": ["Progressive Web App PWA", "web app manifest service worker", "installable web app"],
+    "source": ["DevLex Curated", "web.dev"],
+    "status": "verified"
+  }
+]

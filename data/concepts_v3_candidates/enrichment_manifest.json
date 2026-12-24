@@ -1,0 +1,77 @@
+{
+  "total": 3000,
+  "validated": true,
+  "slang_entries_loaded": 2700,
+  "candidates_with_slang": 2700,
+  "candidates_missing_slang": 0,
+  "slang_qwen4": 2340,
+  "slang_template_fallback": 360,
+  "domains": {
+    "ai_agent": {
+      "total": 500,
+      "candidates": 450,
+      "with_chinese": 500,
+      "with_slang": 500,
+      "with_aliases": 500,
+      "with_related": 500,
+      "with_confusable": 500,
+      "with_disambiguation": 500,
+      "with_keywords": 500
+    },
+    "community_slang": {
+      "total": 500,
+      "candidates": 450,
+      "with_chinese": 500,
+      "with_slang": 500,
+      "with_aliases": 500,
+      "with_related": 500,
+      "with_confusable": 500,
+      "with_disambiguation": 500,
+      "with_keywords": 500
+    },
+    "frontend_architecture": {
+      "total": 500,
+      "candidates": 450,
+      "with_chinese": 500,
+      "with_slang": 500,
+      "with_aliases": 500,
+      "with_related": 500,
+      "with_confusable": 500,
+      "with_disambiguation": 500,
+      "with_keywords": 500
+    },
+    "software_engineering": {
+      "total": 500,
+      "candidates": 450,
+      "with_chinese": 500,
+      "with_slang": 500,
+      "with_aliases": 500,
+      "with_related": 500,
+      "with_confusable": 500,
+      "with_disambiguation": 500,
+      "with_keywords": 500
+    },
+    "ui_ux": {
+      "total": 500,
+      "candidates": 450,
+      "with_chinese": 500,
+      "with_slang": 500,
+      "with_aliases": 500,
+      "with_related": 500,
+      "with_confusable": 500,
+      "with_disambiguation": 500,
+      "with_keywords": 500
+    },
+    "visual_design": {
+      "total": 500,
+      "candidates": 450,
+      "with_chinese": 500,
+      "with_slang": 500,
+      "with_aliases": 500,
+      "with_related": 500,
+      "with_confusable": 500,
+      "with_disambiguation": 500,
+      "with_keywords": 500
+    }
+  }
+}

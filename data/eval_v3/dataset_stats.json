@@ -1,0 +1,34 @@
+{
+  "catalog_concepts": 3000,
+  "raw_rows": 3189,
+  "raw_queries": 16073,
+  "valid_queries": 15000,
+  "concepts_at_quota": 3000,
+  "concepts_below_quota": 0,
+  "missing_queries": 0,
+  "reject_counts": {
+    "own_term_leak": 263,
+    "length_or_lang": 9,
+    "near_dup_within": 8,
+    "train_near_dup": 1,
+    "extra_over_cap": 795
+  },
+  "per_domain": {
+    "ai_agent": 2500,
+    "community_slang": 2500,
+    "frontend_architecture": 2500,
+    "software_engineering": 2500,
+    "ui_ux": 2500,
+    "visual_design": 2500
+  },
+  "missing_concept_sample": [],
+  "manual_topup_queries": 3,
+  "generation_jobs": [
+    418923,
+    418953
+  ],
+  "generation_model": "Qwen4-35B-A3B (vLLM, TP=4)",
+  "eval_queries_distinct_from_training": true,
+  "own_term_leaks_after_manual_topup": 0,
+  "exact_duplicates": 0
+}

@@ -1,0 +1,241 @@
+"""Build the DevLex SQLite terminology database with FTS5 + Dense LoRA embeddings."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sqlite3
+import struct
+import sys
+import time
+from pathlib import Path
+from typing import Any
+
+import torch
+from peft import PeftModel
+from transformers import AutoModel, AutoTokenizer
+
+if __package__ in {None, ""}:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from devlex_ml.catalog import (
+    DEFAULT_EMBEDDING_MODEL,
+    DOMAINS,
+    detect_model_family,
+    format_passage_for_model,
+    load_concepts,
+    repo_root,
+)
+from devlex_ml.eval_encoder import encode_texts
+from devlex_ml.train_encoder import pooling_for_family
+
+
+def cjk_tokenize(text: str) -> str:
+    """Produce FTS5-friendly text preserving ASCII words and CJK unigrams + bigrams."""
+    parts: list[str] = []
+    # ASCII / alphanumeric words (keep +, -, #, / tokens like Cmd+K, CSS-in-JS, UI/UX)
+    for tok in re.findall(r"[A-Za-z0-9][A-Za-z0-9_+#./-]*", text):
+        parts.append(tok.lower())
+        if "-" in tok or "/" in tok:
+            for sub in re.split(r"[-/]", tok):
+                if sub:
+                    parts.append(sub.lower())
+    # CJK contiguous runs -> bigrams + unigrams for reliable SQLite FTS5 matching
+    for run in re.findall(r"[\u4e00-\u9fff]+", text):
+        parts.append(run)
+        if len(run) >= 2:
+            for i in range(len(run) - 1):
+                parts.append(run[i : i + 2])
+        for ch in run:
+            parts.append(ch)
+    return " ".join(parts)
+
+
+def pack_f32(vec: list[float] | torch.Tensor) -> bytes:
+    if isinstance(vec, torch.Tensor):
+        vals = vec.detach().cpu().float().tolist()
+    else:
+        vals = [float(x) for x in vec]
+    return struct.pack(f"<{len(vals)}f", *vals)
+
+
+def unpack_f32(blob: bytes) -> list[float]:
+    n = len(blob) // 4
+    return list(struct.unpack(f"<{n}f", blob))
+
+
+def build_sqlite_index(
+    db_path: str | Path,
+    concepts_dir: str | Path | None = None,
+    base_model: str | None = DEFAULT_EMBEDDING_MODEL,
+    adapter_dir: str | Path | None = None,
+    device: str | None = None,
+) -> dict[str, Any]:
+    concepts = load_concepts(concepts_dir)
+    out = Path(db_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        out.unlink()
+
+    conn = sqlite3.connect(str(out))
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.executescript(
+        """
+        CREATE TABLE index_meta (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+
+        CREATE TABLE concepts (
+            concept_id TEXT PRIMARY KEY,
+            canonical_term TEXT NOT NULL,
+            chinese_term TEXT NOT NULL,
+            domain TEXT NOT NULL,
+            domain_label TEXT NOT NULL,
+            priority TEXT NOT NULL,
+            concept_type TEXT NOT NULL,
+            register TEXT NOT NULL,
+            aliases_json TEXT NOT NULL,
+            slang_json TEXT NOT NULL,
+            slang_records_json TEXT NOT NULL,
+            definition TEXT NOT NULL,
+            related_terms_json TEXT NOT NULL,
+            confusable_terms_json TEXT NOT NULL,
+            disambiguation TEXT NOT NULL,
+            search_keywords_json TEXT NOT NULL,
+            source_json TEXT NOT NULL,
+            status TEXT NOT NULL,
+            e5_passage TEXT NOT NULL
+        );
+
+        CREATE VIRTUAL TABLE concepts_fts USING fts5(
+            concept_id UNINDEXED,
+            domain UNINDEXED,
+            canonical_tokens,
+            chinese_tokens,
+            alias_tokens,
+            slang_tokens,
+            definition_tokens,
+            keyword_tokens,
+            tokenize = 'unicode61'
+        );
+
+        CREATE TABLE concept_embeddings (
+            concept_id TEXT PRIMARY KEY,
+            dim INTEGER NOT NULL,
+            vector BLOB NOT NULL,
+            FOREIGN KEY (concept_id) REFERENCES concepts(concept_id)
+        );
+        """
+    )
+
+    family = detect_model_family(base_model) if base_model else "e5"
+    pooling = pooling_for_family(family)
+    passages: list[str] = []
+    for c in concepts:
+        passage = format_passage_for_model(c, family=family)
+        passages.append(passage)
+        dom = c["domain"]
+        dom_label = DOMAINS[dom]["label"]
+        conn.execute(
+            """
+            INSERT INTO concepts VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (
+                c["concept_id"],
+                c["canonical_term"],
+                c["chinese_term"],
+                dom,
+                dom_label,
+                c.get("priority", DOMAINS[dom]["priority"]),
+                c["concept_type"],
+                c.get("register", "formal_standard"),
+                json.dumps(c.get("aliases", []), ensure_ascii=False),
+                json.dumps(c.get("slang", []), ensure_ascii=False),
+                json.dumps(c.get("slang_records", []), ensure_ascii=False),
+                c["definition"],
+                json.dumps(c.get("related_terms", []), ensure_ascii=False),
+                json.dumps(c.get("confusable_terms", []), ensure_ascii=False),
+                c.get("disambiguation", ""),
+                json.dumps(c.get("search_keywords", []), ensure_ascii=False),
+                json.dumps(c.get("source", []), ensure_ascii=False),
+                c["status"],
+                passage,
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO concepts_fts VALUES (?,?,?,?,?,?,?,?)
+            """,
+            (
+                c["concept_id"],
+                dom,
+                cjk_tokenize(c["canonical_term"]),
+                cjk_tokenize(c["chinese_term"]),
+                cjk_tokenize(" ".join(c.get("aliases", []))),
+                cjk_tokenize(" ".join(c.get("slang", []))),
+                cjk_tokenize(c["definition"] + " " + c.get("disambiguation", "")),
+                cjk_tokenize(" ".join(c.get("search_keywords", []))),
+            ),
+        )
+
+    dim = 0
+    if base_model:
+        dev = torch.device(device) if device else torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        tokenizer = AutoTokenizer.from_pretrained(base_model)
+        if family == "qwen3":
+            tokenizer.padding_side = "left"
+            if tokenizer.pad_token is None and tokenizer.eos_token is not None:
+                tokenizer.pad_token = tokenizer.eos_token
+        load_kwargs: dict[str, Any] = {}
+        if dev.type == "cuda" and torch.cuda.is_bf16_supported():
+            load_kwargs["dtype"] = torch.bfloat16
+        model = AutoModel.from_pretrained(base_model, **load_kwargs).to(dev)
+        if adapter_dir and Path(adapter_dir).is_dir():
+            model = PeftModel.from_pretrained(model, adapter_dir).to(dev)
+        embs = encode_texts(model, tokenizer, passages, dev, pooling=pooling)
+        dim = int(embs.size(1))
+        for c, vec in zip(concepts, embs):
+            conn.execute(
+                "INSERT INTO concept_embeddings VALUES (?,?,?)",
+                (c["concept_id"], dim, pack_f32(vec)),
+            )
+
+    meta = {
+        "schema_version": "1",
+        "concepts_count": str(len(concepts)),
+        "embedding_dim": str(dim),
+        "base_model": base_model or "",
+        "adapter_dir": str(Path(adapter_dir).resolve()) if adapter_dir else "",
+        "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    for k, v in meta.items():
+        conn.execute("INSERT INTO index_meta VALUES (?,?)", (k, v))
+
+    conn.commit()
+    conn.close()
+    return {"db_path": str(out.resolve()), "concepts_count": len(concepts), "embedding_dim": dim}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build DevLex SQLite FTS5 + Dense vector index.")
+    parser.add_argument("--db", default=str(repo_root() / "artifacts" / "devlex.sqlite"))
+    parser.add_argument("--concepts-dir", default=None)
+    parser.add_argument("--base-model", default=DEFAULT_EMBEDDING_MODEL)
+    parser.add_argument("--adapter", default=None)
+    parser.add_argument("--no-dense", action="store_true", help="Build FTS5 index only without embeddings.")
+    parser.add_argument("--device", default=None)
+    args = parser.parse_args()
+    summary = build_sqlite_index(
+        db_path=args.db,
+        concepts_dir=args.concepts_dir,
+        base_model=None if args.no_dense else args.base_model,
+        adapter_dir=args.adapter,
+        device=args.device,
+    )
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,2607 @@
+[
+  {
+    "concept_id": "se.decoupling",
+    "canonical_term": "Modularization / Decoupling",
+    "chinese_term": "模块化与解耦",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Loose Coupling",
+      "Separation of Concerns",
+      "SoC",
+      "高内聚低耦合",
+      "模块拆分"
+    ],
+    "slang": [
+      "把代码拆开降低耦合",
+      "别全揉在一坨里",
+      "把依赖砍断各干各的",
+      "改一处别把十个地方弄崩"
+    ],
+    "slang_records": [
+      {
+        "expr": "把代码拆开降低耦合",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "别全揉在一坨里",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Decomposing a software system into cohesive, independently changeable modules with explicit narrow interfaces so changes in one unit do not ripple unpredictably across others.",
+    "related_terms": [
+      "Refactoring",
+      "Technical Debt",
+      "Component Composition"
+    ],
+    "confusable_terms": [
+      "Refactoring",
+      "Microservices"
+    ],
+    "disambiguation": "Modularization / Decoupling is a structural goal (low inter-module dependency); Refactoring is the behavior-preserving process used to get there; Microservices is a distributed deployment topology.",
+    "search_keywords": [
+      "software decoupling modularization",
+      "separation of concerns architecture",
+      "clean module boundaries"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.technical_debt",
+    "canonical_term": "Technical Debt",
+    "chinese_term": "技术债",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Tech Debt",
+      "Design Debt",
+      "历史欠账",
+      "代码债务"
+    ],
+    "slang": [
+      "技术债",
+      "先糊上去以后再还",
+      "当年为了赶工留的坑",
+      "凑合跑起来留下的烂摊子"
+    ],
+    "slang_records": [
+      {
+        "expr": "技术债",
+        "register": "industry_common",
+        "source": "Ward Cunningham / Industry",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "先糊上去以后再还",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The implied future rework cost accumulated when teams choose a quick, expedient implementation over a cleaner, more maintainable design.",
+    "related_terms": [
+      "Legacy Code",
+      "Code Smell",
+      "Refactoring"
+    ],
+    "confusable_terms": [
+      "Legacy Code",
+      "Code Smell"
+    ],
+    "disambiguation": "Technical Debt is the accumulated maintenance interest from shortcuts; Code Smell is a localized surface symptom; Legacy Code is inherited code that is hard to change safely (often lacking tests).",
+    "search_keywords": [
+      "technical debt management",
+      "paying down tech debt",
+      "software maintainability"
+    ],
+    "source": [
+      "Developer Glossary (MIT)",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.legacy_code",
+    "canonical_term": "Legacy Code / Poorly Structured Code",
+    "chinese_term": "遗留代码与低维护性代码",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "quality_antipattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Legacy Code",
+      "Legacy Codebase",
+      "Unmaintainable Code",
+      "祖传代码",
+      "老旧代码库"
+    ],
+    "slang": [
+      "屎山代码",
+      "屎山",
+      "祖传屎山不敢动",
+      "跑起来别碰的古董代码",
+      "谁改谁背锅的老代码"
+    ],
+    "slang_records": [
+      {
+        "expr": "屎山代码",
+        "register": "community_slang",
+        "source": "Chinese Dev Community",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "祖传代码",
+        "register": "community_slang",
+        "source": "Chinese Dev Community",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Inherited production code that is poorly structured, tightly coupled, undocumented, or lacks automated tests, making modification risky and expensive.",
+    "related_terms": [
+      "Spaghetti Code",
+      "Technical Debt",
+      "Refactoring"
+    ],
+    "confusable_terms": [
+      "Spaghetti Code",
+      "Technical Debt"
+    ],
+    "disambiguation": "Legacy Code emphasizes inherited code without safety nets/tests; Spaghetti Code specifically describes tangled control flow; Technical Debt is the broader strategic tradeoff.",
+    "search_keywords": [
+      "working effectively with legacy code",
+      "strangler fig refactoring",
+      "legacy codebase modernization"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.reinventing_the_wheel",
+    "canonical_term": "Reinventing the Wheel",
+    "chinese_term": "重复造轮子",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Duplicate Implementation",
+      "Rebuilding Existing Solutions",
+      "重复开发基础设施"
+    ],
+    "slang": [
+      "造轮子",
+      "重复造轮子",
+      "明明有现成库非要自己手搓",
+      "手搓一个已有框架"
+    ],
+    "slang_records": [
+      {
+        "expr": "造轮子",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Spending engineering time rebuilding a solved utility, library, or framework from scratch when mature, well-tested off-the-shelf alternatives already satisfy the requirements.",
+    "related_terms": [
+      "Not Invented Here Syndrome",
+      "Boilerplate"
+    ],
+    "confusable_terms": [
+      "Not Invented Here Syndrome",
+      "Scaffolding"
+    ],
+    "disambiguation": "Reinventing the Wheel describes the action of duplicating an existing solution; NIH Syndrome describes the organizational bias that distrusts external software.",
+    "search_keywords": [
+      "reinventing the wheel software engineering",
+      "build vs buy engineering"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.yak_shaving",
+    "canonical_term": "Yak Shaving",
+    "chinese_term": "连环前置任务跑偏",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "workflow_idiom",
+    "register": "community_slang",
+    "aliases": [
+      "Recursive Prerequisite Rabbit Hole",
+      "Side-Quest Engineering",
+      "剃牦牛毛"
+    ],
+    "slang": [
+      "无关紧要的事情越做越多",
+      "为了修一个小 bug 改了一整套工具链",
+      "顺藤摸瓜越挖越偏",
+      "本来只想改一行结果重装了整个环境"
+    ],
+    "slang_records": [
+      {
+        "expr": "为了修一个小 bug 改了一整套工具链",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A chain of seemingly unrelated prerequisite tasks triggered by a simple goal, causing a developer to drift far away from the original deliverable.",
+    "related_terms": [
+      "Bikeshedding",
+      "Scope Creep"
+    ],
+    "confusable_terms": [
+      "Bikeshedding",
+      "Over-Engineering"
+    ],
+    "disambiguation": "Yak Shaving is a recursive dependency chain of prerequisites; Bikeshedding is spending disproportionate debate time on trivial decisions.",
+    "search_keywords": [
+      "yak shaving software engineering",
+      "avoiding prerequisite rabbit holes"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.bikeshedding",
+    "canonical_term": "Bikeshedding",
+    "chinese_term": "琐事争论效应",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "workflow_idiom",
+    "register": "community_slang",
+    "aliases": [
+      "Law of Triviality",
+      "Parkinson's Law of Triviality",
+      "自行车棚效应"
+    ],
+    "slang": [
+      "在小细节上过度争论",
+      "架构不管天天吵变量命名",
+      "吵缩进用空格还是 Tab 吵一下午",
+      "抓小放大无休止争辩"
+    ],
+    "slang_records": [
+      {
+        "expr": "在小细节上过度争论",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Giving disproportionate discussion and review energy to trivial, easy-to-opine details (like naming or formatting) while under-scrutinizing complex, high-impact architectural decisions.",
+    "related_terms": [
+      "Yak Shaving",
+      "Code Review"
+    ],
+    "confusable_terms": [
+      "Yak Shaving",
+      "Premature Optimization"
+    ],
+    "disambiguation": "Bikeshedding is team debate over trivial choices; Yak Shaving is getting sidetracked into recursive setup/prerequisite work.",
+    "search_keywords": [
+      "bikeshedding law of triviality",
+      "effective engineering code review"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.code_smell",
+    "canonical_term": "Code Smell",
+    "chinese_term": "代码坏味道",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "quality_antipattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Design Smell",
+      "Maintainability Warning Sign",
+      "代码异味"
+    ],
+    "slang": [
+      "代码看着不对劲",
+      "虽然能跑但味道不对",
+      "一个函数写八百行",
+      "到处复制粘贴的隐患代码"
+    ],
+    "slang_records": [
+      {
+        "expr": "虽然能跑但味道不对",
+        "register": "industry_common",
+        "source": "Martin Fowler / Community",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A surface-level indicator in source code—such as duplicated logic, long functions, deep nesting, or feature envy—that usually points to a deeper structural or maintainability problem.",
+    "related_terms": [
+      "Refactoring",
+      "Technical Debt",
+      "Spaghetti Code"
+    ],
+    "confusable_terms": [
+      "Bug",
+      "Technical Debt"
+    ],
+    "disambiguation": "A Code Smell is not necessarily a runtime bug; it is a structural warning sign that invites refactoring before it turns into bugs or heavy tech debt.",
+    "search_keywords": [
+      "code smells catalog refactoring",
+      "static analysis maintainability"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.refactoring",
+    "canonical_term": "Refactoring",
+    "chinese_term": "代码重构",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Code Restructuring",
+      "Behavior-Preserving Cleanup",
+      "重构代码"
+    ],
+    "slang": [
+      "把代码理顺不改功能",
+      "给代码做大扫除",
+      "重新整理烂代码结构",
+      "把重复逻辑抽出来"
+    ],
+    "slang_records": [
+      {
+        "expr": "把代码理顺不改功能",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Restructuring existing code's internal design to improve readability, modularity, and maintainability without changing its observable external behavior.",
+    "related_terms": [
+      "Modularization / Decoupling",
+      "Code Smell",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Rewrite",
+      "Optimization"
+    ],
+    "disambiguation": "Refactoring preserves external behavior in small verified steps; a Rewrite replaces the system from scratch; Optimization targets latency or memory performance.",
+    "search_keywords": [
+      "code refactoring techniques",
+      "behavior preserving refactoring"
+    ],
+    "source": [
+      "Developer Glossary (MIT)",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.boilerplate",
+    "canonical_term": "Boilerplate",
+    "chinese_term": "样板代码",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Boilerplate Code",
+      "Ceremonial Code",
+      "模板化重复代码"
+    ],
+    "slang": [
+      "每次都要抄一遍的废话代码",
+      "没营养的固定套路代码",
+      "写业务前得先敲一堆配置代码"
+    ],
+    "slang_records": [
+      {
+        "expr": "每次都要抄一遍的废话代码",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Repetitive, standardized sections of code or configuration required by a language, framework, or protocol that carry little domain-specific logic.",
+    "related_terms": [
+      "Scaffolding",
+      "Code Generation"
+    ],
+    "confusable_terms": [
+      "Scaffolding",
+      "Code Duplication"
+    ],
+    "disambiguation": "Boilerplate is repetitive low-value code you keep writing; Scaffolding is the initial generated project skeleton/structure created to bootstrap a new module or app.",
+    "search_keywords": [
+      "reducing boilerplate code",
+      "ergonomic API design"
+    ],
+    "source": [
+      "Developer Glossary (MIT)",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.scaffolding",
+    "canonical_term": "Scaffolding",
+    "chinese_term": "脚手架生成",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Project Scaffold",
+      "Starter Template",
+      "项目脚手架",
+      "骨架生成"
+    ],
+    "slang": [
+      "一键起项目骨架",
+      "拉个空架子先跑起来",
+      "初始化目录结构和配置模板"
+    ],
+    "slang_records": [
+      {
+        "expr": "一键起项目骨架",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Automatically generating the initial directory layout, build configuration, entry points, and starter files for a project or component so developers can immediately write feature logic.",
+    "related_terms": [
+      "Boilerplate",
+      "Convention over Configuration"
+    ],
+    "confusable_terms": [
+      "Boilerplate",
+      "Harness Engineering"
+    ],
+    "disambiguation": "Scaffolding creates a starting skeleton once; Boilerplate is ongoing repetitive code; Harness Engineering is the runtime execution loop around an AI agent.",
+    "search_keywords": [
+      "project scaffolding CLI",
+      "starter template generator"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.happy_path",
+    "canonical_term": "Happy Path",
+    "chinese_term": "主干正常路径",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "industry_common",
+    "aliases": [
+      "Golden Path",
+      "Sunny Day Scenario",
+      "理想流程",
+      "正常流程路径"
+    ],
+    "slang": [
+      "一切顺利时的流程",
+      "不报错的理想情况",
+      "先把正常流程跑通"
+    ],
+    "slang_records": [
+      {
+        "expr": "先把正常流程跑通",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The default execution scenario in which every input is valid, external dependencies succeed, and no errors or exceptional conditions occur.",
+    "related_terms": [
+      "Edge Case",
+      "Defensive Programming"
+    ],
+    "confusable_terms": [
+      "Edge Case",
+      "Smoke Test"
+    ],
+    "disambiguation": "Happy Path covers nominal expected behavior; Edge Cases cover extreme boundaries, malformed inputs, and rare failure modes.",
+    "search_keywords": [
+      "happy path vs edge case testing",
+      "golden path workflow"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.edge_case",
+    "canonical_term": "Edge Case",
+    "chinese_term": "边界情况",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Corner Case",
+      "Boundary Condition",
+      "极端场景",
+      "边界条件"
+    ],
+    "slang": [
+      "奇葩输入",
+      "犄角旮旯的极端情况",
+      "空数组超时断网这种兜底场景",
+      "刁钻的测试边界"
+    ],
+    "slang_records": [
+      {
+        "expr": "犄角旮旯的极端情况",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An input or system state at the extreme ends of operating parameters—such as empty inputs, huge payloads, leap seconds, unicode quirks, or partial network failures—that often exposes hidden bugs.",
+    "related_terms": [
+      "Happy Path",
+      "Idempotency",
+      "Graceful Degradation"
+    ],
+    "confusable_terms": [
+      "Happy Path",
+      "Regression"
+    ],
+    "disambiguation": "An Edge Case is an extreme boundary condition; a Regression is a previously working behavior that breaks after a new change.",
+    "search_keywords": [
+      "edge case testing",
+      "boundary value analysis",
+      "corner case handling"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.idempotency",
+    "canonical_term": "Idempotency",
+    "chinese_term": "幂等性",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Idempotent Operation",
+      "Retry-Safe API",
+      "重复执行结果一致"
+    ],
+    "slang": [
+      "调十次和调一次效果一样",
+      "重试不会重复扣款",
+      "手抖连点两次不会出脏数据"
+    ],
+    "slang_records": [
+      {
+        "expr": "重试不会重复扣款",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A property of an operation or API endpoint whereby applying it multiple times with the same key or input produces the exact same state change as applying it once.",
+    "related_terms": [
+      "Edge Case",
+      "Concurrency Control"
+    ],
+    "confusable_terms": [
+      "Atomicity",
+      "Purity"
+    ],
+    "disambiguation": "Idempotency guarantees repeat calls have no extra side effect; Atomicity guarantees all-or-nothing execution; Purity guarantees zero side effects at all.",
+    "search_keywords": [
+      "API idempotency key design",
+      "retry safe distributed systems"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.observability",
+    "canonical_term": "Observability",
+    "chinese_term": "可观测性",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "o11y",
+      "Telemetry",
+      "Logs Metrics Traces",
+      "链路追踪与监控"
+    ],
+    "slang": [
+      "出了线上问题能一眼查清死在哪",
+      "打日志加监控加链路追踪",
+      "别让线上变成黑盒"
+    ],
+    "slang_records": [
+      {
+        "expr": "别让线上变成黑盒",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The ability to understand a system's internal state and diagnose novel failure modes solely from its external telemetry outputs: structured logs, metrics, and distributed traces.",
+    "related_terms": [
+      "Graceful Degradation",
+      "Edge Case"
+    ],
+    "confusable_terms": [
+      "Monitoring",
+      "Logging"
+    ],
+    "disambiguation": "Monitoring watches known failure thresholds; Observability enables ad-hoc root-cause exploration of unknown-unknown issues using correlated traces, metrics, and logs.",
+    "search_keywords": [
+      "software observability OpenTelemetry",
+      "logs metrics traces o11y"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.regression",
+    "canonical_term": "Regression",
+    "chinese_term": "功能回归缺陷",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "quality_antipattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Software Regression",
+      "Regression Bug",
+      "回归 Bug",
+      "改坏老功能"
+    ],
+    "slang": [
+      "修了一个 bug 把以前好的功能改坏了",
+      "上线后旧功能崩了",
+      "按住葫芦起了瓢"
+    ],
+    "slang_records": [
+      {
+        "expr": "按住葫芦起了瓢",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A defect in which previously working functionality stops behaving as expected after a code modification, dependency upgrade, or configuration change.",
+    "related_terms": [
+      "Edge Case",
+      "Refactoring"
+    ],
+    "confusable_terms": [
+      "Edge Case",
+      "Technical Debt"
+    ],
+    "disambiguation": "A Regression breaks previously working behavior; an Edge Case is a boundary scenario that may never have been handled.",
+    "search_keywords": [
+      "regression testing CI",
+      "preventing software regressions"
+    ],
+    "source": [
+      "Developer Glossary (MIT)",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.graceful_degradation",
+    "canonical_term": "Graceful Degradation",
+    "chinese_term": "优雅降级",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Fault Tolerance Fallback",
+      "Fallback Mechanism",
+      "服务降级兜底"
+    ],
+    "slang": [
+      "挂了一个模块别把整个站带崩",
+      "高级功能不可用时退回基础版",
+      "做好兜底别白屏报错"
+    ],
+    "slang_records": [
+      {
+        "expr": "挂了一个模块别把整个站带崩",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Designing software so that when a non-critical dependency, feature, or network service fails, the system falls back cleanly and continues delivering core functionality.",
+    "related_terms": [
+      "Edge Case",
+      "Empty State",
+      "Progressive Enhancement"
+    ],
+    "confusable_terms": [
+      "Progressive Enhancement",
+      "Fail Fast"
+    ],
+    "disambiguation": "Graceful Degradation starts full-featured and falls back on failure; Progressive Enhancement starts from a minimal baseline and layers richer features when supported.",
+    "search_keywords": [
+      "graceful degradation fallback",
+      "resilient software architecture"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.solid_principles",
+    "canonical_term": "SOLID Principles",
+    "chinese_term": "SOLID 设计原则",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "SOLID",
+      "Single Responsibility / Open-Closed / Liskov / Interface Segregation / Dependency Inversion",
+      "面向对象设计五原则"
+    ],
+    "slang": [
+      "一个类别啥都管",
+      "改扩展别改老代码",
+      "子类别坑爹",
+      "接口别逼人实现用不上的方法"
+    ],
+    "slang_records": [
+      {
+        "expr": "一个类别啥都管",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "子类别坑爹",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A set of five object-oriented design principles—Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion—that guide maintainable, extensible class and module boundaries.",
+    "related_terms": [
+      "Design Patterns",
+      "Dependency Injection",
+      "Modularization / Decoupling"
+    ],
+    "confusable_terms": [
+      "Design Patterns",
+      "DRY (Don't Repeat Yourself)"
+    ],
+    "disambiguation": "SOLID is a set of five object-oriented design principles; Design Patterns are reusable solution templates; DRY is about eliminating duplicated knowledge.",
+    "search_keywords": [
+      "SOLID principles object oriented design",
+      "single responsibility open closed liskov interface segregation dependency inversion"
+    ],
+    "source": [
+      "Robert C. Martin / Clean Architecture",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.dry",
+    "canonical_term": "DRY (Don't Repeat Yourself)",
+    "chinese_term": "不要重复自己（DRY）",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "design_principle",
+    "register": "formal_standard",
+    "aliases": [
+      "DRY",
+      "Don't Repeat Yourself",
+      "Duplication Elimination",
+      "消除重复代码"
+    ],
+    "slang": [
+      "同一段逻辑复制粘贴三遍",
+      "改一处忘了改另外五处",
+      "复制粘贴大法",
+      "抽个公共函数别到处抄"
+    ],
+    "slang_records": [
+      {
+        "expr": "改一处忘了改另外五处",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "复制粘贴大法",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A design principle stating that every piece of knowledge or business rule should have a single authoritative representation in a system, so changes do not require scattered edits.",
+    "related_terms": [
+      "SOLID Principles",
+      "Refactoring",
+      "Code Smell"
+    ],
+    "confusable_terms": [
+      "KISS (Keep It Simple, Stupid)",
+      "Rule of Three"
+    ],
+    "disambiguation": "DRY targets duplicated knowledge and business rules; KISS targets unnecessary complexity; the Rule of Three tolerates limited duplication before introducing an abstraction.",
+    "search_keywords": [
+      "DRY don't repeat yourself principle",
+      "single source of truth code duplication"
+    ],
+    "source": [
+      "The Pragmatic Programmer / Hunt and Thomas",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.kiss",
+    "canonical_term": "KISS (Keep It Simple, Stupid)",
+    "chinese_term": "保持简单原则（KISS）",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "design_principle",
+    "register": "industry_common",
+    "aliases": [
+      "KISS",
+      "Keep It Simple",
+      "Simplicity Principle",
+      "简单至上"
+    ],
+    "slang": [
+      "能一行解决别整花活",
+      "别为了炫技上设计模式",
+      "简单能跑就别过度设计"
+    ],
+    "slang_records": [
+      {
+        "expr": "别为了炫技上设计模式",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A design principle preferring the simplest solution that satisfies the current requirements, avoiding unnecessary abstractions, indirection, and cleverness that make code harder to understand and maintain.",
+    "related_terms": [
+      "YAGNI (You Aren't Gonna Need It)",
+      "DRY (Don't Repeat Yourself)",
+      "Over-Engineering"
+    ],
+    "confusable_terms": [
+      "YAGNI (You Aren't Gonna Need It)",
+      "DRY (Don't Repeat Yourself)"
+    ],
+    "disambiguation": "KISS reduces accidental complexity in the solution itself; YAGNI rejects building features or extensibility not needed now; DRY removes duplicated knowledge.",
+    "search_keywords": [
+      "KISS keep it simple stupid principle",
+      "software simplicity design principle"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.yagni",
+    "canonical_term": "YAGNI (You Aren't Gonna Need It)",
+    "chinese_term": "不需要就别做原则（YAGNI）",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "design_principle",
+    "register": "industry_common",
+    "aliases": [
+      "YAGNI",
+      "You Aren't Gonna Need It",
+      "You Ain't Gonna Need It",
+      "无需提前实现原则"
+    ],
+    "slang": [
+      "以后可能用到等于现在不用写",
+      "别提前造需求",
+      "先把眼前需求做完别画大饼"
+    ],
+    "slang_records": [
+      {
+        "expr": "以后可能用到等于现在不用写",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An extreme-programming principle advising developers to implement only the functionality required by today's concrete requirements, deferring speculative generality until a real need appears.",
+    "related_terms": [
+      "KISS (Keep It Simple, Stupid)",
+      "Technical Debt",
+      "Refactoring"
+    ],
+    "confusable_terms": [
+      "KISS (Keep It Simple, Stupid)",
+      "Premature Optimization"
+    ],
+    "disambiguation": "YAGNI is about deferring unneeded features and speculative extensibility; KISS is about keeping the implementation of needed features simple; Premature Optimization is tuning performance before it is justified.",
+    "search_keywords": [
+      "YAGNI you aren't gonna need it",
+      "avoid speculative generality"
+    ],
+    "source": [
+      "Martin Fowler / Extreme Programming",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.design_patterns",
+    "canonical_term": "Design Patterns",
+    "chinese_term": "设计模式",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "design_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "GoF Design Patterns",
+      "Gang of Four Patterns",
+      "Software Design Patterns",
+      "设计模式模板"
+    ],
+    "slang": [
+      "套个设计模式显得专业",
+      "工厂单例观察者一把梭",
+      "别硬套模式",
+      "拿模式当银弹"
+    ],
+    "slang_records": [
+      {
+        "expr": "别硬套模式",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "工厂单例观察者一把梭",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Reusable named templates for solving recurring object-oriented design problems, such as creational, structural, and behavioral patterns cataloged in Design Patterns: Elements of Reusable Object-Oriented Software.",
+    "related_terms": [
+      "SOLID Principles",
+      "Dependency Injection",
+      "Architecture Pattern"
+    ],
+    "confusable_terms": [
+      "Architecture Pattern",
+      "Anti-Pattern"
+    ],
+    "disambiguation": "Design Patterns solve recurring class-level collaboration problems within a process; Architecture Patterns shape system-wide component and deployment structure; Anti-Patterns are commonly adopted but harmful practices.",
+    "search_keywords": [
+      "GoF design patterns catalog",
+      "software design pattern examples",
+      "factory singleton observer strategy"
+    ],
+    "source": [
+      "Gang of Four / Design Patterns",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.microservices",
+    "canonical_term": "Microservices",
+    "chinese_term": "微服务架构",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Microservice Architecture",
+      "Microservices Architecture",
+      "微服务",
+      "拆分式服务架构"
+    ],
+    "slang": [
+      "把单体拆成一堆小服务",
+      "每个服务一个仓库一套流水线",
+      "拆微服务拆出一堆分布式问题"
+    ],
+    "slang_records": [
+      {
+        "expr": "拆微服务拆出一堆分布式问题",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An architectural style decomposing an application into small, independently deployable services organized around business capabilities and communicating over well-defined network APIs or messaging.",
+    "related_terms": [
+      "Monolith",
+      "Event-Driven Architecture",
+      "Domain-Driven Design"
+    ],
+    "confusable_terms": [
+      "Monolith",
+      "Service-Oriented Architecture"
+    ],
+    "disambiguation": "Microservices favor independently deployable services around business capabilities; Monolith packages all capabilities into one deployable unit; SOA typically emphasizes enterprise service buses and shared contracts.",
+    "search_keywords": [
+      "microservices architecture patterns",
+      "independently deployable services",
+      "microservices vs monolith"
+    ],
+    "source": [
+      "Martin Fowler / Microservices",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.monolith",
+    "canonical_term": "Monolith",
+    "chinese_term": "单体架构",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Monolithic Architecture",
+      "Monolithic Application",
+      "单体应用",
+      "单体系统"
+    ],
+    "slang": [
+      "所有代码塞一个工程",
+      "一个包部署全部功能",
+      "大泥球单体"
+    ],
+    "slang_records": [
+      {
+        "expr": "一个包部署全部功能",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "大泥球单体",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An application architecture in which all functionality is packaged, built, and deployed as a single deployable unit sharing one runtime process and typically one database.",
+    "related_terms": [
+      "Microservices",
+      "Modularization / Decoupling",
+      "Legacy Code"
+    ],
+    "confusable_terms": [
+      "Microservices",
+      "Modular Monolith"
+    ],
+    "disambiguation": "A Monolith is one deployable unit; a Modular Monolith keeps that deployment model while enforcing strong internal module boundaries; Microservices split capabilities into separately deployed services.",
+    "search_keywords": [
+      "monolithic architecture",
+      "monolith vs microservices",
+      "modular monolith"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.ci_cd",
+    "canonical_term": "CI/CD",
+    "chinese_term": "持续集成与持续交付",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "industry_common",
+    "aliases": [
+      "Continuous Integration / Continuous Delivery",
+      "Continuous Integration / Continuous Deployment",
+      "持续集成持续部署",
+      "自动化流水线"
+    ],
+    "slang": [
+      "提交代码自动跑测试自动发版",
+      "merge 进去就自动上线",
+      "流水线红了别合"
+    ],
+    "slang_records": [
+      {
+        "expr": "流水线红了别合",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "merge 进去就自动上线",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An automated pipeline practice that integrates every code change into a shared branch, runs build and test verification, and continuously delivers or deploys validated artifacts to target environments.",
+    "related_terms": [
+      "Code Review",
+      "Rollback",
+      "Test-Driven Development"
+    ],
+    "confusable_terms": [
+      "DevOps",
+      "Continuous Deployment"
+    ],
+    "disambiguation": "CI/CD covers automated integration, testing, and release delivery; DevOps is the broader culture and organizational practice; Continuous Deployment automatically ships every passing change to production, while Continuous Delivery stops at a deployable artifact.",
+    "search_keywords": [
+      "CI CD pipeline continuous integration",
+      "continuous delivery deployment automation"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.code_review",
+    "canonical_term": "Code Review",
+    "chinese_term": "代码评审",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "PR Review",
+      "Peer Review",
+      "Code Inspection",
+      "代码审查"
+    ],
+    "slang": [
+      "提个 PR 求大佬看看",
+      "LGTM",
+      "别在评论里吵架",
+      "求个 approve 好合代码"
+    ],
+    "slang_records": [
+      {
+        "expr": "LGTM",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "提个 PR 求大佬看看",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A systematic peer examination of changed source code before merge to catch defects, verify design and readability, share knowledge, and enforce team standards.",
+    "related_terms": [
+      "Pair Programming",
+      "CI/CD",
+      "Static Analysis"
+    ],
+    "confusable_terms": [
+      "Pair Programming",
+      "QA Testing"
+    ],
+    "disambiguation": "Code Review is an asynchronous review of committed changes; Pair Programming is synchronous collaborative authoring; QA Testing validates runtime behavior against requirements.",
+    "search_keywords": [
+      "code review best practices",
+      "pull request review checklist"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.tdd",
+    "canonical_term": "Test-Driven Development",
+    "chinese_term": "测试驱动开发",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "TDD",
+      "Red-Green-Refactor",
+      "Test-First Development",
+      "测试先行"
+    ],
+    "slang": [
+      "先写测试再写实现",
+      "红绿重构三步走",
+      "测试没写不敢改代码",
+      "先让测试红再让它绿"
+    ],
+    "slang_records": [
+      {
+        "expr": "先写测试再写实现",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "红绿重构三步走",
+        "register": "industry_common",
+        "source": "Kent Beck / XP",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A development workflow in which a failing automated test is written first to express the desired behavior, followed by the minimal implementation to pass it, and then refactoring while keeping tests green.",
+    "related_terms": [
+      "Unit Test",
+      "Refactoring",
+      "CI/CD"
+    ],
+    "confusable_terms": [
+      "Behavior-Driven Development",
+      "Unit Test"
+    ],
+    "disambiguation": "TDD is a test-first development cycle; Unit Test is the test artifact itself; BDD expresses behavior in business-readable scenarios and often complements TDD.",
+    "search_keywords": [
+      "test driven development red green refactor",
+      "TDD workflow unit tests"
+    ],
+    "source": [
+      "Kent Beck / Test-Driven Development",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.unit_test",
+    "canonical_term": "Unit Test",
+    "chinese_term": "单元测试",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "testing_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Unit Testing",
+      "Unit Test Case",
+      "Isolated Test",
+      "单测"
+    ],
+    "slang": [
+      "给函数单独写小测试",
+      "mock 掉依赖单测跑飞快",
+      "单测覆盖率拉满",
+      "一格一格测"
+    ],
+    "slang_records": [
+      {
+        "expr": "单测覆盖率拉满",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "mock 掉依赖单测跑飞快",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A fast, isolated automated test that verifies the behavior of a single function, class, or module while replacing external dependencies such as databases and networks with test doubles.",
+    "related_terms": [
+      "Integration Test",
+      "Mocking",
+      "Test-Driven Development"
+    ],
+    "confusable_terms": [
+      "Integration Test",
+      "Smoke Test"
+    ],
+    "disambiguation": "A Unit Test isolates one unit and mocks external collaborators; an Integration Test exercises multiple real components together; a Smoke Test is a shallow check that the system starts and basic paths work.",
+    "search_keywords": [
+      "unit testing best practices",
+      "isolated unit test test double"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.integration_test",
+    "canonical_term": "Integration Test",
+    "chinese_term": "集成测试",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "testing_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Integration Testing",
+      "Service Integration Test",
+      "集成测试用例",
+      "联调测试"
+    ],
+    "slang": [
+      "把真数据库拉起来一起测",
+      "测几个模块接起来能不能跑",
+      "接口联调跑一遍",
+      "集成环境又红"
+    ],
+    "slang_records": [
+      {
+        "expr": "把真数据库拉起来一起测",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "接口联调跑一遍",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A test that verifies the interaction and contract between two or more real components—such as modules, databases, or services—to expose wiring, serialization, and configuration defects.",
+    "related_terms": [
+      "Unit Test",
+      "End-to-End Test",
+      "Mocking"
+    ],
+    "confusable_terms": [
+      "Unit Test",
+      "End-to-End Test"
+    ],
+    "disambiguation": "Integration Tests exercise component boundaries with real or containerized dependencies; Unit Tests isolate a single unit; End-to-End Tests drive the complete system through its user-facing entry points.",
+    "search_keywords": [
+      "integration testing strategy",
+      "component integration test database"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.e2e_test",
+    "canonical_term": "End-to-End Test",
+    "chinese_term": "端到端测试",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "testing_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "E2E Test",
+      "End-to-End Testing",
+      "E2E Testing",
+      "全链路测试"
+    ],
+    "slang": [
+      "从点按钮到数据库全链路跑一遍",
+      "拿浏览器真点一遍",
+      "E2E 又挂了",
+      "端到端跑通才算完"
+    ],
+    "slang_records": [
+      {
+        "expr": "拿浏览器真点一遍",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "E2E 又挂了",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An automated test that validates a complete user workflow from the external entry point through all relevant services, databases, and integrations to the observable outcome.",
+    "related_terms": [
+      "Integration Test",
+      "Unit Test",
+      "Happy Path"
+    ],
+    "confusable_terms": [
+      "Integration Test",
+      "Smoke Test"
+    ],
+    "disambiguation": "An End-to-End Test traverses the full production-like system path; an Integration Test checks a subset of component boundaries; a Smoke Test only confirms basic startup and critical paths.",
+    "search_keywords": [
+      "end to end testing E2E",
+      "browser end-to-end test workflow"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.mocking",
+    "canonical_term": "Mocking",
+    "chinese_term": "模拟替换（Mock）",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "testing_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Mock",
+      "Test Double",
+      "Stub",
+      "模拟对象"
+    ],
+    "slang": [
+      "假对象顶替真依赖",
+      "把第三方接口写死返回",
+      "mock 一下别真调支付",
+      "拿假数据糊弄测试"
+    ],
+    "slang_records": [
+      {
+        "expr": "假对象顶替真依赖",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "mock 一下别真调支付",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Replacing real dependencies with controlled test doubles that simulate expected interactions and returns, so a unit can be tested deterministically without external systems.",
+    "related_terms": [
+      "Unit Test",
+      "Integration Test",
+      "Dependency Injection"
+    ],
+    "confusable_terms": [
+      "Stubbing",
+      "Test Double"
+    ],
+    "disambiguation": "Mocking typically verifies interactions and calls on a fake collaborator; Stubbing mainly supplies canned responses without verifying behavior; Test Double is the umbrella term for mocks, stubs, fakes, and spies.",
+    "search_keywords": [
+      "mocking test doubles unit tests",
+      "mock vs stub interaction testing"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.static_analysis",
+    "canonical_term": "Static Analysis",
+    "chinese_term": "静态分析",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "quality_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Static Code Analysis",
+      "SAST",
+      "Static Program Analysis",
+      "静态代码分析"
+    ],
+    "slang": [
+      "不跑代码先扫一遍毛病",
+      "提交前静态检查拦一遍",
+      "类型检查器抓出隐藏 bug",
+      "静态扫描又报一堆警告"
+    ],
+    "slang_records": [
+      {
+        "expr": "不跑代码先扫一遍毛病",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "提交前静态检查拦一遍",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Automated examination of source code or build artifacts without executing the program, detecting type errors, security flaws, dead code, and maintainability risks.",
+    "related_terms": [
+      "Linter",
+      "CI/CD",
+      "Code Review"
+    ],
+    "confusable_terms": [
+      "Linter",
+      "Dynamic Analysis"
+    ],
+    "disambiguation": "Static Analysis inspects code without running it and covers type checking, security scanning, and deeper semantic checks; a Linter is a style- and correctness-oriented static analysis tool; Dynamic Analysis observes behavior during execution.",
+    "search_keywords": [
+      "static code analysis SAST",
+      "static analysis vs dynamic analysis"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.linter",
+    "canonical_term": "Linter",
+    "chinese_term": "代码检查工具",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "tooling",
+    "register": "industry_common",
+    "aliases": [
+      "Lint",
+      "Code Linter",
+      "Linting Tool",
+      "ESLint / Clippy"
+    ],
+    "slang": [
+      "lint 报错先修了再提",
+      "格式化加规则一把梭",
+      "别为了 lint 吵架",
+      "红波浪线又满屏"
+    ],
+    "slang_records": [
+      {
+        "expr": "lint 报错先修了再提",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "别为了 lint 吵架",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A tool that scans source code for style violations, suspicious constructs, and rule-based defects, often integrated into editors and CI pipelines to enforce consistent code quality.",
+    "related_terms": [
+      "Static Analysis",
+      "CI/CD",
+      "Code Review"
+    ],
+    "confusable_terms": [
+      "Code Formatter",
+      "Static Analysis"
+    ],
+    "disambiguation": "A Linter flags rule violations and suspicious patterns; a Code Formatter rewrites layout and whitespace deterministically; Static Analysis is the broader category including type checkers and security analyzers.",
+    "search_keywords": [
+      "code linter ESLint Clippy",
+      "lint rules CI code quality"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.dependency_injection",
+    "canonical_term": "Dependency Injection",
+    "chinese_term": "依赖注入",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "design_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "DI",
+      "Inversion of Control",
+      "IoC Container",
+      "依赖反转注入"
+    ],
+    "slang": [
+      "别在类里直接 new 依赖",
+      "构造函数把依赖传进来",
+      "交给容器管对象",
+      "解耦靠注入不靠全局变量"
+    ],
+    "slang_records": [
+      {
+        "expr": "别在类里直接 new 依赖",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "构造函数把依赖传进来",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A technique in which a component receives its dependencies from an external provider or container rather than constructing them internally, improving testability, configurability, and decoupling.",
+    "related_terms": [
+      "SOLID Principles",
+      "Mocking",
+      "Design Patterns"
+    ],
+    "confusable_terms": [
+      "Dependency Inversion Principle",
+      "Service Locator"
+    ],
+    "disambiguation": "Dependency Injection is a concrete wiring technique (constructor, setter, or interface injection); the Dependency Inversion Principle is the SOLID guideline to depend on abstractions; Service Locator also decouples construction but hides dependencies behind global lookups.",
+    "search_keywords": [
+      "dependency injection DI container",
+      "constructor injection inversion of control"
+    ],
+    "source": [
+      "Martin Fowler / Dependency Injection",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.event_driven_architecture",
+    "canonical_term": "Event-Driven Architecture",
+    "chinese_term": "事件驱动架构",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "EDA",
+      "Event-Driven Design",
+      "Event Messaging Architecture",
+      "事件驱动设计"
+    ],
+    "slang": [
+      "发个事件别人爱怎么处理怎么处理",
+      "消息一发异步解耦",
+      "别同步调一堆接口",
+      "事件满天飞定位困难"
+    ],
+    "slang_records": [
+      {
+        "expr": "消息一发异步解耦",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "事件满天飞定位困难",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An architectural style in which components communicate by producing and consuming events through brokers or streams, decoupling producers from consumers in time and knowledge.",
+    "related_terms": [
+      "Message Queue",
+      "Microservices",
+      "Eventual Consistency"
+    ],
+    "confusable_terms": [
+      "Request-Response Architecture",
+      "Message Queue"
+    ],
+    "disambiguation": "Event-Driven Architecture is the overall design style of reacting to events; a Message Queue is one delivery mechanism often used to implement it; Request-Response is synchronous direct calling.",
+    "search_keywords": [
+      "event driven architecture EDA",
+      "event broker pub sub asynchronous"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.api_versioning",
+    "canonical_term": "API Versioning",
+    "chinese_term": "API 版本管理",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Versioned API",
+      "API Version Control",
+      "Versioned Endpoint",
+      "接口版本化"
+    ],
+    "slang": [
+      "改接口别把老客户端搞崩",
+      "路径里挂个 v2",
+      "老版本先别下线",
+      "加字段别改老字段语义"
+    ],
+    "slang_records": [
+      {
+        "expr": "改接口别把老客户端搞崩",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "老版本先别下线",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The practice of explicitly identifying API contract revisions—via URI paths, headers, media types, or query parameters—so breaking changes can be introduced without disrupting existing clients.",
+    "related_terms": [
+      "Semantic Versioning",
+      "Rollback",
+      "Feature Flags"
+    ],
+    "confusable_terms": [
+      "Semantic Versioning",
+      "API Deprecation"
+    ],
+    "disambiguation": "API Versioning identifies and manages contract revisions exposed to clients; Semantic Versioning is a numeric versioning convention often applied to packages and APIs; API Deprecation is the lifecycle process of retiring an old version.",
+    "search_keywords": [
+      "API versioning strategies",
+      "REST API versioning breaking changes"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.semver",
+    "canonical_term": "Semantic Versioning",
+    "chinese_term": "语义化版本",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_standard",
+    "register": "formal_standard",
+    "aliases": [
+      "SemVer",
+      "Semantic Version",
+      "SemVer 2.0.0",
+      "语义化版本号"
+    ],
+    "slang": [
+      "主版本不兼容才升大号",
+      "改 bug 升个补丁号",
+      "版本号按规矩来别乱升",
+      "加功能升次版本号"
+    ],
+    "slang_records": [
+      {
+        "expr": "版本号按规矩来别乱升",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "改 bug 升个补丁号",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A version numbering convention of MAJOR.MINOR.PATCH where MAJOR increases for incompatible API changes, MINOR for backward-compatible functionality, and PATCH for backward-compatible bug fixes.",
+    "related_terms": [
+      "API Versioning",
+      "CI/CD",
+      "Rollback"
+    ],
+    "confusable_terms": [
+      "Calendar Versioning",
+      "API Versioning"
+    ],
+    "disambiguation": "Semantic Versioning defines what numeric version increments mean for compatibility; API Versioning defines how clients select a contract revision; Calendar Versioning derives versions from release dates.",
+    "search_keywords": [
+      "semantic versioning semver 2.0",
+      "major minor patch versioning rules"
+    ],
+    "source": [
+      "SemVer.org / SemVer 2.0.0",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.feature_flags",
+    "canonical_term": "Feature Flags",
+    "chinese_term": "功能开关",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "engineering_practice",
+    "register": "industry_common",
+    "aliases": [
+      "Feature Toggles",
+      "Feature Switch",
+      "Release Toggle",
+      "功能特性开关"
+    ],
+    "slang": [
+      "上线前先把开关关掉",
+      "开个开关只给内部人用",
+      "发布和上线两回事",
+      "开关配错全站遭殃"
+    ],
+    "slang_records": [
+      {
+        "expr": "发布和上线两回事",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "开个开关只给内部人用",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A runtime control mechanism that enables or disables features for selected users, environments, or traffic segments without redeploying code, supporting trunk-based delivery and gradual rollout.",
+    "related_terms": [
+      "Canary Release",
+      "Blue-Green Deployment",
+      "Rollback"
+    ],
+    "confusable_terms": [
+      "Canary Release",
+      "A/B Testing"
+    ],
+    "disambiguation": "Feature Flags control feature activation independently of deployment; Canary Release gradually shifts live traffic to a new version; A/B Testing compares user outcomes between experiment variants.",
+    "search_keywords": [
+      "feature flags toggles release",
+      "progressive delivery feature flag"
+    ],
+    "source": [
+      "Martin Fowler / Feature Toggles",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.blue_green_deployment",
+    "canonical_term": "Blue-Green Deployment",
+    "chinese_term": "蓝绿部署",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "deployment_strategy",
+    "register": "industry_common",
+    "aliases": [
+      "Blue-Green Release",
+      "Blue/Green Deployment",
+      "蓝绿发布",
+      "两套环境切流量"
+    ],
+    "slang": [
+      "蓝绿两套环境一键切",
+      "旧环境先留着随时切回去",
+      "切流量前先验证绿环境",
+      "蓝绿切完发现绿的有毛病"
+    ],
+    "slang_records": [
+      {
+        "expr": "蓝绿两套环境一键切",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "旧环境先留着随时切回去",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A release technique maintaining two identical production environments, blue and green, running the old and new versions so traffic can be switched to the new version and rapidly reverted.",
+    "related_terms": [
+      "Canary Release",
+      "Rollback",
+      "Feature Flags"
+    ],
+    "confusable_terms": [
+      "Canary Release",
+      "Rolling Deployment"
+    ],
+    "disambiguation": "Blue-Green Deployment switches all traffic between two full environments; Canary Release routes a small fraction of traffic to the new version first; Rolling Deployment gradually replaces instances in place.",
+    "search_keywords": [
+      "blue green deployment strategy",
+      "zero downtime release switch traffic"
+    ],
+    "source": [
+      "Martin Fowler / BlueGreenDeployment",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.canary_release",
+    "canonical_term": "Canary Release",
+    "chinese_term": "金丝雀发布",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "deployment_strategy",
+    "register": "industry_common",
+    "aliases": [
+      "Canary Deployment",
+      "Canary Testing",
+      "Canary Rollout",
+      "灰度发布"
+    ],
+    "slang": [
+      "先放百分之一流量探路",
+      "金丝雀先试水",
+      "出问题只影响一小撮用户",
+      "灰度观察指标再全量"
+    ],
+    "slang_records": [
+      {
+        "expr": "先放百分之一流量探路",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "金丝雀先试水",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A progressive rollout strategy that exposes a new release to a small controlled subset of traffic or users, monitors health signals, and gradually expands exposure if metrics stay healthy.",
+    "related_terms": [
+      "Blue-Green Deployment",
+      "Feature Flags",
+      "Rollback"
+    ],
+    "confusable_terms": [
+      "Blue-Green Deployment",
+      "A/B Testing"
+    ],
+    "disambiguation": "Canary Release mitigates release risk by gradually increasing real traffic to one new version; Blue-Green Deployment swaps between two full environments; A/B Testing splits traffic to measure product outcomes rather than validate deployment health.",
+    "search_keywords": [
+      "canary release deployment",
+      "progressive rollout traffic percentage"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.rollback",
+    "canonical_term": "Rollback",
+    "chinese_term": "回滚",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "operations_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Deployment Rollback",
+      "Version Revert",
+      "Release Rollback",
+      "版本回退"
+    ],
+    "slang": [
+      "出问题赶紧切回上一版",
+      "一键回滚保命",
+      "新版本不对就撤退",
+      "回滚脚本先准备好"
+    ],
+    "slang_records": [
+      {
+        "expr": "一键回滚保命",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "出问题赶紧切回上一版",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The operation of restoring a system, deployment, or data change to a previously known-good state after a failed or faulty release, ideally quickly and repeatably.",
+    "related_terms": [
+      "Blue-Green Deployment",
+      "Canary Release",
+      "Incident Postmortem"
+    ],
+    "confusable_terms": [
+      "Revert",
+      "Hotfix"
+    ],
+    "disambiguation": "Rollback restores the prior deployed version or state; Revert undoes a specific commit or change in version control; Hotfix is a forward patch rushed to production to correct a defect.",
+    "search_keywords": [
+      "deployment rollback strategy",
+      "rollback vs roll forward release"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.postmortem",
+    "canonical_term": "Incident Postmortem",
+    "chinese_term": "事故复盘",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "operations_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Postmortem",
+      "Blameless Postmortem",
+      "Incident Review",
+      "线上事故复盘"
+    ],
+    "slang": [
+      "事故复盘写清楚时间线",
+      "不追责只找根因",
+      "为什么挂了写篇文档",
+      "复盘别变成甩锅大会"
+    ],
+    "slang_records": [
+      {
+        "expr": "为什么挂了写篇文档",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "复盘别变成甩锅大会",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A structured, typically blameless review after an incident that documents impact and timeline, analyzes contributing causes, and assigns concrete follow-up actions to prevent recurrence.",
+    "related_terms": [
+      "Observability",
+      "SLO / SLI",
+      "Rollback"
+    ],
+    "confusable_terms": [
+      "Root Cause Analysis",
+      "Incident Report"
+    ],
+    "disambiguation": "An Incident Postmortem is the full team learning artifact after an incident; Root Cause Analysis is the narrower investigative technique for identifying causal factors; an Incident Report is a factual record of what happened.",
+    "search_keywords": [
+      "incident postmortem blameless template",
+      "SRE postmortem action items"
+    ],
+    "source": [
+      "Google SRE Book / Postmortem Culture",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.slo_sli",
+    "canonical_term": "SLO / SLI",
+    "chinese_term": "服务等级目标与指标",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "operations_metric",
+    "register": "formal_standard",
+    "aliases": [
+      "Service Level Objective",
+      "Service Level Indicator",
+      "SLO",
+      "SLI",
+      "错误预算"
+    ],
+    "slang": [
+      "可用性百分之九十九点九",
+      "错误预算别烧太快",
+      "延迟 P99 达标没",
+      "又烧了一个月错误预算"
+    ],
+    "slang_records": [
+      {
+        "expr": "可用性百分之九十九点九",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "错误预算别烧太快",
+        "register": "industry_common",
+        "source": "Google SRE / Industry",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A reliability framework pairing a Service Level Indicator (a measured signal such as availability or latency) with a Service Level Objective (the target threshold for that signal), often tracked via an error budget.",
+    "related_terms": [
+      "Observability",
+      "Incident Postmortem",
+      "Distributed Tracing"
+    ],
+    "confusable_terms": [
+      "SLA",
+      "SLI vs SLO"
+    ],
+    "disambiguation": "An SLI is the measured metric; an SLO is the internal target for that metric; an SLA is an external contractual commitment with consequences for missing it.",
+    "search_keywords": [
+      "SLO SLI error budget",
+      "service level objective indicator reliability"
+    ],
+    "source": [
+      "Google SRE Book",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.caching",
+    "canonical_term": "Caching",
+    "chinese_term": "缓存",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Cache",
+      "Response Cache",
+      "Multi-Tier Cache",
+      "多级缓存"
+    ],
+    "slang": [
+      "查过的先存一份别重复查库",
+      "缓存一上数据库不卡了",
+      "缓存没删干净出脏数据",
+      "加个缓存先扛住流量"
+    ],
+    "slang_records": [
+      {
+        "expr": "缓存一上数据库不卡了",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "缓存没删干净出脏数据",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Storing copies of frequently accessed data in faster storage layers close to the consumer to reduce latency and backend load, with explicit invalidation or TTL policies to bound staleness.",
+    "related_terms": [
+      "Eventual Consistency",
+      "Rate Limiting",
+      "Observability"
+    ],
+    "confusable_terms": [
+      "CDN",
+      "In-Memory Database"
+    ],
+    "disambiguation": "Caching duplicates existing data to accelerate reads and accepts freshness tradeoffs; a CDN is a geographically distributed edge cache for static and public content; an in-memory database is a primary system of record with its own durability semantics.",
+    "search_keywords": [
+      "caching strategies cache invalidation",
+      "cache aside write through TTL"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.rate_limiting",
+    "canonical_term": "Rate Limiting",
+    "chinese_term": "限流",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "industry_common",
+    "aliases": [
+      "Rate Throttling",
+      "Throttling",
+      "API Rate Limit",
+      "请求限速"
+    ],
+    "slang": [
+      "别让请求把服务打爆",
+      "超过 QPS 就排队或拒绝",
+      "被限流了返回 429",
+      "又被人刷接口了"
+    ],
+    "slang_records": [
+      {
+        "expr": "别让请求把服务打爆",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "被限流了返回 429",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Controlling the rate of requests a client, user, or service may send over a time window—using algorithms such as token bucket or sliding window—to protect capacity and enforce fair use.",
+    "related_terms": [
+      "Caching",
+      "Graceful Degradation",
+      "Observability"
+    ],
+    "confusable_terms": [
+      "Load Shedding",
+      "Circuit Breaker"
+    ],
+    "disambiguation": "Rate Limiting caps request volume per client or key; Load Shedding drops excess work under overload to protect the system; a Circuit Breaker stops calling a failing dependency temporarily.",
+    "search_keywords": [
+      "API rate limiting algorithms",
+      "token bucket sliding window throttling"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.pagination",
+    "canonical_term": "API Pagination",
+    "chinese_term": "接口分页",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "api_design_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "API Pagination",
+      "Page-Based Pagination",
+      "Cursor-Based Pagination",
+      "分页查询",
+      "分页参数"
+    ],
+    "slang": [
+      "一页二十条别一次全拉",
+      "翻页参数别传错",
+      "cursor 翻页比 offset 稳",
+      "翻到后面越翻越慢"
+    ],
+    "slang_records": [
+      {
+        "expr": "一页二十条别一次全拉",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "cursor 翻页比 offset 稳",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Splitting large result sets into bounded pages via offset/limit or cursor tokens so APIs and UIs return manageable payloads with predictable performance.",
+    "related_terms": [
+      "API Versioning",
+      "Rate Limiting",
+      "Caching"
+    ],
+    "confusable_terms": [
+      "Pagination Controls",
+      "Infinite Scroll"
+    ],
+    "disambiguation": "Pagination is the server-side contract for retrieving bounded slices of a collection; Cursor Pagination is a stable pagination technique keyed on an opaque position token; Infinite Scroll is a UI loading pattern that consumes paginated data.",
+    "search_keywords": [
+      "API pagination offset cursor",
+      "paginated responses best practices"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.distributed_tracing",
+    "canonical_term": "Distributed Tracing",
+    "chinese_term": "分布式链路追踪",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "observability_practice",
+    "register": "formal_standard",
+    "aliases": [
+      "Distributed Trace",
+      "Trace ID",
+      "链路追踪",
+      "OpenTelemetry Tracing"
+    ],
+    "slang": [
+      "带个 trace id 串起全链路",
+      "请求累在哪一跳一眼看到",
+      "查日志先找 trace id",
+      "链路断了一截查不下去"
+    ],
+    "slang_records": [
+      {
+        "expr": "带个 trace id 串起全链路",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "查日志先找 trace id",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Propagating a trace context across service calls so individual spans can be collected and stitched into an end-to-end timeline showing latency and failure propagation through a distributed request.",
+    "related_terms": [
+      "Observability",
+      "SLO / SLI",
+      "Message Queue"
+    ],
+    "confusable_terms": [
+      "Structured Logging",
+      "Metrics"
+    ],
+    "disambiguation": "Distributed Tracing follows a single request's causal path across services; Metrics aggregate numeric signals over time; Logging records discrete events, though logs can be correlated with trace IDs.",
+    "search_keywords": [
+      "distributed tracing OpenTelemetry",
+      "trace context spans propagation"
+    ],
+    "source": [
+      "OpenTelemetry / Observability",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.message_queue",
+    "canonical_term": "Message Queue",
+    "chinese_term": "消息队列",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "industry_common",
+    "aliases": [
+      "MQ",
+      "Message Broker",
+      "Asynchronous Queue",
+      "消息中间件"
+    ],
+    "slang": [
+      "异步丢个消息慢慢消费",
+      "队列积压了赶紧扩容",
+      "别同步等下游处理",
+      "消息重放一遍又出重复数据"
+    ],
+    "slang_records": [
+      {
+        "expr": "异步丢个消息慢慢消费",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "队列积压了赶紧扩容",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An asynchronous communication mechanism where producers enqueue messages into durable queues and consumers process them later, buffering load and decoupling sender and receiver availability.",
+    "related_terms": [
+      "Event-Driven Architecture",
+      "Eventual Consistency",
+      "Microservices"
+    ],
+    "confusable_terms": [
+      "Event Bus",
+      "Task Queue"
+    ],
+    "disambiguation": "A Message Queue typically delivers queued work items to competing consumers; an Event Bus broadcasts events to multiple subscribers; a Task Queue is a job-oriented specialization for background work.",
+    "search_keywords": [
+      "message queue broker async",
+      "queue based load leveling Kafka RabbitMQ"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.eventual_consistency",
+    "canonical_term": "Eventual Consistency",
+    "chinese_term": "最终一致性",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "distributed_systems_concept",
+    "register": "formal_standard",
+    "aliases": [
+      "Eventually Consistent",
+      "BASE Consistency",
+      "最终一致",
+      "延迟一致性"
+    ],
+    "slang": [
+      "现在不一致过一会儿就一致",
+      "读写分离有延迟",
+      "延迟双删保证最终对齐",
+      "刚写完怎么查不到"
+    ],
+    "slang_records": [
+      {
+        "expr": "现在不一致过一会儿就一致",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "刚写完怎么查不到",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A consistency model in which replicas or derived views may temporarily diverge after a write but converge to the same state once all updates have propagated and been applied.",
+    "related_terms": [
+      "Caching",
+      "Message Queue",
+      "CQRS"
+    ],
+    "confusable_terms": [
+      "Strong Consistency",
+      "Synchronous Replication"
+    ],
+    "disambiguation": "Eventual Consistency allows temporary divergence with guaranteed convergence; Strong Consistency guarantees every read sees the latest completed write; Synchronous Replication is an implementation choice that often provides stronger consistency at higher latency.",
+    "search_keywords": [
+      "eventual consistency distributed systems",
+      "CAP theorem BASE consistency replication lag"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.cqrs",
+    "canonical_term": "CQRS",
+    "chinese_term": "命令查询职责分离",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_pattern",
+    "register": "formal_standard",
+    "aliases": [
+      "Command Query Responsibility Segregation",
+      "Command-Query Separation",
+      "读写分离架构",
+      "命令查询分离"
+    ],
+    "slang": [
+      "写走一套读走另一套",
+      "把读模型和写模型拆开",
+      "别用牛刀 CQRS 杀鸡",
+      "写库和读库不同步"
+    ],
+    "slang_records": [
+      {
+        "expr": "写走一套读走另一套",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "别用牛刀 CQRS 杀鸡",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An architectural pattern that separates write-side command handling from read-side query models, allowing each side to use schemas and storage optimized for its workload, often synchronized via events.",
+    "related_terms": [
+      "Event-Driven Architecture",
+      "Eventual Consistency",
+      "Domain-Driven Design"
+    ],
+    "confusable_terms": [
+      "CRUD",
+      "Read-Write Splitting"
+    ],
+    "disambiguation": "CQRS separates command and query models logically and often physically; CRUD applies uniform create/read/update/delete operations to one model; Read-Write Splitting only replicates the same schema to read replicas.",
+    "search_keywords": [
+      "CQRS command query responsibility segregation",
+      "read model write model event sync"
+    ],
+    "source": [
+      "Martin Fowler / CQRS",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "se.ddd",
+    "canonical_term": "Domain-Driven Design",
+    "chinese_term": "领域驱动设计",
+    "domain": "software_engineering",
+    "priority": "P0",
+    "concept_type": "architecture_methodology",
+    "register": "formal_standard",
+    "aliases": [
+      "DDD",
+      "Domain Driven Design",
+      "领域建模",
+      "战略与战术设计"
+    ],
+    "slang": [
+      "先跟业务专家聊清楚领域",
+      "画出领域模型再写代码",
+      "别把烂泥巴直接搬进微服务",
+      "统一语言对不齐就完蛋"
+    ],
+    "slang_records": [
+      {
+        "expr": "先跟业务专家聊清楚领域",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "别把烂泥巴直接搬进微服务",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A software design methodology that centers models on the core business domain, using ubiquitous language, bounded contexts, and tactical patterns such as aggregates and domain events to manage complexity.",
+    "related_terms": [
+      "Microservices",
+      "CQRS",
+      "Clean Architecture"
+    ],
+    "confusable_terms": [
+      "Clean Architecture",
+      "Data-Driven Design"
+    ],
+    "disambiguation": "Domain-Driven Design is a methodology for modeling business domains and boundaries; Clean Architecture is a dependency-rule layering pattern for code organization; Data-Driven Design lets persistence schemas dictate the domain model.",
+    "search_keywords": [
+      "domain driven design DDD",
+      "bounded context ubiquitous language aggregate"
+    ],
+    "source": [
+      "Eric Evans / Domain-Driven Design",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  }
+]

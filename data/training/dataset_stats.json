@@ -1,0 +1,46 @@
+{
+  "concepts_count": 300,
+  "domains": {
+    "ai_agent": 50,
+    "community_slang": 50,
+    "frontend_architecture": 50,
+    "software_engineering": 50,
+    "ui_ux": 50,
+    "visual_design": 50
+  },
+  "train_count": 9892,
+  "val_count": 4612,
+  "eval_benchmark_count": 720,
+  "benchmark_task_counts": {
+    "disambiguation": 120,
+    "one_to_many": 120,
+    "one_to_one": 360,
+    "reverse_search": 120
+  },
+  "benchmark_source_counts": {
+    "curated": 60,
+    "heldout_template": 660
+  },
+  "train_unique_raw_queries": 9892,
+  "val_unique_raw_queries": 4612,
+  "external_train_count": 292,
+  "external_val_count": 51,
+  "external_concept_coverage": 43,
+  "train_category_counts": {
+    "zh_colloquial": 3360,
+    "design_description": 1920,
+    "dev_slang": 2400,
+    "confusable_contrast": 960,
+    "en_alias_abbr": 960,
+    "stackoverflow_real": 292
+  },
+  "train_category_ratios": {
+    "confusable_contrast": 0.097,
+    "design_description": 0.1941,
+    "dev_slang": 0.2426,
+    "en_alias_abbr": 0.097,
+    "stackoverflow_real": 0.0295,
+    "zh_colloquial": 0.3397
+  },
+  "hard_negative_coverage": 1.0
+}

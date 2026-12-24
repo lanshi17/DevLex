@@ -1,0 +1,2333 @@
+[
+  {
+    "concept_id": "slang.ship_it",
+    "canonical_term": "Ship It",
+    "chinese_term": "批准发布上线",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "Ready to Merge and Release",
+      "Approve for Production",
+      "发版上线"
+    ],
+    "slang": [
+      "Ship It",
+      "直接发吧",
+      "没问题可以上线了",
+      "合吧直接发生产"
+    ],
+    "slang_records": [
+      {
+        "expr": "Ship It",
+        "register": "community_slang",
+        "source": "GitHub / Engineering Teams",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Informal engineering sign-off indicating a pull request, feature, or release candidate is good enough to merge and deploy to users without further polish.",
+    "related_terms": [
+      "LGTM",
+      "Work in Progress"
+    ],
+    "confusable_terms": [
+      "LGTM",
+      "Continuous Deployment"
+    ],
+    "disambiguation": "LGTM approves a code review diff; Ship It expresses readiness to release the deliverable to end users (often favoring iteration speed over perfection).",
+    "search_keywords": [
+      "ship it engineering culture",
+      "pragmatic release approval"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.lgtm",
+    "canonical_term": "Looks Good to Me",
+    "chinese_term": "代码评审通过",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "LGTM",
+      "Code Review Approval",
+      "PR 审核通过"
+    ],
+    "slang": [
+      "LGTM",
+      "看着没毛病给过了",
+      "PR 过审可以合并"
+    ],
+    "slang_records": [
+      {
+        "expr": "LGTM",
+        "register": "industry_common",
+        "source": "Open Source / GitHub",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Standard shorthand left on a pull request or design doc signifying that the reviewer inspected the changes and approves merging.",
+    "related_terms": [
+      "Ship It",
+      "Work in Progress",
+      "Bikeshedding"
+    ],
+    "confusable_terms": [
+      "Ship It",
+      "Rubber Stamping"
+    ],
+    "disambiguation": "LGTM is a formal review sign-off; Rubber Stamping is approving with LGTM without actually reading the diff.",
+    "search_keywords": [
+      "LGTM code review convention",
+      "GitHub PR review etiquette"
+    ],
+    "source": [
+      "Developer Glossary (MIT)",
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.wip",
+    "canonical_term": "Work in Progress",
+    "chinese_term": "进行中草稿",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "industry_common",
+    "aliases": [
+      "WIP",
+      "Draft Pull Request",
+      "半成品开发中"
+    ],
+    "slang": [
+      "WIP",
+      "还在写别合",
+      "先提个草稿 PR 占位看方向"
+    ],
+    "slang_records": [
+      {
+        "expr": "WIP",
+        "register": "industry_common",
+        "source": "Open Source / GitHub",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A prefix or draft status flagging that a branch, pull request, or design is incomplete and shared early for directional feedback rather than final merge.",
+    "related_terms": [
+      "LGTM",
+      "Ship It"
+    ],
+    "confusable_terms": [
+      "RFC",
+      "Spike"
+    ],
+    "disambiguation": "WIP marks an unfinished implementation in progress; an RFC proposes a design before coding; a Spike is a time-boxed throwaway investigation.",
+    "search_keywords": [
+      "WIP draft pull request workflow",
+      "early feedback PR"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.rubber_duck_debugging",
+    "canonical_term": "Rubber Duck Debugging",
+    "chinese_term": "小黄鸭调试法",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "industry_common",
+    "aliases": [
+      "Rubberducking",
+      "Self-Explanation Debugging",
+      "对着鸭子讲代码找 Bug"
+    ],
+    "slang": [
+      "小黄鸭调试法",
+      "把代码一行行讲给同事听讲到一半自己发现 bug 了",
+      "自言自语讲逻辑突然顿悟"
+    ],
+    "slang_records": [
+      {
+        "expr": "小黄鸭调试法",
+        "register": "industry_common",
+        "source": "The Pragmatic Programmer",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Debugging a problem by explaining the code and its assumptions line by line out loud (to a literal rubber duck or colleague), which forces hidden flawed assumptions to surface.",
+    "related_terms": [
+      "Edge Case",
+      "Refactoring"
+    ],
+    "confusable_terms": [
+      "Pair Programming",
+      "Root Cause Analysis"
+    ],
+    "disambiguation": "Rubber Duck Debugging relies on articulating assumptions aloud to uncover an error yourself; Pair Programming is collaborative live coding with an active partner.",
+    "search_keywords": [
+      "rubber duck debugging",
+      "pragmatic debugging techniques"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.spaghetti_code",
+    "canonical_term": "Spaghetti Code",
+    "chinese_term": "意大利面条式代码",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Tangled Control Flow",
+      "Big Ball of Mud",
+      "面条代码",
+      "一团乱麻代码"
+    ],
+    "slang": [
+      "面条代码",
+      "代码缠成一团毛线剪不断理还乱",
+      "到处跳来跳去全局变量满天飞的屎山",
+      "毫无结构的乱麻逻辑"
+    ],
+    "slang_records": [
+      {
+        "expr": "面条代码",
+        "register": "community_slang",
+        "source": "Classic SE Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Source code with tangled, unstructured control flow, hidden global state, and cross-cutting dependencies that make tracing execution path nearly impossible.",
+    "related_terms": [
+      "Legacy Code / Poorly Structured Code",
+      "Modularization / Decoupling",
+      "Code Smell"
+    ],
+    "confusable_terms": [
+      "Legacy Code / Poorly Structured Code",
+      "Technical Debt"
+    ],
+    "disambiguation": "Spaghetti Code describes tangled control flow and lack of structure (even in brand-new code); Legacy Code emphasizes inherited code lacking tests/documentation.",
+    "search_keywords": [
+      "untangling spaghetti code",
+      "refactoring tangled control flow"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.cargo_cult_programming",
+    "canonical_term": "Cargo Cult Programming",
+    "chinese_term": "货物崇拜式编程",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Ritualistic Copy-Paste Coding",
+      "Blind Pattern Imitation",
+      "迷信式照抄代码"
+    ],
+    "slang": [
+      "不懂原理盲目照抄大厂架构和模板",
+      "不敢删这行注释和配置怕删了就跑不起来",
+      "对着 StackOverflow 仪式性复制粘贴"
+    ],
+    "slang_records": [
+      {
+        "expr": "不懂原理盲目照抄大厂架构",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Ritualistically copying code snippets, architectural patterns, or rituals without understanding why they work or whether they apply to the current problem.",
+    "related_terms": [
+      "Hype-driven Development",
+      "Code Smell"
+    ],
+    "confusable_terms": [
+      "Hype-driven Development",
+      "Boilerplate"
+    ],
+    "disambiguation": "Cargo Cult Programming mimics patterns blindly without understanding their mechanism; Hype-driven Development chases trendy tech for buzz rather than requirements.",
+    "search_keywords": [
+      "cargo cult programming antipattern",
+      "first principles software engineering"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.nih_syndrome",
+    "canonical_term": "Not Invented Here Syndrome",
+    "chinese_term": "非我所创综合征",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "NIH Syndrome",
+      "NIH",
+      "排斥外部轮子心态"
+    ],
+    "slang": [
+      "NIH",
+      "不是自己写的库就看不上非要自研",
+      "排斥开源现成方案执意从零重写"
+    ],
+    "slang_records": [
+      {
+        "expr": "不是自己写的库就看不上非要自研",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An engineering or organizational bias that avoids adopting external libraries, standards, or solutions simply because they were created outside the team, leading to unnecessary in-house rebuilds.",
+    "related_terms": [
+      "Reinventing the Wheel",
+      "Hype-driven Development"
+    ],
+    "confusable_terms": [
+      "Reinventing the Wheel"
+    ],
+    "disambiguation": "NIH Syndrome is the cultural mindset distrusting external code; Reinventing the Wheel is the resulting act of duplicating an existing solution.",
+    "search_keywords": [
+      "not invented here syndrome NIH",
+      "adopt vs build engineering"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.hype_driven_development",
+    "canonical_term": "Hype-driven Development",
+    "chinese_term": "热点驱动开发",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Resume-Driven Development",
+      "RDD",
+      "追新潮技术选型",
+      "简历驱动开发"
+    ],
+    "slang": [
+      "什么框架火就往项目里塞什么",
+      "为了写简历上微服务和最新 AI 框架",
+      "不管业务需不需要先追热点技术栈"
+    ],
+    "slang_records": [
+      {
+        "expr": "为了写简历上微服务和最新框架",
+        "register": "community_slang",
+        "source": "Community Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Choosing languages, frameworks, or architectures based on social media hype, novelty, or resume appeal instead of real product constraints and team maintainability.",
+    "related_terms": [
+      "Cargo Cult Programming",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Cargo Cult Programming",
+      "Over-Engineering"
+    ],
+    "disambiguation": "Hype-driven Development adopts shiny new tech for buzz; Cargo Cult Programming copies existing rituals without understanding why they work.",
+    "search_keywords": [
+      "hype driven development",
+      "resume driven development choose boring technology"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.dogfooding",
+    "canonical_term": "Dogfooding",
+    "chinese_term": "内部自用验证",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Eating Your Own Dog Food",
+      "Internal Self-Hosting",
+      "吃自己的狗粮"
+    ],
+    "slang": [
+      "吃自己的狗粮",
+      "自己每天用自己写的工具暴露痛点",
+      "内部先全员用起来自测"
+    ],
+    "slang_records": [
+      {
+        "expr": "吃自己的狗粮",
+        "register": "industry_common",
+        "source": "Engineering Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Using your own product, CLI, or library in daily internal work to catch rough edges, ergonomics issues, and bugs before external users hit them.",
+    "related_terms": [
+      "Ship It",
+      "UI Polish / Visual Refinement"
+    ],
+    "confusable_terms": [
+      "Beta Testing",
+      "User Acceptance Testing"
+    ],
+    "disambiguation": "Dogfooding is continuous internal usage by the builders themselves; Beta Testing gathers feedback from external early adopters.",
+    "search_keywords": [
+      "dogfooding software engineering",
+      "eating your own dog food"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.footgun",
+    "canonical_term": "Footgun",
+    "chinese_term": "易误用陷阱 API",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Sharp Edge API",
+      "Pit of Failure",
+      "坑人设计"
+    ],
+    "slang": [
+      "搬石头砸自己脚的 API",
+      "稍微用错一点就炸的危险默认行为",
+      "一不小心就踩坑的接口设计"
+    ],
+    "slang_records": [
+      {
+        "expr": "搬石头砸自己脚的 API",
+        "register": "community_slang",
+        "source": "Systems Programming Community",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An API, language feature, or default configuration that makes it dangerously easy for developers to trigger subtle bugs, security holes, or data loss.",
+    "related_terms": [
+      "Edge Case",
+      "Affordance"
+    ],
+    "confusable_terms": [
+      "Code Smell",
+      "Edge Case"
+    ],
+    "disambiguation": "A Footgun is an ergonomic trap built into a tool or API design; a Code Smell is a structural defect in application code.",
+    "search_keywords": [
+      "API footgun pit of success",
+      "ergonomic safe API design"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.heisenbug",
+    "canonical_term": "Heisenbug",
+    "chinese_term": "海森堡幽灵缺陷",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "Observer-Effect Bug",
+      "Timing-Sensitive Race Bug",
+      "一加日志就消失的 Bug"
+    ],
+    "slang": [
+      "一打断点加日志就复现不了的灵异 bug",
+      "只在生产偶现本地怎么跑都正常的鬼畜 bug"
+    ],
+    "slang_records": [
+      {
+        "expr": "一打断点加日志就复现不了的灵异 bug",
+        "register": "community_slang",
+        "source": "Engineering Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A bug—typically caused by race conditions, uninitialized memory, or timing dependencies—that disappears or alters its behavior whenever you attach a debugger or add logging.",
+    "related_terms": [
+      "Observability",
+      "Edge Case"
+    ],
+    "confusable_terms": [
+      "Flaky Test",
+      "Regression"
+    ],
+    "disambiguation": "A Heisenbug changes behavior specifically when observed/instrumented; a Flaky Test is any test that passes and fails nondeterministically across runs.",
+    "search_keywords": [
+      "heisenbug race condition debugging",
+      "nondeterministic bug troubleshooting"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.bus_factor",
+    "canonical_term": "Bus Factor",
+    "chinese_term": "单点人员风险系数",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Truck Factor",
+      "Lottery Factor",
+      "核心人员流失风险"
+    ],
+    "slang": [
+      "全组只有老王懂这块代码他离职项目就瘫痪",
+      "巴士系数等于 1 知识全在某个人脑子里"
+    ],
+    "slang_records": [
+      {
+        "expr": "巴士系数等于 1",
+        "register": "industry_common",
+        "source": "Engineering Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The minimum number of key contributors whose sudden unavailability would stall a project because critical knowledge is undocumented and concentrated in too few people.",
+    "related_terms": [
+      "Legacy Code / Poorly Structured Code",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Single Point of Failure"
+    ],
+    "disambiguation": "Single Point of Failure usually refers to an architectural/infrastructure component; Bus Factor refers to human organizational knowledge concentration.",
+    "search_keywords": [
+      "bus factor engineering knowledge sharing",
+      "documentation single point of failure team"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.rtfm",
+    "canonical_term": "Read The F---ing Manual",
+    "chinese_term": "先读文档再问",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "RTFM",
+      "Read The Fine Manual",
+      "自己先看文档"
+    ],
+    "slang": [
+      "RTFM",
+      "手册都不看就来问",
+      "先读文档别当伸手党"
+    ],
+    "slang_records": [
+      {
+        "expr": "RTFM",
+        "register": "community_slang",
+        "source": "Hacker Jargon / IRC Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A blunt reminder to read the official documentation, manual, or README before asking others for help with a basic usage question.",
+    "related_terms": [
+      "FYI",
+      "Rubber Duck Debugging"
+    ],
+    "confusable_terms": [
+      "FYI",
+      "Stack Overflow Copy-Paste"
+    ],
+    "disambiguation": "RTFM bluntly tells someone to consult documentation first; FYI proactively shares information without asking for action.",
+    "search_keywords": [
+      "RTFM meaning developer slang",
+      "read the manual before asking"
+    ],
+    "source": [
+      "DevLex Curated",
+      "Hacker Jargon"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.fyi",
+    "canonical_term": "For Your Information",
+    "chinese_term": "供你参考",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "FYI",
+      "For Your Reference",
+      "顺带告知"
+    ],
+    "slang": [
+      "FYI",
+      "顺便同步一下",
+      "不用回复只是告知"
+    ],
+    "slang_records": [
+      {
+        "expr": "FYI",
+        "register": "industry_common",
+        "source": "Workplace Communication",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A shorthand prefix marking a message as informational background or a status update that requires no action from the recipient.",
+    "related_terms": [
+      "TL;DR",
+      "RTFM"
+    ],
+    "confusable_terms": [
+      "TL;DR",
+      "IMO"
+    ],
+    "disambiguation": "FYI shares information for awareness with no action expected; TL;DR condenses a long text into its key point; IMO presents a personal opinion.",
+    "search_keywords": [
+      "FYI email abbreviation meaning",
+      "informational message convention"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.imo",
+    "canonical_term": "In My Opinion",
+    "chinese_term": "个人看法",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "IMO",
+      "IMHO",
+      "个人观点仅供参考"
+    ],
+    "slang": [
+      "IMO",
+      "我个人觉得",
+      "轻喷只是我的一点意见"
+    ],
+    "slang_records": [
+      {
+        "expr": "IMO",
+        "register": "community_slang",
+        "source": "Online Forums / Chat Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A qualifier signaling that the following statement is a subjective personal opinion rather than an authoritative fact or team decision.",
+    "related_terms": [
+      "FYI",
+      "ACK / NACK"
+    ],
+    "confusable_terms": [
+      "FYI",
+      "TL;DR"
+    ],
+    "disambiguation": "IMO expresses a non-binding personal opinion; FYI states factual information for awareness; TL;DR summarizes lengthy content.",
+    "search_keywords": [
+      "IMO IMHO meaning",
+      "opinion abbreviation chat"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.tldr",
+    "canonical_term": "Too Long; Didn't Read",
+    "chinese_term": "太长不看摘要",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "community_slang",
+    "aliases": [
+      "TL;DR",
+      "TLDR",
+      "太长不看"
+    ],
+    "slang": [
+      "TL;DR",
+      "太长不看直接说结论",
+      "先给个一句话总结"
+    ],
+    "slang_records": [
+      {
+        "expr": "TL;DR",
+        "register": "community_slang",
+        "source": "Internet Forum Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A short summary placed at the top or bottom of a long post, document, or discussion so readers can grasp the conclusion without reading everything.",
+    "related_terms": [
+      "FYI",
+      "IMO"
+    ],
+    "confusable_terms": [
+      "Executive Summary",
+      "FYI"
+    ],
+    "disambiguation": "TL;DR is an informal one-line gist common in chats, PRs, and posts; an Executive Summary is a formal structured overview in business or technical documents.",
+    "search_keywords": [
+      "TLDR meaning summary",
+      "long text summary convention"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.ptal",
+    "canonical_term": "Please Take Another Look",
+    "chinese_term": "请再审核一遍",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "PTAL",
+      "Please Take A Look",
+      "麻烦再审一遍"
+    ],
+    "slang": [
+      "PTAL",
+      "改完了请再审一下",
+      "review 意见都处理了麻烦再看"
+    ],
+    "slang_records": [
+      {
+        "expr": "PTAL",
+        "register": "industry_common",
+        "source": "Code Review Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A code-review shorthand requesting that a reviewer re-examine a pull request after new commits or requested changes have been addressed.",
+    "related_terms": [
+      "LGTM",
+      "WIP"
+    ],
+    "confusable_terms": [
+      "LGTM",
+      "WIP"
+    ],
+    "disambiguation": "PTAL asks a reviewer to look again after updates; LGTM declares the reviewed change approved; WIP marks work still incomplete.",
+    "search_keywords": [
+      "PTAL code review abbreviation",
+      "please take another look pull request"
+    ],
+    "source": [
+      "DevLex Curated",
+      "Code Review Culture"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.ack_nack",
+    "canonical_term": "ACK / NACK",
+    "chinese_term": "确认收到与明确拒绝",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "ACK",
+      "NACK",
+      "NAK"
+    ],
+    "slang": [
+      "ACK 收到",
+      "NACK 这个方案不行",
+      "回个 ack 表示认领了"
+    ],
+    "slang_records": [
+      {
+        "expr": "ACK",
+        "register": "industry_common",
+        "source": "Networking Protocols / Mailing Lists",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "NACK",
+        "register": "industry_common",
+        "source": "Kernel Mailing Lists",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Short binary acknowledgements used in protocols, mailing lists, and chats: ACK confirms receipt or agreement, while NACK explicitly rejects a message, patch, or proposal.",
+    "related_terms": [
+      "SGTM",
+      "PTAL"
+    ],
+    "confusable_terms": [
+      "LGTM",
+      "Ship It"
+    ],
+    "disambiguation": "ACK/NACK are explicit binary confirm-or-reject signals used in protocols and proposal threads; LGTM specifically approves code-review quality.",
+    "search_keywords": [
+      "ACK NACK meaning protocol",
+      "patch review ack nak convention"
+    ],
+    "source": [
+      "DevLex Curated",
+      "Kernel Mailing List Conventions"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.sgtm",
+    "canonical_term": "Sounds Good To Me",
+    "chinese_term": "我觉得可以",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "SGTM",
+      "Sounds Good",
+      "听着不错就这么定"
+    ],
+    "slang": [
+      "SGTM",
+      "听着行就这么办",
+      "方案没问题我没意见"
+    ],
+    "slang_records": [
+      {
+        "expr": "SGTM",
+        "register": "community_slang",
+        "source": "Engineering Chat Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An informal agreement signal indicating a colleague approves a proposed plan, approach, or meeting time and has no objections.",
+    "related_terms": [
+      "LGTM",
+      "ACK / NACK"
+    ],
+    "confusable_terms": [
+      "LGTM",
+      "Ship It"
+    ],
+    "disambiguation": "SGTM agrees with a proposal or plan in discussion; LGTM approves a concrete code diff after review; Ship It authorizes release to users.",
+    "search_keywords": [
+      "SGTM meaning slack",
+      "sounds good to me abbreviation"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.wontfix",
+    "canonical_term": "Won't Fix",
+    "chinese_term": "不予修复",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "WONTFIX",
+      "WontFix",
+      "不修了不是缺陷"
+    ],
+    "slang": [
+      "WONTFIX",
+      "这个不修了",
+      "按设计如此不是 bug 关了"
+    ],
+    "slang_records": [
+      {
+        "expr": "WONTFIX",
+        "register": "industry_common",
+        "source": "Issue Trackers / Bugzilla Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An issue-tracker resolution status indicating the reported behavior is intentional, out of scope, or not worth the cost of fixing, so the report is declined.",
+    "related_terms": [
+      "DUPLICATE",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "DUPLICATE",
+      "By Design"
+    ],
+    "disambiguation": "WONTFIX declines to change code because the behavior is intentional or out of scope; DUPLICATE closes the report because it repeats an existing issue.",
+    "search_keywords": [
+      "WONTFIX issue resolution meaning",
+      "bug tracker wontfix by design"
+    ],
+    "source": [
+      "DevLex Curated",
+      "Bugzilla Conventions"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.duplicate",
+    "canonical_term": "Duplicate Issue",
+    "chinese_term": "重复问题单",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "DUPLICATE",
+      "Duplicate Ticket",
+      "重复工单"
+    ],
+    "slang": [
+      "DUPE",
+      "重复单关掉",
+      "这 issue 和上个月那个一模一样"
+    ],
+    "slang_records": [
+      {
+        "expr": "DUPLICATE",
+        "register": "industry_common",
+        "source": "Issue Trackers / GitHub",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A status marking a newly reported bug or ticket as identical to an existing issue so discussion, votes, and fixes can be consolidated in one place.",
+    "related_terms": [
+      "WONTFIX",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "WONTFIX",
+      "WIP"
+    ],
+    "disambiguation": "DUPLICATE means the issue is already tracked elsewhere and is merged into that thread; WONTFIX means the issue is unique but will not be fixed.",
+    "search_keywords": [
+      "duplicate issue triage",
+      "bug tracker duplicate ticket"
+    ],
+    "source": [
+      "DevLex Curated",
+      "GitHub Issue Conventions"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.rubber_stamping",
+    "canonical_term": "Rubber Stamping",
+    "chinese_term": "橡皮图章式审查",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "review_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Rubber Stamp Review",
+      "LGTM 式审查",
+      "走过场审批"
+    ],
+    "slang": [
+      "看都没看就直接 LGTM",
+      "橡皮图章式审批",
+      "审查只是走个流程"
+    ],
+    "slang_records": [
+      {
+        "expr": "看都没看就直接 LGTM",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "橡皮图章式审批",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Approving a pull request, design, or release after superficial or no real review, giving a false sense of quality assurance while defects slip through.",
+    "related_terms": [
+      "Code Review",
+      "LGTM",
+      "Nitpicking"
+    ],
+    "confusable_terms": [
+      "LGTM",
+      "Code Review"
+    ],
+    "disambiguation": "Rubber Stamping is approval without substantive scrutiny; LGTM is simply the approval phrase that may or may not reflect careful review; Code Review is the actual practice of examining changes.",
+    "search_keywords": [
+      "rubber stamp code review",
+      "superficial pull request approval"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.resume_driven_development",
+    "canonical_term": "Resume-Driven Development",
+    "chinese_term": "简历驱动开发",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "RDD",
+      "简历驱动",
+      "为了写简历选技术栈"
+    ],
+    "slang": [
+      "为了简历好看上新技术栈",
+      "简历驱动开发",
+      "KPI 和跳槽导向的技术选型"
+    ],
+    "slang_records": [
+      {
+        "expr": "为了简历好看上新技术栈",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "简历驱动开发",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Choosing technologies, architectures, or projects primarily to embellish individual resumes or career narratives rather than to satisfy product and engineering requirements.",
+    "related_terms": [
+      "Hype-driven Development",
+      "Cargo Cult Programming",
+      "Over-Engineering"
+    ],
+    "confusable_terms": [
+      "Hype-driven Development",
+      "Cargo Cult Programming"
+    ],
+    "disambiguation": "Resume-Driven Development is motivated by personal career signaling; Hype-driven Development follows industry fashion; Cargo Cult Programming copies rituals without understanding them.",
+    "search_keywords": [
+      "resume driven development meaning",
+      "technology choice for cv"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.hotfix",
+    "canonical_term": "Hotfix",
+    "chinese_term": "紧急热修复",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Hot Fix",
+      "Emergency Patch",
+      "线上急救补丁"
+    ],
+    "slang": [
+      "热修复",
+      "线上出问题了赶紧打个补丁",
+      "直接改生产不等常规发布"
+    ],
+    "slang_records": [
+      {
+        "expr": "热修复",
+        "register": "industry_common",
+        "source": "Release Engineering Practice",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A small emergency patch applied directly to production to resolve a critical incident, typically bypassing the normal release train and full test cycle.",
+    "related_terms": [
+      "Rollback",
+      "Firefighting",
+      "Incident"
+    ],
+    "confusable_terms": [
+      "Rollback",
+      "Hot Patch"
+    ],
+    "disambiguation": "A hotfix changes code to patch production in place; a rollback reverts the deployed system to a previous known-good version.",
+    "search_keywords": [
+      "hotfix meaning production patch",
+      "emergency release process"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.tutorial_hell",
+    "canonical_term": "Tutorial Hell",
+    "chinese_term": "教程地狱",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "Tutorial Purgatory",
+      "跟着教程才能写",
+      "教程循环"
+    ],
+    "slang": [
+      "离开教程就写不出代码",
+      "看了一堆课还是不会自己搭",
+      "永远停在跟练教程阶段"
+    ],
+    "slang_records": [
+      {
+        "expr": "离开教程就写不出代码",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "跟着教程才能写",
+        "register": "industry_common",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The loop of repeatedly following guided tutorials without building independent problem-solving or project design skills.",
+    "related_terms": [
+      "Boilerplate",
+      "Scaffolding",
+      "Copy-Paste Programming"
+    ],
+    "confusable_terms": [
+      "Copy-Paste Programming",
+      "Cargo Cult Programming"
+    ],
+    "disambiguation": "Tutorial Hell is learning dependency on step-by-step lessons; Copy-Paste Programming is reusing code fragments without understanding; Cargo Cult Programming imitates process rituals.",
+    "search_keywords": [
+      "tutorial hell meaning",
+      "learning programming outside tutorials"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.firefighting",
+    "canonical_term": "Firefighting",
+    "chinese_term": "救火式排查",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "community_slang",
+    "aliases": [
+      "Firefighting",
+      "Putting Out Fires",
+      "救火"
+    ],
+    "slang": [
+      "救火",
+      "天天处理线上告警到处灭火",
+      "忙着堵漏洞没空写新功能"
+    ],
+    "slang_records": [
+      {
+        "expr": "救火",
+        "register": "community_slang",
+        "source": "Operations / Engineering Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Spending time reactively responding to production alerts, outages, and urgent defects, leaving little capacity for planned engineering work or preventive fixes.",
+    "related_terms": [
+      "On-call",
+      "Incident",
+      "Hotfix"
+    ],
+    "confusable_terms": [
+      "On-call",
+      "Crunch"
+    ],
+    "disambiguation": "Firefighting is reactive handling of live production emergencies; crunch is sustained overtime pressure to hit a delivery deadline.",
+    "search_keywords": [
+      "firefighting engineering slang",
+      "putting out fires operations"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.on_call",
+    "canonical_term": "On-call",
+    "chinese_term": "值班待命",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "On Call",
+      "Pager Duty",
+      "值班响应"
+    ],
+    "slang": [
+      "值班",
+      "这周我 on-call 有事 call 我",
+      "手机 24 小时待命接告警"
+    ],
+    "slang_records": [
+      {
+        "expr": "on-call",
+        "register": "industry_common",
+        "source": "SRE / DevOps Practice",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A scheduled rotation in which an engineer is responsible for monitoring production alerts and responding to incidents outside normal working hours.",
+    "related_terms": [
+      "Incident",
+      "Firefighting",
+      "Blameless Postmortem"
+    ],
+    "confusable_terms": [
+      "Firefighting",
+      "Incident"
+    ],
+    "disambiguation": "On-call is the scheduled responsibility to be available and respond to alerts; an incident is the actual production disruption during that rotation.",
+    "search_keywords": [
+      "on-call rotation SRE",
+      "pager duty incident response"
+    ],
+    "source": [
+      "DevLex Curated",
+      "SRE Workbook"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.incident",
+    "canonical_term": "Production Incident",
+    "chinese_term": "线上故障事件",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Incident",
+      "Prod Incident",
+      "Outage",
+      "线上事故"
+    ],
+    "slang": [
+      "线上事故",
+      "P0 故障",
+      "出事了拉群排查"
+    ],
+    "slang_records": [
+      {
+        "expr": "线上事故",
+        "register": "industry_common",
+        "source": "SRE Incident Management",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A declared production disruption or degradation that affects users or service health and triggers a coordinated response, severity triage, and follow-up review.",
+    "related_terms": [
+      "On-call",
+      "Blameless Postmortem",
+      "Rollback"
+    ],
+    "confusable_terms": [
+      "Bug",
+      "Outage"
+    ],
+    "disambiguation": "An incident is a declared production disruption requiring coordinated response; a bug is a code defect that may exist without yet impacting users.",
+    "search_keywords": [
+      "production incident definition",
+      "incident severity triage SRE"
+    ],
+    "source": [
+      "DevLex Curated",
+      "SRE Incident Management"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.blameless_postmortem",
+    "canonical_term": "Blameless Postmortem",
+    "chinese_term": "无责事故复盘",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Postmortem",
+      "Blameless Retrospective",
+      "事故复盘不追责"
+    ],
+    "slang": [
+      "复盘不点名",
+      "只查流程不批人",
+      "事故后坐下来写时间线找系统性原因"
+    ],
+    "slang_records": [
+      {
+        "expr": "复盘不点名",
+        "register": "industry_common",
+        "source": "SRE / Etsy Blameless Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A post-incident review that reconstructs the timeline and identifies systemic process, tooling, and design causes without blaming or disciplining individuals.",
+    "related_terms": [
+      "Incident",
+      "On-call"
+    ],
+    "confusable_terms": [
+      "Incident",
+      "Sprint Retrospective"
+    ],
+    "disambiguation": "A blameless postmortem analyzes a specific incident's systemic causes without punishment; a sprint retrospective reviews routine team process periodically.",
+    "search_keywords": [
+      "blameless postmortem template",
+      "incident review no blame culture"
+    ],
+    "source": [
+      "DevLex Curated",
+      "SRE Workbook"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.smoke_test",
+    "canonical_term": "Smoke Test",
+    "chinese_term": "冒烟测试",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Smoke Testing",
+      "Build Verification Test",
+      "跑一下看能不能起来"
+    ],
+    "slang": [
+      "冒烟测试",
+      "跑一下确认基本能跑",
+      "起服务点两下看看冒不冒烟"
+    ],
+    "slang_records": [
+      {
+        "expr": "冒烟测试",
+        "register": "industry_common",
+        "source": "QA / Release Engineering",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A shallow initial check confirming a build or service starts, key dependencies connect, and the most critical paths are functioning before deeper testing.",
+    "related_terms": [
+      "Sanity Check",
+      "Happy Path"
+    ],
+    "confusable_terms": [
+      "Sanity Check",
+      "Regression Test"
+    ],
+    "disambiguation": "A smoke test verifies a fresh build or deployment is minimally alive; a sanity check quickly validates that a specific result or assumption is plausible.",
+    "search_keywords": [
+      "smoke test vs sanity test",
+      "build verification smoke testing"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.sanity_check",
+    "canonical_term": "Sanity Check",
+    "chinese_term": "合理性快速检查",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Sanity Testing",
+      "合理性校验",
+      "快速确认没毛病"
+    ],
+    "slang": [
+      "合理性检查",
+      "花两分钟确认不是低级错误",
+      "先跑一下看看数字对不对"
+    ],
+    "slang_records": [
+      {
+        "expr": "合理性检查",
+        "register": "industry_common",
+        "source": "Engineering / QA Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A quick, low-effort verification that an output, measurement, or assumption is plausible and free of obvious errors before investing in deeper analysis.",
+    "related_terms": [
+      "Smoke Test",
+      "Happy Path"
+    ],
+    "confusable_terms": [
+      "Smoke Test",
+      "Unit Test"
+    ],
+    "disambiguation": "A sanity check quickly confirms a particular value or assumption makes sense; a smoke test confirms a deployment is minimally operational.",
+    "search_keywords": [
+      "sanity check meaning engineering",
+      "quick plausibility verification"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.dependency_hell",
+    "canonical_term": "Dependency Hell",
+    "chinese_term": "依赖地狱",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "Version Hell",
+      "DLL Hell",
+      "依赖冲突地狱"
+    ],
+    "slang": [
+      "装个包把全项目搞崩了",
+      "升级一个依赖连带十个版本冲突",
+      "依赖地狱"
+    ],
+    "slang_records": [
+      {
+        "expr": "装个包把全项目搞崩了",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "升级一个依赖连带十个版本冲突",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A package or environment state where transitive dependency constraints conflict, making installation, upgrades, or reproducible builds difficult or impossible.",
+    "related_terms": [
+      "Technical Debt",
+      "Yak Shaving",
+      "Scaffolding"
+    ],
+    "confusable_terms": [
+      "Yak Shaving",
+      "Config Hell"
+    ],
+    "disambiguation": "Dependency Hell is conflicting or unmanageable library version constraints; Yak Shaving is a chain of incidental prerequisite chores; Config Hell is sprawling environment configuration.",
+    "search_keywords": [
+      "dependency hell meaning",
+      "version conflict package management"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.nitpicking",
+    "canonical_term": "Nitpicking",
+    "chinese_term": "挑刺式审查",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "review_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Nit",
+      "抠细节",
+      "吹毛求疵式 review"
+    ],
+    "slang": [
+      "对着命名和空格提十条意见",
+      "揪着细节不放",
+      "挑刺式代码审查"
+    ],
+    "slang_records": [
+      {
+        "expr": "对着命名和空格提十条意见",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "挑刺式代码审查",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Focusing code review attention on trivial style or wording details while missing or ignoring substantive correctness, design, and maintainability concerns.",
+    "related_terms": [
+      "Bikeshedding",
+      "Code Review",
+      "Rubber Stamping"
+    ],
+    "confusable_terms": [
+      "Bikeshedding",
+      "Rubber Stamping"
+    ],
+    "disambiguation": "Nitpicking is an individual reviewer over-focusing on small details; Bikeshedding is a group spending disproportionate time on trivial choices; Rubber Stamping is approval without review.",
+    "search_keywords": [
+      "nitpicking code review",
+      "trivial review comments"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.hacky",
+    "canonical_term": "Hacky",
+    "chinese_term": "拼凑式将就代码",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Hacky Solution",
+      "Quick and Dirty",
+      "写得糙能跑就行"
+    ],
+    "slang": [
+      "写得比较 hack",
+      "能跑就行先这样糊上",
+      "凑合事儿的补丁"
+    ],
+    "slang_records": [
+      {
+        "expr": "写得比较 hack",
+        "register": "community_slang",
+        "source": "Developer Chat Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A quick, improvised implementation or workaround that produces working behavior but relies on fragile assumptions and lacks clean design or robustness.",
+    "related_terms": [
+      "Kludge",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Technical Debt",
+      "Hardcode"
+    ],
+    "disambiguation": "Hacky describes an improvised, low-rigor solution that works for now; hardcoding embeds specific values directly instead of reading configuration.",
+    "search_keywords": [
+      "hacky meaning programming",
+      "quick and dirty workaround"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.janky",
+    "canonical_term": "Janky",
+    "chinese_term": "粗糙卡顿不靠谱",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "community_slang",
+    "aliases": [
+      "Jank",
+      "Janky Implementation",
+      "磕磕绊绊不好用"
+    ],
+    "slang": [
+      "这功能有点拉",
+      "卡顿掉帧体验稀碎",
+      "半成品凑合用"
+    ],
+    "slang_records": [
+      {
+        "expr": "这功能有点拉",
+        "register": "community_slang",
+        "source": "Developer / Product Chat Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Describes software, tooling, or UI that feels unpolished, laggy, or unreliable in everyday use, often due to rushed implementation or brittle integration.",
+    "related_terms": [
+      "Hacky",
+      "Footgun"
+    ],
+    "confusable_terms": [
+      "Hacky",
+      "Legacy Code"
+    ],
+    "disambiguation": "Janky emphasizes poor responsiveness, glitches, and rough user experience; hacky emphasizes improvised fragile code quality regardless of visible feel.",
+    "search_keywords": [
+      "janky meaning software",
+      "jank UI definition"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.yolo_deploy",
+    "canonical_term": "YOLO Deploy",
+    "chinese_term": "裸奔式上线",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "YOLO Deployment",
+      "Deploy Without Testing",
+      "不测试直接发生产"
+    ],
+    "slang": [
+      "周五下班前直接怼生产",
+      "谁管测试先发了再说",
+      "YOLO 上线听天由命"
+    ],
+    "slang_records": [
+      {
+        "expr": "YOLO Deploy",
+        "register": "ephemeral_meme",
+        "source": "DevOps Meme Culture",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Shipping changes directly to production with little or no testing, review, or rollback preparation, relying on luck that nothing breaks.",
+    "related_terms": [
+      "Friday Deploy",
+      "Firefighting",
+      "Rollback"
+    ],
+    "confusable_terms": [
+      "Friday Deploy",
+      "Ship It"
+    ],
+    "disambiguation": "YOLO deploy is releasing untested changes unguarded at any time; Friday deploy is specifically timing a release right before the weekend with reduced support.",
+    "search_keywords": [
+      "YOLO deploy meaning",
+      "deploy without testing meme"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.friday_deploy",
+    "canonical_term": "Friday Deploy",
+    "chinese_term": "周五发布",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "community_slang",
+    "aliases": [
+      "Friday Release",
+      "Never Deploy on Friday",
+      "周五下午发版"
+    ],
+    "slang": [
+      "周五发版不是找死吗",
+      "周末谁值班谁背锅",
+      "明天放假今天上线"
+    ],
+    "slang_records": [
+      {
+        "expr": "周五发版",
+        "register": "community_slang",
+        "source": "DevOps Folklore",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The engineering anti-pattern of releasing significant changes just before the weekend, when monitoring is thin and fixing failures would interrupt personal time.",
+    "related_terms": [
+      "YOLO Deploy",
+      "Rollback",
+      "On-call"
+    ],
+    "confusable_terms": [
+      "YOLO Deploy",
+      "Hotfix"
+    ],
+    "disambiguation": "A Friday deploy is risky release timing before the weekend; a YOLO deploy is releasing without validation at any time; a hotfix is an emergency production patch.",
+    "search_keywords": [
+      "never deploy on Friday",
+      "Friday deploy engineering risk"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.magic_number",
+    "canonical_term": "Magic Number",
+    "chinese_term": "魔法数字",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Magic Constant",
+      "魔法常量",
+      "不知道哪来的硬编码数字"
+    ],
+    "slang": [
+      "魔法数字",
+      "这 86400 谁知道是啥",
+      "莫名其妙冒出个 0.75 没人敢动"
+    ],
+    "slang_records": [
+      {
+        "expr": "魔法数字",
+        "register": "community_slang",
+        "source": "Clean Code / Refactoring Literature",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "An unexplained numeric literal embedded in code whose meaning, unit, or origin is not named, making changes risky and intent hard to read.",
+    "related_terms": [
+      "Hardcode",
+      "Code Smell"
+    ],
+    "confusable_terms": [
+      "Hardcode",
+      "Magic String"
+    ],
+    "disambiguation": "A magic number is an anonymous literal lacking explanation or named constant; hardcoding embeds environment-specific values that should be configurable.",
+    "search_keywords": [
+      "magic number code smell",
+      "replace magic number constant"
+    ],
+    "source": [
+      "DevLex Curated",
+      "Clean Code"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.hardcode",
+    "canonical_term": "Hardcode",
+    "chinese_term": "硬编码",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Hard-coded",
+      "Hardcoding",
+      "写死"
+    ],
+    "slang": [
+      "写死了",
+      "路径账号全写死在代码里",
+      "改个配置还得重新发版"
+    ],
+    "slang_records": [
+      {
+        "expr": "写死了",
+        "register": "community_slang",
+        "source": "Developer Practice",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Embedding environment-specific values, credentials, paths, or business parameters directly in source code instead of supplying them via configuration or runtime input.",
+    "related_terms": [
+      "Magic Number",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Magic Number",
+      "Environment Variable"
+    ],
+    "disambiguation": "Hardcoding embeds values that should be configurable per environment; a magic number is an unnamed literal whose purpose is unclear even when fixed.",
+    "search_keywords": [
+      "hardcoded values antipattern",
+      "configuration vs hardcode"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.todo_fixme",
+    "canonical_term": "TODO / FIXME",
+    "chinese_term": "待办与待修标记",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "TODO",
+      "FIXME",
+      "XXX",
+      "记得回来改的注释"
+    ],
+    "slang": [
+      "先留个 TODO 以后再说",
+      "FIXME 这里肯定有问题",
+      "XXX 别上生产"
+    ],
+    "slang_records": [
+      {
+        "expr": "TODO",
+        "register": "industry_common",
+        "source": "Source Code Comment Convention",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "FIXME",
+        "register": "industry_common",
+        "source": "Source Code Comment Convention",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Inline code-comment markers: TODO flags planned future work, FIXME flags a known defect or brittleness that must be corrected, and XXX marks suspicious or dangerous code.",
+    "related_terms": [
+      "Technical Debt",
+      "Dead Code"
+    ],
+    "confusable_terms": [
+      "Code Comment",
+      "Technical Debt"
+    ],
+    "disambiguation": "TODO marks work not yet started; FIXME flags code already known to be wrong or fragile and needing repair before release.",
+    "search_keywords": [
+      "TODO FIXME comment convention",
+      "code comment markers meaning"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.bit_rot",
+    "canonical_term": "Bit Rot",
+    "chinese_term": "软件腐化",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Software Rot",
+      "Code Rot",
+      "放久了就坏"
+    ],
+    "slang": [
+      "代码放久了没人动就腐烂了",
+      "依赖升级完老项目跑不起来",
+      "没改却自己坏了的软件腐烂"
+    ],
+    "slang_records": [
+      {
+        "expr": "软件腐化",
+        "register": "community_slang",
+        "source": "Software Maintenance Literature",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Gradual degradation of software that no longer builds or runs correctly over time because of stale dependencies, vanished environments, and platform drift, even without code edits.",
+    "related_terms": [
+      "Technical Debt",
+      "Dead Code",
+      "Dependency Hell"
+    ],
+    "confusable_terms": [
+      "Technical Debt",
+      "Heisenbug"
+    ],
+    "disambiguation": "Bit rot is passive environmental/dependency decay in untouched software; technical debt is an intentional shortcut incurring future change cost.",
+    "search_keywords": [
+      "bit rot software meaning",
+      "software rot stale dependencies"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.feature_creep",
+    "canonical_term": "Feature Creep",
+    "chinese_term": "功能蔓延",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Feature Bloat",
+      "Scope Expansion",
+      "需求越加越多"
+    ],
+    "slang": [
+      "功能越堆越多",
+      "这个顺便加一下最后产品变形了",
+      "范围放飞自我"
+    ],
+    "slang_records": [
+      {
+        "expr": "功能越堆越多",
+        "register": "industry_common",
+        "source": "Product Engineering Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "The continual addition of unplanned features and options that bloats a product, increases complexity, and dilutes its core purpose.",
+    "related_terms": [
+      "Scope Creep",
+      "Gold Plating"
+    ],
+    "confusable_terms": [
+      "Scope Creep",
+      "Gold Plating"
+    ],
+    "disambiguation": "Feature creep is product-level accumulation of extra features beyond the core; scope creep is uncontrolled expansion of a project's agreed boundaries; gold plating is unnecessary polish.",
+    "search_keywords": [
+      "feature creep vs scope creep",
+      "feature bloat product"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.scope_creep",
+    "canonical_term": "Scope Creep",
+    "chinese_term": "范围蔓延",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "workflow_idiom",
+    "register": "industry_common",
+    "aliases": [
+      "Requirement Creep",
+      "项目范围失控",
+      "越做越大"
+    ],
+    "slang": [
+      "范围越来越大",
+      "本来说改个按钮最后重做系统",
+      "客户又加需求没完没了"
+    ],
+    "slang_records": [
+      {
+        "expr": "范围越来越大",
+        "register": "industry_common",
+        "source": "Project Management Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Uncontrolled growth of a project's requirements, deliverables, or constraints beyond what was originally agreed, typically without adjusting schedule or budget.",
+    "related_terms": [
+      "Feature Creep",
+      "Gold Plating",
+      "Analysis Paralysis"
+    ],
+    "confusable_terms": [
+      "Feature Creep",
+      "Gold Plating"
+    ],
+    "disambiguation": "Scope creep expands agreed project boundaries (time, budget, and features); feature creep is the product-level piling on of unneeded features.",
+    "search_keywords": [
+      "scope creep meaning project",
+      "requirement creep management"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.gold_plating",
+    "canonical_term": "Gold Plating",
+    "chinese_term": "过度打磨镀金",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Over-polishing",
+      "Unrequested Polish",
+      "做没人要的完美功能"
+    ],
+    "slang": [
+      "镀金",
+      "没人要求的功能做得花里胡哨",
+      "过度打磨用不上的细节"
+    ],
+    "slang_records": [
+      {
+        "expr": "镀金",
+        "register": "industry_common",
+        "source": "Agile / XP Anti-patterns",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Investing extra effort in polish, configurability, or features that no stakeholder requested and that do not serve the actual requirement.",
+    "related_terms": [
+      "Overengineering",
+      "Premature Optimization",
+      "Scope Creep"
+    ],
+    "confusable_terms": [
+      "Overengineering",
+      "Premature Optimization"
+    ],
+    "disambiguation": "Gold plating adds unrequested polish and extras beyond requirements; overengineering adds unnecessary architectural complexity; premature optimization tunes performance without evidence.",
+    "search_keywords": [
+      "gold plating agile anti-pattern",
+      "over-polishing software requirements"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.premature_optimization",
+    "canonical_term": "Premature Optimization",
+    "chinese_term": "过早优化",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Premature Optimization Is the Root of All Evil",
+      "提前性能优化",
+      "还没测就优化"
+    ],
+    "slang": [
+      "别过早优化",
+      "还没 profile 就瞎优化",
+      "为想象中的瓶颈加缓存"
+    ],
+    "slang_records": [
+      {
+        "expr": "别过早优化",
+        "register": "industry_common",
+        "source": "Knuth / Structured Programming",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Optimizing performance or adding complexity for suspected bottlenecks before profiling and measurement confirm they matter, often hurting clarity and delivery.",
+    "related_terms": [
+      "Overengineering",
+      "Gold Plating"
+    ],
+    "confusable_terms": [
+      "Performance Tuning",
+      "Overengineering"
+    ],
+    "disambiguation": "Premature optimization changes design for unmeasured performance fears; performance tuning is measurement-guided optimization of a confirmed hotspot.",
+    "search_keywords": [
+      "premature optimization Knuth",
+      "profile before optimize"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.analysis_paralysis",
+    "canonical_term": "Analysis Paralysis",
+    "chinese_term": "分析瘫痪",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "industry_common",
+    "aliases": [
+      "Paralysis by Analysis",
+      "想太多做不了决定",
+      "方案讨论到死"
+    ],
+    "slang": [
+      "分析瘫痪",
+      "会开了三周还没定方案",
+      "纠结选型迟迟不动手"
+    ],
+    "slang_records": [
+      {
+        "expr": "分析瘫痪",
+        "register": "industry_common",
+        "source": "Engineering Management Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A state where a team or engineer over-analyzes options and risks without making a decision, delaying delivery and compounding uncertainty.",
+    "related_terms": [
+      "Bikeshedding",
+      "Overengineering"
+    ],
+    "confusable_terms": [
+      "Bikeshedding",
+      "Decision Fatigue"
+    ],
+    "disambiguation": "Analysis paralysis stalls progress through endless analysis of substantial options; bikeshedding disproportionately debates trivial details while ignoring major issues.",
+    "search_keywords": [
+      "analysis paralysis software team",
+      "decision paralysis engineering"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.vaporware",
+    "canonical_term": "Vaporware",
+    "chinese_term": "纸面产品",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "community_slang",
+    "register": "industry_common",
+    "aliases": [
+      "Paper Product",
+      "PPT 产品",
+      "永远不发布"
+    ],
+    "slang": [
+      "发布会开了三年还没上线",
+      "PPT 里什么都有，代码里什么都没有",
+      "PPT 造车式开发"
+    ],
+    "slang_records": [
+      {
+        "expr": "发布会开了三年还没上线",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      },
+      {
+        "expr": "PPT 造车式开发",
+        "register": "community_slang",
+        "source": "DevLex Curated",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A announced product, feature, or technology that is promoted publicly but is delayed indefinitely, never shipped, or exists only as demos and slides.",
+    "related_terms": [
+      "Hype-driven Development",
+      "Demo-driven Development",
+      "Gold Plating"
+    ],
+    "confusable_terms": [
+      "Hype-driven Development",
+      "Demo-driven Development"
+    ],
+    "disambiguation": "Vaporware is an announced deliverable that never ships; Hype-driven Development is choosing work based on trends; Demo-driven Development optimizes for impressive demos over production readiness.",
+    "search_keywords": [
+      "vaporware meaning software",
+      "announced product never shipped"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.dead_code",
+    "canonical_term": "Dead Code",
+    "chinese_term": "死代码",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "industry_common",
+    "aliases": [
+      "Unreachable Code",
+      "Orphaned Code",
+      "永远跑不到的代码"
+    ],
+    "slang": [
+      "死代码",
+      "这段永远不会执行删了吧",
+      "注释掉三年的僵尸代码"
+    ],
+    "slang_records": [
+      {
+        "expr": "死代码",
+        "register": "industry_common",
+        "source": "Refactoring / Static Analysis",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Code that is unreachable, no longer referenced, or permanently disabled, adding maintenance and comprehension burden without contributing behavior.",
+    "related_terms": [
+      "Bit Rot",
+      "Technical Debt",
+      "TODO / FIXME"
+    ],
+    "confusable_terms": [
+      "Cruft",
+      "Technical Debt"
+    ],
+    "disambiguation": "Dead code is unused or unreachable executable code that can be deleted; cruft is broader obsolete clutter such as stale files, deps, and comments that may still be referenced.",
+    "search_keywords": [
+      "dead code identification",
+      "remove unused unreachable code"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.copy_paste_programming",
+    "canonical_term": "Copy-Paste Programming",
+    "chinese_term": "复制粘贴式编程",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Copy-paste Coding",
+      "Clipboard Driven Development",
+      "CV 大法写代码"
+    ],
+    "slang": [
+      "CV 大法",
+      "复制粘贴改两行就是新功能",
+      "同逻辑抄了十几个文件"
+    ],
+    "slang_records": [
+      {
+        "expr": "CV 大法",
+        "register": "community_slang",
+        "source": "Developer Community Slang",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "Duplicating existing code snippets and modifying them slightly instead of abstracting shared logic, leading to parallel copies that drift and multiply fixes.",
+    "related_terms": [
+      "Cargo Cult Programming",
+      "Shotgun Surgery",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Cargo Cult Programming",
+      "Boilerplate"
+    ],
+    "disambiguation": "Copy-paste programming duplicates logic without abstraction; cargo cult programming imitates patterns without understanding why they work; boilerplate is required repetitive scaffolding.",
+    "search_keywords": [
+      "copy paste programming anti-pattern",
+      "DRY duplication refactoring"
+    ],
+    "source": [
+      "DevLex Curated"
+    ],
+    "status": "verified"
+  },
+  {
+    "concept_id": "slang.shotgun_surgery",
+    "canonical_term": "Shotgun Surgery",
+    "chinese_term": "霰弹式修改",
+    "domain": "community_slang",
+    "priority": "P1",
+    "concept_type": "quality_antipattern",
+    "register": "community_slang",
+    "aliases": [
+      "Shotgun Modification",
+      "散弹式修改",
+      "改一处要动十个文件"
+    ],
+    "slang": [
+      "改一个字段全项目跟着改",
+      "散弹枪式修改",
+      "牵一发动全身"
+    ],
+    "slang_records": [
+      {
+        "expr": "散弹枪式修改",
+        "register": "community_slang",
+        "source": "Refactoring / Code Smells",
+        "recorded_at": "2026-12"
+      }
+    ],
+    "definition": "A code smell where a single logical change requires scattered edits across many files or modules because one responsibility is duplicated or poorly encapsulated.",
+    "related_terms": [
+      "Spaghetti Code",
+      "Copy-Paste Programming",
+      "Technical Debt"
+    ],
+    "confusable_terms": [
+      "Refactoring",
+      "Spaghetti Code"
+    ],
+    "disambiguation": "Shotgun surgery is one change forcing edits in many scattered places; spaghetti code is tangled control flow that obscures structure.",
+    "search_keywords": [
+      "shotgun surgery code smell",
+      "Fowler shotgun surgery refactoring"
+    ],
+    "source": [
+      "DevLex Curated",
+      "Refactoring (Fowler)"
+    ],
+    "status": "verified"
+  }
+]

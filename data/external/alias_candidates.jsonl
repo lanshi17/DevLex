@@ -1,0 +1,203 @@
+{"concept_id": "ai.distillation", "term": "distillation (machine learning)", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q74253442", "license": "CC0-1.0"}
+{"concept_id": "ai.distillation", "term": "蒸餾", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q74253442", "license": "CC0-1.0"}
+{"concept_id": "ai.mcp", "term": "模型上下文協議", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q133436854", "license": "CC0-1.0"}
+{"concept_id": "ai.prompt_engineering", "term": "AI prompt engineering", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q108941486", "license": "CC0-1.0"}
+{"concept_id": "ai.prompt_engineering", "term": "prompt-based learning", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q108941486", "license": "CC0-1.0"}
+{"concept_id": "ai.quantization", "term": "network quantization", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q133503025", "license": "CC0-1.0"}
+{"concept_id": "ai.quantization", "term": "parameter quantization", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q133503025", "license": "CC0-1.0"}
+{"concept_id": "ai.rag", "term": "retrieval augmented generation (RAG)", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q121362277", "license": "CC0-1.0"}
+{"concept_id": "ai.rag", "term": "retrieval-based generation", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q121362277", "license": "CC0-1.0"}
+{"concept_id": "ai.synthetic_data", "term": "generated data", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q7662746", "license": "CC0-1.0"}
+{"concept_id": "ai.synthetic_data", "term": "simulated data", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q7662746", "license": "CC0-1.0"}
+{"concept_id": "ai.tokenization", "term": "tokenisation", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17086007", "license": "CC0-1.0"}
+{"concept_id": "ai.vector_database", "term": "embedding database", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q118396004", "license": "CC0-1.0"}
+{"concept_id": "ai.vector_database", "term": "vector store database", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q118396004", "license": "CC0-1.0"}
+{"concept_id": "ai.vector_database", "term": "矢量数据库", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q118396004", "license": "CC0-1.0"}
+{"concept_id": "ai.vibe_coding", "term": "AI coding", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q133150082", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "Accessibility", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/accessibility", "license": "CC-BY-SA-2.5"}
+{"concept_id": "fe.accessibility", "term": "WCAG", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "Web无障碍", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "accessibility", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "barrier free Internet", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "barrier-free web design", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "web a11y", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "網絡可達性", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.accessibility", "term": "網路無障礙", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q808932", "license": "CC0-1.0"}
+{"concept_id": "fe.atomic_design", "term": "Atomic Design Nashville", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q142383634", "license": "CC0-1.0"}
+{"concept_id": "fe.atomic_design", "term": "Atomic Web, Inc.", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q142383634", "license": "CC0-1.0"}
+{"concept_id": "fe.container_queries", "term": "image", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.container_queries", "term": "package", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.container_queries", "term": "registry", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.container_queries", "term": "容器", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.container_queries", "term": "映像", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.container_queries", "term": "注册表", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.container_queries", "term": "软件包", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "fe.css_in_js", "term": "CSS-in-JavaScript", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q65053865", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "Lazy load", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/lazy_load", "license": "CC-BY-SA-2.5"}
+{"concept_id": "fe.lazy_loading", "term": "infinite scroll", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "lazy load", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "延迟加载", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "延迟载入", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "惰性加載", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "懶載入", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "无限卷动", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.lazy_loading", "term": "无限滚动", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q6506159", "license": "CC0-1.0"}
+{"concept_id": "fe.pwa", "term": "Progressive web applications (PWAs)", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/progressive_web_apps", "license": "CC-BY-SA-2.5"}
+{"concept_id": "fe.pwa", "term": "progressive web application", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q23679990", "license": "CC0-1.0"}
+{"concept_id": "fe.responsive_design", "term": "Responsive Web Design (RWD)", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/responsive_web_design", "license": "CC-BY-SA-2.5"}
+{"concept_id": "fe.spa", "term": "SPA (Single-page application)", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/spa", "license": "CC-BY-SA-2.5"}
+{"concept_id": "fe.spa", "term": "單一頁面應用程式", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1990286", "license": "CC0-1.0"}
+{"concept_id": "fe.ssr", "term": "Server-side rendering (SSR)", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/ssr", "license": "CC-BY-SA-2.5"}
+{"concept_id": "fe.state_machines", "term": "State machine", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/state_machine", "license": "CC-BY-SA-2.5"}
+{"concept_id": "se.boilerplate", "term": "調理板碼", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q4938355", "license": "CC0-1.0"}
+{"concept_id": "se.caching", "term": "artifact", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "se.caching", "term": "runner", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "se.caching", "term": "产物", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "se.caching", "term": "运行器", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "se.canary_release", "term": "canary launch", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q138795645", "license": "CC0-1.0"}
+{"concept_id": "se.ci_cd", "term": "Continuous integration", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/continuous_integration", "license": "CC-BY-SA-2.5"}
+{"concept_id": "se.code_review", "term": "原始碼審查", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1342704", "license": "CC0-1.0"}
+{"concept_id": "se.code_review", "term": "源代碼評審", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1342704", "license": "CC0-1.0"}
+{"concept_id": "se.code_smell", "term": "bad smell", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q2295111", "license": "CC0-1.0"}
+{"concept_id": "se.code_smell", "term": "smelly code", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q2295111", "license": "CC0-1.0"}
+{"concept_id": "se.code_smell", "term": "代码坏味", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q2295111", "license": "CC0-1.0"}
+{"concept_id": "se.decoupling", "term": "decoupling (cosmology)", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q5249638", "license": "CC0-1.0"}
+{"concept_id": "se.dependency_injection", "term": "注入", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q635336", "license": "CC0-1.0"}
+{"concept_id": "se.design_patterns", "term": "Design Patterns book", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1283101", "license": "CC0-1.0"}
+{"concept_id": "se.design_patterns", "term": "Design Patterns: Elements of Reusable Object-Oriented Software", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1283101", "license": "CC0-1.0"}
+{"concept_id": "se.design_patterns", "term": "Gang of Four book", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1283101", "license": "CC0-1.0"}
+{"concept_id": "se.design_patterns", "term": "設計範例", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1283101", "license": "CC0-1.0"}
+{"concept_id": "se.design_patterns", "term": "设计范例", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1283101", "license": "CC0-1.0"}
+{"concept_id": "se.event_driven_architecture", "term": "message-driven architecture", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q991296", "license": "CC0-1.0"}
+{"concept_id": "se.event_driven_architecture", "term": "事件驅動架構", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q991296", "license": "CC0-1.0"}
+{"concept_id": "se.event_driven_architecture", "term": "事件驅勳架構", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q991296", "license": "CC0-1.0"}
+{"concept_id": "se.event_driven_architecture", "term": "事件驱动体系架构", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q991296", "license": "CC0-1.0"}
+{"concept_id": "se.event_driven_architecture", "term": "事件驱动的架构", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q991296", "license": "CC0-1.0"}
+{"concept_id": "se.happy_path", "term": "happy day scenario", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q5653192", "license": "CC0-1.0"}
+{"concept_id": "se.happy_path", "term": "happy flow", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q5653192", "license": "CC0-1.0"}
+{"concept_id": "se.happy_path", "term": "test path", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q5653192", "license": "CC0-1.0"}
+{"concept_id": "se.integration_test", "term": "integration and testing", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q782466", "license": "CC0-1.0"}
+{"concept_id": "se.legacy_code", "term": "bad code", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q3829554", "license": "CC0-1.0"}
+{"concept_id": "se.message_queue", "term": "事件貯列", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1065525", "license": "CC0-1.0"}
+{"concept_id": "se.refactoring", "term": "Refactor", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q116877", "license": "CC0-1.0"}
+{"concept_id": "se.refactoring", "term": "code refactoring", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q116877", "license": "CC0-1.0"}
+{"concept_id": "se.refactoring", "term": "軟件重構", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q116877", "license": "CC0-1.0"}
+{"concept_id": "se.refactoring", "term": "軟體重構", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q116877", "license": "CC0-1.0"}
+{"concept_id": "se.refactoring", "term": "软件重构", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q116877", "license": "CC0-1.0"}
+{"concept_id": "se.refactoring", "term": "重构", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q116877", "license": "CC0-1.0"}
+{"concept_id": "se.tdd", "term": "測試驅動的開發", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q950250", "license": "CC0-1.0"}
+{"concept_id": "se.technical_debt", "term": "code debt", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1532172", "license": "CC0-1.0"}
+{"concept_id": "se.technical_debt", "term": "technology debt", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1532172", "license": "CC0-1.0"}
+{"concept_id": "slang.duplicate", "term": "accessibility", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "dependencies", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "documentation", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "enhancement", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "good first issue", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "help wanted", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "invalid", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "question", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "wontfix", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "不予修复", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "依赖项", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "改进", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "文档", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "无效", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "疑问", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "缺陷", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "辅助功能", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "适合新手的议题", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "重复", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "需要帮助", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.duplicate", "term": "默认标签：bug", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.feature_creep", "term": "featuritis", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q4116154", "license": "CC0-1.0"}
+{"concept_id": "slang.feature_creep", "term": "特徵蠕變", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q4116154", "license": "CC0-1.0"}
+{"concept_id": "slang.heisenbug", "term": "unusual software bugs", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q54270", "license": "CC0-1.0"}
+{"concept_id": "slang.magic_number", "term": "magic literal", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q104792135", "license": "CC0-1.0"}
+{"concept_id": "slang.magic_number", "term": "magic number anti-pattern", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q104792135", "license": "CC0-1.0"}
+{"concept_id": "slang.magic_number", "term": "magic string", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q104792135", "license": "CC0-1.0"}
+{"concept_id": "slang.smoke_test", "term": "build acceptance test", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17143088", "license": "CC0-1.0"}
+{"concept_id": "slang.smoke_test", "term": "confidence testing", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17143088", "license": "CC0-1.0"}
+{"concept_id": "slang.smoke_test", "term": "sanity check", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17143088", "license": "CC0-1.0"}
+{"concept_id": "slang.smoke_test", "term": "sanity test", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17143088", "license": "CC0-1.0"}
+{"concept_id": "slang.smoke_test", "term": "软件发展中的冒烟测试", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17143088", "license": "CC0-1.0"}
+{"concept_id": "slang.smoke_test", "term": "软件发展中的发烟试验", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17143088", "license": "CC0-1.0"}
+{"concept_id": "slang.spaghetti_code", "term": "spaghetti program", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1047561", "license": "CC0-1.0"}
+{"concept_id": "slang.vaporware", "term": "vapor.com", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q9092632", "license": "CC0-1.0"}
+{"concept_id": "slang.wontfix", "term": "accessibility", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "dependencies", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "documentation", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "duplicate", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "enhancement", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "good first issue", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "help wanted", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "invalid", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "question", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "依赖项", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "改进", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "文档", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "无效", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "疑问", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "缺陷", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "辅助功能", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "适合新手的议题", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "重复", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "需要帮助", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "slang.wontfix", "term": "默认标签：bug", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.autocomplete", "term": "autocompletion", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "autosuggest", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "autosuggestion", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "code completion", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "predictive text", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "predictive typing", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "software autocompletion", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "text prediction", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "word completion", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "word prediction", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "代码补全", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.autocomplete", "term": "自动填充", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q749875", "license": "CC0-1.0"}
+{"concept_id": "ux.breadcrumb", "term": "breadcrumb schema", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q846205", "license": "CC0-1.0"}
+{"concept_id": "ux.breadcrumb", "term": "schema breadcrumbs", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q846205", "license": "CC0-1.0"}
+{"concept_id": "ux.dashboard", "term": "feed", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.dashboard", "term": "仪表板", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.dashboard", "term": "动态", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.dashboard", "term": "digital dashboard", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1188200", "license": "CC0-1.0"}
+{"concept_id": "ux.dashboard", "term": "software dashboard", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1188200", "license": "CC0-1.0"}
+{"concept_id": "ux.journey_map", "term": "CJ mapping", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q51754097", "license": "CC0-1.0"}
+{"concept_id": "ux.journey_map", "term": "Customer Touchpoint Map", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q51754097", "license": "CC0-1.0"}
+{"concept_id": "ux.journey_map", "term": "customer journey mapping", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q51754097", "license": "CC0-1.0"}
+{"concept_id": "ux.journey_map", "term": "customer journey touchpoints map", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q51754097", "license": "CC0-1.0"}
+{"concept_id": "ux.keyboard_shortcuts", "term": "accessibility", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.keyboard_shortcuts", "term": "辅助功能", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.keyboard_shortcuts", "term": "键盘快捷方式", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.layout_shift", "term": "Cumulative Layout Shift (CLS)", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/cls", "license": "CC-BY-SA-2.5"}
+{"concept_id": "ux.tooltip", "term": "hint", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1071454", "license": "CC0-1.0"}
+{"concept_id": "ux.tooltip", "term": "infotip", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1071454", "license": "CC0-1.0"}
+{"concept_id": "ux.tooltip", "term": "提示信息", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1071454", "license": "CC0-1.0"}
+{"concept_id": "ux.tooltip", "term": "提示訊息", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q1071454", "license": "CC0-1.0"}
+{"concept_id": "ux.undo", "term": "cherry-pick", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.undo", "term": "rebase", "language": "en", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.undo", "term": "变基", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.undo", "term": "挑拣", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "ux.undo", "term": "还原", "language": "zh", "source": "github:setube/github-chinese", "url": "https://github.com/setube/github-chinese/blob/main/docs/GLOSSARY.md", "license": "MIT"}
+{"concept_id": "visual.alignment", "term": "結盟黨", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q2579409", "license": "CC0-1.0"}
+{"concept_id": "visual.alignment", "term": "聯盟", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q2579409", "license": "CC0-1.0"}
+{"concept_id": "visual.glassmorphism", "term": "Glassmorphic", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q138454357", "license": "CC0-1.0"}
+{"concept_id": "visual.grid_system", "term": "Grid", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/grid", "license": "CC-BY-SA-2.5"}
+{"concept_id": "visual.iconography", "term": "图像志", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q208145", "license": "CC0-1.0"}
+{"concept_id": "visual.iconography", "term": "图像志学", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q208145", "license": "CC0-1.0"}
+{"concept_id": "visual.iconography", "term": "图像志研究", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q208145", "license": "CC0-1.0"}
+{"concept_id": "visual.iconography", "term": "圖像研究", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q208145", "license": "CC0-1.0"}
+{"concept_id": "visual.iconography", "term": "组像", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q208145", "license": "CC0-1.0"}
+{"concept_id": "visual.illustration", "term": "illustration art", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q178659", "license": "CC0-1.0"}
+{"concept_id": "visual.illustration", "term": "illustrative content", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q178659", "license": "CC0-1.0"}
+{"concept_id": "visual.illustration", "term": "插圖", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q178659", "license": "CC0-1.0"}
+{"concept_id": "visual.illustration", "term": "插画", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q178659", "license": "CC0-1.0"}
+{"concept_id": "visual.material_design", "term": "Quantum Paper", "language": "en", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17590603", "license": "CC0-1.0"}
+{"concept_id": "visual.material_design", "term": "材质设计", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17590603", "license": "CC0-1.0"}
+{"concept_id": "visual.material_design", "term": "量子纸张", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q17590603", "license": "CC0-1.0"}
+{"concept_id": "visual.typography", "term": "字體排版學", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q159964", "license": "CC0-1.0"}
+{"concept_id": "visual.typography", "term": "文字設計", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q159964", "license": "CC0-1.0"}
+{"concept_id": "visual.typography", "term": "文字设计", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q159964", "license": "CC0-1.0"}
+{"concept_id": "visual.whitespace", "term": "Whitespace", "language": "en", "source": "mdn-glossary", "url": "https://developer.mozilla.org/en-US/docs/Glossary/whitespace", "license": "CC-BY-SA-2.5"}
+{"concept_id": "visual.whitespace", "term": "正负形", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q5092316", "license": "CC0-1.0"}
+{"concept_id": "visual.whitespace", "term": "負空間", "language": "zh", "source": "wikidata", "url": "https://www.wikidata.org/wiki/Q5092316", "license": "CC0-1.0"}

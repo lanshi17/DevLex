@@ -1,0 +1,82 @@
+{
+  "target_total": 3000,
+  "domains": {
+    "ai_agent": {
+      "verified_existing": 50,
+      "new_candidates": 450,
+      "total": 500,
+      "missing_chinese": 332,
+      "source_counts": {
+        "web:CNCF Cloud Native Glossary": 5,
+        "web:Cloud Computing Glossary (nirholas)": 38,
+        "web:JingHao-Leon ai-llm-glossary (bilingual)": 114,
+        "web:Wikipedia Glossary of artificial intelligence": 293
+      }
+    },
+    "software_engineering": {
+      "verified_existing": 50,
+      "new_candidates": 450,
+      "total": 500,
+      "missing_chinese": 399,
+      "source_counts": {
+        "web:CNCF Cloud Native Glossary": 62,
+        "web:Wikipedia Glossary of computer science": 122,
+        "web:iSAQB Glossary": 218,
+        "web:nimin1 system-design-vibecoding glossary": 48
+      }
+    },
+    "frontend_architecture": {
+      "verified_existing": 50,
+      "new_candidates": 450,
+      "total": 500,
+      "missing_chinese": 445,
+      "source_counts": {
+        "web:MDN Glossary": 417,
+        "web:adamforrester knowledge-base GLOSSARY": 23,
+        "web:dwyl technical-glossary": 10
+      }
+    },
+    "visual_design": {
+      "verified_existing": 50,
+      "new_candidates": 450,
+      "total": 500,
+      "missing_chinese": 449,
+      "source_counts": {
+        "web:Glossary of Design (styles)": 247,
+        "web:Glossary of Design (terms; original definitions from Lovart/Coursera/Canva/AI Scribbles attributed in source)": 203
+      }
+    },
+    "ui_ux": {
+      "verified_existing": 50,
+      "new_candidates": 450,
+      "total": 500,
+      "missing_chinese": 450,
+      "source_counts": {
+        "web:Learnmore-smart software-craft-glossary": 171,
+        "web:MDN Glossary": 32,
+        "web:SYPVN UX Glossary": 122,
+        "web:adamforrester knowledge-base GLOSSARY": 20,
+        "web:warpech UI patterns list": 105
+      }
+    },
+    "community_slang": {
+      "verified_existing": 50,
+      "new_candidates": 450,
+      "total": 500,
+      "missing_chinese": 450,
+      "source_counts": {
+        "web:DEV Community Dev's Slang": 17,
+        "web:Fively Coding Slang": 2,
+        "web:Jargon File (jinpark JSON gist, derived from ESR's Jargon File)": 431
+      }
+    }
+  },
+  "existing_count": 300,
+  "validated_count": 3000,
+  "actual_total": 3000,
+  "missing_chinese_total": 2525,
+  "candidate_status_counts": {
+    "verified": 300,
+    "web_extracted_candidate": 2700
+  }
+}
