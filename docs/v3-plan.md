@@ -106,3 +106,21 @@
 - v3 benchmark (3,000 concepts / 15,000 queries): base → LoRA R@1
   0.6331 → 0.7238, R@5 0.8811 → 0.9311, MRR@5 0.7322 → 0.8081,
   NDCG@5 0.7697 → 0.8392, val R@1 0.7901 → 0.9235.
+
+## v3 engineering integration (2026-12-24)
+
+- Default runtime catalog switched to `data/concepts_v3` (3,000 concepts;
+  500/domain). `data/concepts` remains the verified 300-concept profile
+  (`profile="verified"` in Python; `--data-dir data/concepts` in Rust CLI).
+- Default `quality` model tier adapter switched to published
+  `lanshi/devlex-v3-nemotron-3-embed-8b-lora`.
+- Python index/retriever accept both local adapter paths and Hugging Face repo
+  ids; `index_sqlite.py` exposes `--tier` (`budget|balanced|quality`, default
+  `quality`), `--base-model`, `--adapter`, `--no-adapter`, `--no-dense` and
+  stores catalog/status/adapter metadata in `index_meta`.
+- Rust catalog parser accepts both v3 string provenance and verified list
+  provenance; Rust CLI defaults to the v3 catalog and reports verified vs
+  candidate counts in `validate`.
+- Python retriever/MCP expose `catalog_concepts` in response payloads; tests
+  cover default v3 catalog, v3 source shape, v3 tier defaults, and v3 FTS/MCP
+  resolution.

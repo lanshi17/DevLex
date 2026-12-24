@@ -4,10 +4,10 @@
 
 DevLex bridges the gap between how engineers, AI practitioners, PMs, and designers talk informally (*"给 AI 喂上下文"*, *"屎山代码"*, *"页面没有呼吸感"*, *"这个页面看起来很土，不够高级"*) and the canonical engineering / UI-UX terminology needed to search, communicate, and prompt coding agents accurately.
 
-## Architecture (v1)
+## Architecture (v3)
 
-- **6-Domain Concept Catalog** ([data/concepts/](data/concepts/)): 300 verified concepts (50 per domain) across P0 (`ai_agent`, `software_engineering`, `frontend_architecture`) and P1 (`visual_design`, `ui_ux`, `community_slang`), with upgraded schema fields (`concept_type`, `register`, `slang`, `slang_records` with provenance/date, `confusable_terms`, `disambiguation`, `search_keywords`).
-- **Terminology encoder**: Default tier is **`nvidia/Nemotron-3-Embed-8B-BF16` + v1 PEFT LoRA adapter** (`lanshi/devlex-nemotron-3-embed-8b-lora`), paired with `Qwen/Qwen3-Reranker-0.6B`. `Qwen/Qwen3-Embedding-4B` + v1 LoRA is the balanced tier, `Qwen/Qwen3-Embedding-0.6B` + v1 LoRA is the budget tier, and `intfloat/multilingual-e5-small` remains supported as the legacy lightweight adapter. Contrastive InfoNCE fine-tuning uses in-batch negatives and explicit `confusable_terms` hard negatives (`35%` Chinese colloquial / `25%` dev slang / `20%` design descriptions / `10%` English aliases & abbreviations / `10%` confusable contrast pairs).
+- **6-Domain Concept Catalog**: default runtime catalog is the **v3 3,000-concept catalog** ([data/concepts_v3/](data/concepts_v3/)) with 500 concepts/domain: 300 verified concepts + 2,700 web-extracted candidates carrying source/license provenance and `status=web_extracted_candidate` (pending human review). The verified-only 300-concept catalog remains at [data/concepts/](data/concepts/) and is selectable with `--data-dir data/concepts` (Rust CLI) or `profile="verified"` (`load_concepts`). All entries include `chinese_term`, `concept_type`, `register`, `slang`, `slang_records`, `related_terms`, `confusable_terms`, `disambiguation`, and `search_keywords`.
+- **Terminology encoder**: Default tier is **`nvidia/Nemotron-3-Embed-8B-BF16` + v3 PEFT LoRA adapter** (`lanshi/devlex-v3-nemotron-3-embed-8b-lora`), paired with `Qwen/Qwen3-Reranker-0.6B`. `Qwen/Qwen3-Embedding-4B` + v1 LoRA is the balanced tier, `Qwen/Qwen3-Embedding-0.6B` + v1 LoRA is the budget tier, and `intfloat/multilingual-e5-small` remains supported as the legacy lightweight adapter. Contrastive InfoNCE fine-tuning uses in-batch negatives and explicit `confusable_terms` hard negatives (`35%` Chinese colloquial / `25%` dev slang / `20%` design descriptions / `10%` English aliases & abbreviations / `10%` confusable contrast pairs).
 - **Slurm Cluster PEFT Packaging** ([cluster/](cluster/)): Configured with the `peft-cluster-finetuning` workflow (`cluster/config.yaml`, `cluster/resource_plan.json`, `cluster/job.sbatch`) for `furong` GPU nodes; checkpoints match `validate_checkpoint.py`.
 - **SQLite FTS5 + Dense Hybrid Retriever with Reranker** ([python/devlex_ml/retriever.py](python/devlex_ml/retriever.py)): Retrieves top-30 candidates from dense cosine similarity plus SQLite FTS5 BM25 (CJK bigram tokenization) via Reciprocal Rank Fusion, then reranks to top-5 with `Qwen/Qwen3-Reranker-0.6B` (yes/no causal-LM reranker; `--no-reranker` falls back to pure hybrid ranking).
 - **MCP Server (`resolve_term`)** ([python/devlex_ml/mcp_server.py](python/devlex_ml/mcp_server.py)): Zero-extra-dependency JSON-RPC 2.0 stdio MCP server supporting both `mode="resolve"` (1:1, 1:N, N:1, domain disambiguation) and `mode="reverse"` (Reverse Terminology Search with Dribbble / Behance / Awwwards / GitHub keywords).
@@ -19,14 +19,15 @@ DevLex bridges the gap between how engineers, AI practitioners, PMs, and designe
 |---|---|---|---|---|
 | `budget` | `Qwen/Qwen3-Embedding-0.6B` | `lanshi/devlex-qwen3-emb-0.6b-lora` (v1) | `Qwen/Qwen3-Reranker-0.6B` | `cluster/qwen3_embedding_0.6b.yaml` |
 | `balanced` | `Qwen/Qwen3-Embedding-4B` | `lanshi/devlex-qwen3-emb-4b-lora` (v1) | `Qwen/Qwen3-Reranker-0.6B` | `cluster/qwen3_embedding_4b_gpu3.yaml` |
-| `quality` (default) | `nvidia/Nemotron-3-Embed-8B-BF16` | `lanshi/devlex-nemotron-3-embed-8b-lora` (v1) | `Qwen/Qwen3-Reranker-0.6B` | `cluster/nemotron_3_embed_8b_gpu3.yaml` |
+| `quality` (default) | `nvidia/Nemotron-3-Embed-8B-BF16` | `lanshi/devlex-v3-nemotron-3-embed-8b-lora` (v3) | `Qwen/Qwen3-Reranker-0.6B` | `cluster/nemotron_3_embed_8b_v3_gpu3.yaml` |
 
 The tier registry lives in `devlex_ml.catalog.MODEL_TIERS`. `DEFAULT_MODEL_TIER` is
-`quality`, so `DEFAULT_EMBEDDING_MODEL=nvidia/Nemotron-3-Embed-8B-BF16` and
-`DEFAULT_RERANKER_MODEL=Qwen/Qwen3-Reranker-0.6B`. The v1 adapters are the
-recommended defaults because they outperformed v2 adapters on the AI-simulated
-vague-query stress test below; v2 adapters remain published for comparison and
-should not be used as defaults without further retuning. The `quality`
+`quality`, so `DEFAULT_EMBEDDING_MODEL=nvidia/Nemotron-3-Embed-8B-BF16`,
+`DEFAULT_ADAPTER_REPO=lanshi/devlex-v3-nemotron-3-embed-8b-lora`, and
+`DEFAULT_RERANKER_MODEL=Qwen/Qwen3-Reranker-0.6B`. The v3 adapter is trained on the
+v3 300-concept recipe plus 1,500 Qwen4-35B AI vague queries and evaluated on the
+3,000-concept / 15,000-query v3 benchmark. Legacy v1/v2 adapters remain published
+for comparison. The `quality`
 embedding uses `model_type=ministral3` and requires `transformers>=5.5.0`
 (the furong cluster venv uses 5.22.2; the local workspace venv is 4.57.3).
 
@@ -218,7 +219,8 @@ Hybrid retrieval on the 60-query benchmark (top-5):
 ```bash
 export TMPDIR="$PWD/target/tmp" && mkdir -p "$TMPDIR"
 cargo build
-./target/debug/devlex validate
+./target/debug/devlex validate                         # default: 3,000-concept v3 catalog
+./target/debug/devlex validate --data-dir data/concepts # verified 300-concept catalog
 ./target/debug/devlex resolve "给 AI 喂上下文"
 ./target/debug/devlex reverse "我想让页面有那种苹果官网一样的高级、干净、通透的感觉"
 ```
@@ -243,11 +245,25 @@ PYTHONPATH=python .venv/bin/python -m devlex_ml.eval_encoder \
 ```bash
 PYTHONPATH=python .venv/bin/python -m devlex_ml.index_sqlite \
   --db artifacts/devlex.sqlite \
-  --base-model intfloat/multilingual-e5-small \
-  --adapter artifacts/runs/devlex-e5-small-lora/adapter
+  --concepts-dir data/concepts_v3 \
+  --tier quality \
+  --adapter artifacts/runs/devlex-v3-nemotron-3-embed-8b-lora/adapter
 
 PYTHONPATH=python .venv/bin/python -m devlex_ml.retriever "这个页面看起来很土，不够高级" --domain visual_design
 PYTHONPATH=python .venv/bin/python -m devlex_ml.retriever "我想让页面有那种苹果官网一样的高级、干净、通透的感觉" --mode reverse
+```
+
+`index_sqlite.py` defaults to the v3 3,000-concept catalog and the quality tier
+(`nvidia/Nemotron-3-Embed-8B-BF16` + `lanshi/devlex-v3-nemotron-3-embed-8b-lora`);
+`--tier`, `--base-model`, `--adapter`, `--no-adapter`, and `--no-dense` allow
+offline / lightweight overrides. For a fast local FTS5-only smoke index without
+loading the 8B encoder:
+
+```bash
+PYTHONPATH=python .venv/bin/python -m devlex_ml.index_sqlite \
+  --db artifacts/devlex.sqlite --no-dense
+PYTHONPATH=python .venv/bin/python -m devlex_ml.retriever \
+  --db artifacts/devlex.sqlite --fts-only --no-reranker "毛玻璃效果"
 ```
 
 Default reranking uses `Qwen/Qwen3-Reranker-0.6B` over the top-30 dense+BM25

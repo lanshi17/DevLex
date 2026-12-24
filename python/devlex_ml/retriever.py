@@ -104,7 +104,7 @@ class DevLexRetriever:
             if self.device.type == "cuda" and torch.cuda.is_bf16_supported():
                 load_kwargs["dtype"] = torch.bfloat16
             model = AutoModel.from_pretrained(bm, **load_kwargs).to(self.device)
-            if ad and Path(ad).is_dir():
+            if ad:
                 model = PeftModel.from_pretrained(model, ad).to(self.device)
             self.model = model.eval()
         self.candidate_k = max(1, int(candidate_k))
@@ -294,6 +294,7 @@ class DevLexRetriever:
             "domain_filter": domain,
             "retriever": "hybrid_dense_fts5" if self.model is not None else "fts5_only",
             "reranker": self.reranker_name,
+            "catalog_concepts": int(self.meta.get("concepts_count", len(self.concepts))),
             "results": results,
         }
         if mode == "reverse":

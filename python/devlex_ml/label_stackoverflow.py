@@ -294,7 +294,7 @@ def main() -> None:
 
     input_path = Path(args.input)
     rows = [json.loads(line) for line in input_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    concepts = load_concepts()
+    concepts = load_concepts(profile="verified")
     labeled, candidates, summary = label_queries(rows, concepts, min_score=args.min_score)
     for path, data in ((Path(args.output_labeled), labeled), (Path(args.output_candidates), candidates)):
         path.parent.mkdir(parents=True, exist_ok=True)

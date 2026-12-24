@@ -20,12 +20,18 @@ if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from devlex_ml.catalog import (
+    DEFAULT_ADAPTER_REPO,
     DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_MODEL_TIER,
     DOMAINS,
+    MODEL_TIERS,
     detect_model_family,
     format_passage_for_model,
     load_concepts,
     repo_root,
+    resolve_adapter_source,
+    resolve_concepts_dir,
+    source_list,
 )
 from devlex_ml.eval_encoder import encode_texts
 from devlex_ml.train_encoder import pooling_for_family
@@ -73,6 +79,9 @@ def build_sqlite_index(
     device: str | None = None,
 ) -> dict[str, Any]:
     concepts = load_concepts(concepts_dir)
+    resolved_concepts_dir = str(resolve_concepts_dir(concepts_dir))
+    adapter_source = resolve_adapter_source(adapter_dir)
+    verified_count = sum(1 for c in concepts if c.get("status") == "verified")
     out = Path(db_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
@@ -159,7 +168,7 @@ def build_sqlite_index(
                 json.dumps(c.get("confusable_terms", []), ensure_ascii=False),
                 c.get("disambiguation", ""),
                 json.dumps(c.get("search_keywords", []), ensure_ascii=False),
-                json.dumps(c.get("source", []), ensure_ascii=False),
+                json.dumps(source_list(c.get("source", [])), ensure_ascii=False),
                 c["status"],
                 passage,
             ),
@@ -192,8 +201,8 @@ def build_sqlite_index(
         if dev.type == "cuda" and torch.cuda.is_bf16_supported():
             load_kwargs["dtype"] = torch.bfloat16
         model = AutoModel.from_pretrained(base_model, **load_kwargs).to(dev)
-        if adapter_dir and Path(adapter_dir).is_dir():
-            model = PeftModel.from_pretrained(model, adapter_dir).to(dev)
+        if adapter_source:
+            model = PeftModel.from_pretrained(model, adapter_source).to(dev)
         embs = encode_texts(model, tokenizer, passages, dev, pooling=pooling)
         dim = int(embs.size(1))
         for c, vec in zip(concepts, embs):
@@ -205,9 +214,12 @@ def build_sqlite_index(
     meta = {
         "schema_version": "1",
         "concepts_count": str(len(concepts)),
+        "verified_count": str(verified_count),
+        "candidate_count": str(len(concepts) - verified_count),
+        "concepts_dir": resolved_concepts_dir,
         "embedding_dim": str(dim),
         "base_model": base_model or "",
-        "adapter_dir": str(Path(adapter_dir).resolve()) if adapter_dir else "",
+        "adapter_dir": adapter_source or "",
         "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     for k, v in meta.items():
@@ -221,17 +233,25 @@ def build_sqlite_index(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build DevLex SQLite FTS5 + Dense vector index.")
     parser.add_argument("--db", default=str(repo_root() / "artifacts" / "devlex.sqlite"))
-    parser.add_argument("--concepts-dir", default=None)
-    parser.add_argument("--base-model", default=DEFAULT_EMBEDDING_MODEL)
-    parser.add_argument("--adapter", default=None)
+    parser.add_argument("--concepts-dir", default=None, help="Concept catalog dir (default: v3 3,000-concept catalog).")
+    parser.add_argument("--tier", choices=sorted(MODEL_TIERS), default=DEFAULT_MODEL_TIER)
+    parser.add_argument("--base-model", default=None)
+    parser.add_argument("--adapter", default=None, help=f"Local adapter dir or HF repo id (default: {DEFAULT_ADAPTER_REPO}).")
+    parser.add_argument("--no-adapter", action="store_true", help="Build dense embeddings from the base model without LoRA.")
     parser.add_argument("--no-dense", action="store_true", help="Build FTS5 index only without embeddings.")
     parser.add_argument("--device", default=None)
     args = parser.parse_args()
+    tier = MODEL_TIERS[args.tier]
+    base_model = args.base_model or tier["embedding"]
+    if args.no_adapter:
+        adapter = None
+    else:
+        adapter = args.adapter or tier["adapter"]
     summary = build_sqlite_index(
         db_path=args.db,
         concepts_dir=args.concepts_dir,
-        base_model=None if args.no_dense else args.base_model,
-        adapter_dir=args.adapter,
+        base_model=None if args.no_dense else base_model,
+        adapter_dir=adapter if not args.no_dense else None,
         device=args.device,
     )
     print(json.dumps(summary, indent=2, ensure_ascii=False))

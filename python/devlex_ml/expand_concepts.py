@@ -173,7 +173,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=2027)
     args = parser.parse_args()
 
-    seeds = load_concepts(args.seeds_dir)
+    seeds = load_concepts(args.seeds_dir, profile="verified")
     used_terms = {c["canonical_term"].strip().lower() for c in seeds} | {c["chinese_term"].strip().lower() for c in seeds}
     used_ids = {c["concept_id"] for c in seeds}
     existing_by_domain: dict[str, list[str]] = {d: [c["canonical_term"] for c in seeds if c["domain"] == d] for d in DOMAINS}

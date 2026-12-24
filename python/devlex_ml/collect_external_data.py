@@ -1115,7 +1115,7 @@ def collect_all(
     skip_sources: set[str] | None = None,
 ) -> dict[str, Any]:
     skip = skip_sources or set()
-    concepts = load_concepts(concepts_dir)
+    concepts = load_concepts(concepts_dir, profile="verified")
     out = Path(output_dir) if output_dir else repo_root() / "data" / "external"
     out.mkdir(parents=True, exist_ok=True)
     term_index = build_concept_term_index(concepts)

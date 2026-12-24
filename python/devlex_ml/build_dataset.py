@@ -611,7 +611,7 @@ def build_datasets(
     write_eval_benchmark: bool = True,
 ) -> dict[str, Any]:
     rng = random.Random(seed)
-    concepts = load_concepts(concepts_dir)
+    concepts = load_concepts(concepts_dir, profile="verified")
     out = Path(output_dir) if output_dir else repo_root() / "data" / "training"
     out.mkdir(parents=True, exist_ok=True)
 

@@ -124,6 +124,27 @@ fn req_str_list(
         .collect()
 }
 
+/// Provenance accepts either a single source string (web-extracted v3
+/// candidates) or a list of source strings (the verified catalog).
+fn req_source_list(
+    obj: &std::collections::BTreeMap<String, Json>,
+    key: &str,
+    ctx: &str,
+) -> Result<Vec<String>, String> {
+    match obj.get(key) {
+        Some(Json::Str(s)) => Ok(if s.trim().is_empty() {
+            Vec::new()
+        } else {
+            vec![s.clone()]
+        }),
+        Some(Json::Array(_)) => req_str_list(obj, key, ctx),
+        Some(_) => Err(format!(
+            "{ctx}: field {key:?} must be a string or string array"
+        )),
+        None => Err(format!("{ctx}: missing field {key:?}")),
+    }
+}
+
 fn opt_str_list(obj: &std::collections::BTreeMap<String, Json>, key: &str) -> Vec<String> {
     obj.get(key)
         .and_then(Json::as_array)
@@ -195,7 +216,7 @@ pub fn parse_concepts_json(text: &str, source_label: &str) -> Result<Vec<Concept
             confusable_terms: req_str_list(obj, "confusable_terms", &ctx)?,
             disambiguation: opt_str(obj, "disambiguation", ""),
             search_keywords: opt_str_list(obj, "search_keywords"),
-            source: req_str_list(obj, "source", &ctx)?,
+            source: req_source_list(obj, "source", &ctx)?,
             status: req_str(obj, "status", &ctx)?,
         });
     }
@@ -250,6 +271,20 @@ mod tests {
         for (slug, _, _) in DOMAINS {
             assert!(domains.contains(slug), "missing domain {slug}");
         }
+    }
+
+    #[test]
+    fn loads_v3_candidate_catalog_with_string_and_list_sources() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("data/concepts_v3");
+        let concepts = load_catalog(&dir).unwrap();
+        assert_eq!(concepts.len(), 3000);
+        let verified = concepts.iter().filter(|c| c.status == "verified").count();
+        assert_eq!(verified, 300);
+        assert!(
+            concepts
+                .iter()
+                .all(|c| !c.source.is_empty() && !c.chinese_term.is_empty())
+        );
     }
 
     #[test]

@@ -31,13 +31,21 @@ MODEL_TIERS: dict[str, dict[str, str]] = {
     "quality": {
         "label": "Highest quality (default)",
         "embedding": "nvidia/Nemotron-3-Embed-8B-BF16",
-        "adapter": "lanshi/devlex-nemotron-3-embed-8b-lora",
+        "adapter": "lanshi/devlex-v3-nemotron-3-embed-8b-lora",
         "reranker": "Qwen/Qwen3-Reranker-0.6B",
     },
 }
 DEFAULT_MODEL_TIER = "quality"
 DEFAULT_EMBEDDING_MODEL = MODEL_TIERS[DEFAULT_MODEL_TIER]["embedding"]
 DEFAULT_RERANKER_MODEL = MODEL_TIERS[DEFAULT_MODEL_TIER]["reranker"]
+DEFAULT_ADAPTER_REPO = MODEL_TIERS[DEFAULT_MODEL_TIER]["adapter"]
+
+CATALOG_PROFILES: dict[str, str] = {
+    "verified": "data/concepts",
+    "v3": "data/concepts_v3",
+}
+DEFAULT_CATALOG_PROFILE = "v3"
+DEFAULT_CONCEPTS_DIR = CATALOG_PROFILES[DEFAULT_CATALOG_PROFILE]
 
 REGISTERS = {
     "formal_standard",
@@ -67,8 +75,53 @@ def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-def load_concepts(concepts_dir: str | Path | None = None) -> list[dict[str, Any]]:
-    directory = Path(concepts_dir) if concepts_dir else repo_root() / "data" / "concepts"
+def resolve_concepts_dir(
+    concepts_dir: str | Path | None = None,
+    profile: str | None = None,
+) -> Path:
+    """Resolve a concept catalog directory.
+
+    Explicit ``concepts_dir`` wins; ``profile`` selects the verified 300-entry
+    catalog or the v3 3,000-entry candidate catalog.
+    """
+    if concepts_dir:
+        return Path(concepts_dir)
+    selected = profile or DEFAULT_CATALOG_PROFILE
+    if selected not in CATALOG_PROFILES:
+        raise ValueError(
+            f"Unknown catalog profile {selected!r}; expected one of {sorted(CATALOG_PROFILES)}"
+        )
+    return repo_root() / CATALOG_PROFILES[selected]
+
+
+def resolve_adapter_source(adapter: str | Path | None) -> str | None:
+    """Normalize a local adapter path or preserve a Hugging Face repo id."""
+    if adapter is None:
+        return None
+    raw = str(adapter).strip()
+    if not raw:
+        return None
+    path = Path(raw)
+    if path.exists():
+        return str(path.resolve())
+    return raw
+
+
+def source_list(value: Any) -> list[str]:
+    """Accept either a single provenance string or a list of source strings."""
+    if isinstance(value, str):
+        return [value] if value.strip() else []
+    if isinstance(value, list):
+        return [str(item) for item in value if str(item).strip()]
+    return []
+
+
+def load_concepts(
+    concepts_dir: str | Path | None = None,
+    *,
+    profile: str | None = None,
+) -> list[dict[str, Any]]:
+    directory = resolve_concepts_dir(concepts_dir, profile=profile)
     if not directory.is_dir():
         raise FileNotFoundError(f"Concepts directory not found: {directory}")
 

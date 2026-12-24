@@ -16,11 +16,15 @@ MCP (`resolve_term`) stack.
   - `src/cli.rs` — `run(args, out, err)` dispatcher (`version`, `validate`, `list`, `resolve`, `reverse`, `help`).
   - `src/main.rs` — thin entry point forwarding to `devlex::cli::run`.
 - `data/concepts/` — 6 verified domain concept catalogs (`ai_agent`, `software_engineering`,
-  `frontend_architecture`, `visual_design`, `ui_ux`, `community_slang`).
+  `frontend_architecture`, `visual_design`, `ui_ux`, `community_slang`, 300 total).
+- `data/concepts_v3/` — default v3 catalog (3,000 concepts = 300 verified + 2,700
+  web-extracted candidates; 500/domain; every entry enriched and schema-valid).
+- `data/eval_v3/` — 3,000-concept / 15,000-query Qwen4-35B AI vague benchmark.
 - `data/training/` — generated contrastive triplets (`train.jsonl`, `val.jsonl`,
   `eval_benchmark.jsonl`, `dataset_stats.json`) with 35/25/20/10/10 ratios and hard negatives.
-- `python/devlex_ml/` — PEFT LoRA fine-tuning of `intfloat/multilingual-e5-small`
-  (`build_dataset.py`, `train_encoder.py`, `eval_encoder.py`, `export_adapter.py`),
+- `python/devlex_ml/` — PEFT LoRA fine-tuning/evaluation and production hybrid retrieval
+  (`build_dataset.py`, `train_encoder.py`, `eval_encoder.py`, `export_adapter.py`,
+  `catalog.py` profiles/tiers, `index_sqlite.py`, `retriever.py`),
   SQLite FTS5 + Dense indexer/retriever (`index_sqlite.py`, `retriever.py`), and JSON-RPC
   stdio MCP server (`mcp_server.py` exposing `resolve_term`).
 - `cluster/` — `peft-cluster-finetuning` Slurm config (`config.yaml`), resource plan
@@ -40,7 +44,8 @@ cargo test                                   # unit tests + doctests
 cargo clippy --all-targets -- -D warnings    # lint
 cargo fmt --check                            # formatting
 ./target/debug/devlex                        # smoke test -> prints "devlex 0.1.0"
-./target/debug/devlex validate               # validate 6-domain concept catalog
+./target/debug/devlex validate               # validate default 3,000-concept v3 catalog
+./target/debug/devlex validate --data-dir data/concepts  # verified 300-concept catalog
 PYTHONPATH=python .venv/bin/python -m unittest discover -s tests -v
 ```
 

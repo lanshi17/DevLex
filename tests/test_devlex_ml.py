@@ -30,7 +30,10 @@ from devlex_ml.eval_encoder import bootstrap_ci  # noqa: E402
 from devlex_ml.eval_retriever import evaluate_retriever  # noqa: E402
 from devlex_ml.label_stackoverflow import label_queries  # noqa: E402
 from devlex_ml.catalog import (  # noqa: E402
+    CATALOG_PROFILES,
+    DEFAULT_ADAPTER_REPO,
     DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_CATALOG_PROFILE,
     DEFAULT_MODEL_TIER,
     DEFAULT_RERANKER_MODEL,
     DOMAINS,
@@ -39,6 +42,7 @@ from devlex_ml.catalog import (  # noqa: E402
     format_passage_for_model,
     format_query_for_model,
     load_concepts,
+    resolve_concepts_dir,
 )
 from devlex_ml.index_sqlite import build_sqlite_index  # noqa: E402
 from devlex_ml.mcp_server import DevLexMCPServer  # noqa: E402
@@ -50,13 +54,22 @@ from devlex_ml.train_encoder import default_lora_target_modules, pooling_for_fam
 class DevLexMLTests(unittest.TestCase):
     def test_catalog_covers_six_domains_and_schema(self) -> None:
         concepts = load_concepts()
-        self.assertGreaterEqual(len(concepts), 300)
+        self.assertEqual(DEFAULT_CATALOG_PROFILE, "v3")
+        self.assertEqual(set(CATALOG_PROFILES), {"verified", "v3"})
+        self.assertEqual(resolve_concepts_dir(), ROOT / "data" / "concepts_v3")
+        self.assertEqual(len(concepts), 3000)
         present = {c["domain"] for c in concepts}
         self.assertEqual(present, set(DOMAINS.keys()))
         self.assertEqual(
             {d: sum(1 for c in concepts if c["domain"] == d) for d in DOMAINS},
-            {d: 50 for d in DOMAINS},
+            {d: 500 for d in DOMAINS},
         )
+        status_counts = {
+            s: sum(1 for c in concepts if c.get("status") == s)
+            for s in ("verified", "web_extracted_candidate")
+        }
+        self.assertEqual(status_counts, {"verified": 300, "web_extracted_candidate": 2700})
+        self.assertTrue(all(str(c.get("chinese_term") or "").strip() for c in concepts))
         ids = {c["concept_id"] for c in concepts}
         for must_have in (
             "ai.vibe_coding",
@@ -73,17 +86,24 @@ class DevLexMLTests(unittest.TestCase):
             "slang.rubber_duck_debugging",
         ):
             self.assertIn(must_have, ids)
+        verified = load_concepts(profile="verified")
+        self.assertEqual(len(verified), 300)
+        self.assertEqual(
+            {d: sum(1 for c in verified if c["domain"] == d) for d in DOMAINS},
+            {d: 50 for d in DOMAINS},
+        )
 
     def test_model_tiers_and_default_stack(self) -> None:
         self.assertEqual(set(MODEL_TIERS), {"budget", "balanced", "quality"})
         self.assertEqual(DEFAULT_MODEL_TIER, "quality")
         self.assertEqual(DEFAULT_EMBEDDING_MODEL, "nvidia/Nemotron-3-Embed-8B-BF16")
         self.assertEqual(DEFAULT_RERANKER_MODEL, "Qwen/Qwen3-Reranker-0.6B")
+        self.assertEqual(DEFAULT_ADAPTER_REPO, "lanshi/devlex-v3-nemotron-3-embed-8b-lora")
         self.assertEqual(MODEL_TIERS["budget"]["embedding"], "Qwen/Qwen3-Embedding-0.6B")
         self.assertEqual(MODEL_TIERS["quality"]["reranker"], "Qwen/Qwen3-Reranker-0.6B")
         self.assertEqual(MODEL_TIERS["budget"]["adapter"], "lanshi/devlex-qwen3-emb-0.6b-lora")
         self.assertEqual(MODEL_TIERS["balanced"]["adapter"], "lanshi/devlex-qwen3-emb-4b-lora")
-        self.assertEqual(MODEL_TIERS["quality"]["adapter"], "lanshi/devlex-nemotron-3-embed-8b-lora")
+        self.assertEqual(MODEL_TIERS["quality"]["adapter"], "lanshi/devlex-v3-nemotron-3-embed-8b-lora")
         self.assertEqual(detect_model_family("nvidia/Nemotron-3-Embed-8B-BF16"), "nemotron")
         self.assertTrue(
             format_passage_for_model(
@@ -152,7 +172,7 @@ class DevLexMLTests(unittest.TestCase):
     def test_committed_benchmark_is_stratified_and_valid(self) -> None:
         bench_path = ROOT / "data" / "training" / "eval_benchmark.jsonl"
         rows = [json.loads(line) for line in bench_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-        concept_ids = {c["concept_id"] for c in load_concepts()}
+        concept_ids = {c["concept_id"] for c in load_concepts(profile="verified")}
         self.assertGreaterEqual(len(rows), 300)
         self.assertEqual(len(rows), len({r["query"] for r in rows}))
         task_counts = {
@@ -187,7 +207,7 @@ class DevLexMLTests(unittest.TestCase):
         self.assertEqual(fields["title"], "Middleware")
         self.assertEqual(first_markdown_paragraph(body), "Middleware connects components.")
         self.assertEqual(norm_key("AI-Assisted Programming"), "aiassistedprogramming")
-        concepts = load_concepts()
+        concepts = load_concepts(profile="verified")
         index = build_concept_term_index(concepts)
         self.assertIn("fe.accessibility", match_concept_ids(["Web Accessibility"], index))
         manifest_path = ROOT / "data" / "external" / "manifest.json"
@@ -206,7 +226,7 @@ class DevLexMLTests(unittest.TestCase):
             self.assertEqual(len(lines), source["rows"], name)
 
     def test_stackoverflow_labeler_and_training_integration(self) -> None:
-        concepts = load_concepts()
+        concepts = load_concepts(profile="verified")
         sample_queries = [
             {
                 "question_id": 1,
@@ -279,6 +299,7 @@ class DevLexMLTests(unittest.TestCase):
                 )
                 payload = call_resp["result"]["structuredContent"]
                 self.assertEqual(payload["results"][0]["concept_id"], "visual.glassmorphism")
+                self.assertEqual(payload["catalog_concepts"], 3000)
 
                 rev_resp = srv.handle_request(
                     {
@@ -328,7 +349,11 @@ class DevLexMLTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory(dir=ROOT / "target") as tmp:
             db = Path(tmp) / "rerank.sqlite"
-            build_sqlite_index(db_path=db, base_model=None)
+            build_sqlite_index(
+                db_path=db,
+                concepts_dir=ROOT / "data" / "concepts",
+                base_model=None,
+            )
             baseline_ret = DevLexRetriever(db, enable_dense=False, candidate_k=10)
             try:
                 baseline = baseline_ret.resolve("页面 布局 卡片 效果", top_k=10)["results"]
@@ -362,7 +387,11 @@ class DevLexMLTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory(dir=ROOT / "target") as tmp:
             db = Path(tmp) / "retriever_eval.sqlite"
-            build_sqlite_index(db_path=db, base_model=None)
+            build_sqlite_index(
+                db_path=db,
+                concepts_dir=ROOT / "data" / "concepts",
+                base_model=None,
+            )
             ret = DevLexRetriever(db, enable_dense=False)
             try:
                 report = evaluate_retriever(ret, rows, top_k=5)

@@ -19,6 +19,9 @@ USAGE:
   devlex list [--domain DOMAIN] [--data-dir DIR]
   devlex help
 
+Default catalog: data/concepts_v3 (3,000 concepts; 300 verified + 2,700 candidates).
+Use --data-dir data/concepts for the verified-only 300-concept catalog.
+
 Domains:
   ai_agent, software_engineering, frontend_architecture (P0)
   visual_design, ui_ux, community_slang (P1)
@@ -63,12 +66,13 @@ fn parse_opts(args: &[String]) -> Result<Opts, String> {
 }
 
 fn default_data_dir() -> PathBuf {
-    let cwd = Path::new("data/concepts");
-    if cwd.is_dir() {
-        cwd.to_path_buf()
-    } else {
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("data/concepts")
+    for candidate in ["data/concepts_v3", "data/concepts"] {
+        let cwd = Path::new(candidate);
+        if cwd.is_dir() {
+            return cwd.to_path_buf();
+        }
     }
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("data/concepts_v3")
 }
 
 fn render_hits_text(query: &str, mode: Mode, hits: &[SearchHit<'_>]) -> String {
@@ -208,10 +212,14 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, String> {
         }
         "validate" => {
             let concepts = load_catalog(&data_dir)?;
+            let verified = concepts.iter().filter(|c| c.status == "verified").count();
+            let candidates = concepts.len().saturating_sub(verified);
             io(writeln!(
                 out,
-                "OK: {} verified concepts across {} domains ({})",
+                "OK: {} concepts ({} verified, {} web_extracted_candidate) across {} domains ({})",
                 concepts.len(),
+                verified,
+                candidates,
                 DOMAINS.len(),
                 data_dir.display()
             ))?;
