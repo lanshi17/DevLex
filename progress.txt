@@ -1,0 +1,3 @@
+[2026-12-27] v4 experiments, DevLex-Real dual annotation, v3_ext catalog, ONNX INT8, and experiment report [completed]
+[2026-12-27] v5 research plan, frozen DevLex-Real-v5 splits, Label Studio adjudication JSON, and mock LLM baseline end-to-end verification [completed]
+[2026-12-27] Fix strong-LLM baseline concept lookup priority so canonical terms win over aliases [completed]

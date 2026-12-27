@@ -53,6 +53,7 @@ from devlex_ml.eval_encoder import (  # noqa: E402
 from devlex_ml.eval_e3 import build_strategy_configs, build_sweep_configs  # noqa: E402
 from devlex_ml.eval_llm_baseline import (  # noqa: E402
     build_messages,
+    build_concept_lookup,
     evaluate_llm_baseline,
     extract_prediction_strings,
     map_predictions,
@@ -71,6 +72,10 @@ from devlex_ml.import_devlex_real_annotations import (  # noqa: E402
     write_annotation_splits,
 )
 from devlex_ml.prepare_v5_benchmark import prepare_v5_benchmark  # noqa: E402
+from devlex_ml.run_v5_mock_baseline import (  # noqa: E402
+    build_mock_responses,
+    expected_baseline_metrics,
+)
 from devlex_ml.build_adjudication_labelstudio import (  # noqa: E402
     ADJUDICATION_LABEL_CONFIG,
     build_labelstudio_adjudication,
@@ -1415,6 +1420,70 @@ class DevLexMLTests(unittest.TestCase):
                         for req in server.requests
                     )
                 )
+
+    def test_v5_mock_baseline_response_builder(self) -> None:
+        concepts = load_concepts(profile="v3_ext")
+        rows = [
+            {
+                "query": "q1",
+                "expected_ids": ["ai.context_engineering"],
+                "task": "one_to_one",
+            },
+            {
+                "query": "q2",
+                "expected_ids": ["se.dependency_injection"],
+                "task": "one_to_one",
+            },
+            {
+                "query": "q3",
+                "expected_ids": ["fe.hooks", "se.mockito"],
+                "task": "one_to_many",
+            },
+            {
+                "query": "q4",
+                "expected_ids": ["se.http_caching"],
+                "task": "one_to_one",
+            },
+        ]
+        responses, records = build_mock_responses(
+            rows, concepts, oos_every=2, wrong_every=0
+        )
+        self.assertEqual(set(responses), {"q1", "q2", "q3", "q4"})
+        self.assertEqual([r["kind"] for r in records], ["oos", "oracle", "oos", "oracle"])
+        self.assertEqual(sum(r["unknown_count"] for r in records), 2)
+        metrics = expected_baseline_metrics(records)
+        self.assertEqual(metrics["r1"], 1.0)
+        self.assertEqual(metrics["r5"], 1.0)
+        self.assertEqual(metrics["hallucination_query_rate"], 0.5)
+        self.assertEqual(metrics["consistency_rate"], 1.0)
+        self.assertEqual(metrics["answered_query_rate"], 1.0)
+        self.assertEqual(metrics["cost_usd_per_1000_calls"], 0.14)
+
+        _, wrong_records = build_mock_responses(
+            rows, concepts, oos_every=0, wrong_every=2
+        )
+        self.assertEqual(
+            [r["kind"] for r in wrong_records], ["wrong", "oracle", "wrong", "oracle"]
+        )
+        wrong_metrics = expected_baseline_metrics(wrong_records)
+        self.assertEqual(wrong_metrics["r1"], 0.5)
+        self.assertEqual(wrong_metrics["r5"], 0.5)
+        self.assertEqual(wrong_metrics["out_of_taxonomy_rate"], 0.0)
+        _, collision_records = build_mock_responses(
+            rows, concepts, oos_every=2, wrong_every=2
+        )
+        self.assertEqual(
+            [r["kind"] for r in collision_records],
+            ["wrong", "oracle", "wrong", "oracle"],
+        )
+        self.assertEqual(sum(r["unknown_count"] for r in collision_records), 0)
+        lookup = build_concept_lookup(concepts)
+        self.assertEqual(lookup["git"], "fe.git")
+        self.assertEqual(lookup["embedding"], "ai.embedding")
+        self.assertEqual(lookup["environment"], "se.environment")
+        self.assertEqual(lookup["closure"], "ux.closure")
+        self.assertEqual(lookup["cors"], "fe.cors")
+        self.assertEqual(lookup["se.mockito"], "se.mockito")
 
     def test_v3_catalog_cleaning_and_cleaned_catalog_invariants(self) -> None:
         # Synthetic mini-catalog exercises every cleaning transform deterministically.

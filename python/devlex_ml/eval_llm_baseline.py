@@ -28,20 +28,30 @@ from devlex_ml.eval_encoder import _score_predictions, bootstrap_ci
 
 
 def build_concept_lookup(concepts: list[dict[str, Any]]) -> dict[str, str]:
+    """Map model-facing terms to concept IDs with explicit priority.
+
+    Priority is concept_id > canonical_term > chinese_term > alias/search
+    keyword. A single-pass insertion would let an alias on an earlier-loaded
+    concept shadow a later concept's canonical term (e.g. ai.gitops alias
+    "Git" shadowing fe.git's canonical "Git").
+    """
     lookup: dict[str, str] = {}
+
+    def add(key: Any, cid: str) -> None:
+        norm = " ".join(str(key).strip().lower().split())
+        if norm and norm not in lookup:
+            lookup[norm] = cid
+
+    for c in concepts:
+        add(c["concept_id"], str(c["concept_id"]))
+    for c in concepts:
+        add(c.get("canonical_term", ""), str(c["concept_id"]))
+    for c in concepts:
+        add(c.get("chinese_term", ""), str(c["concept_id"]))
     for c in concepts:
         cid = str(c["concept_id"])
-        keys = [
-            cid,
-            c.get("canonical_term", ""),
-            c.get("chinese_term", ""),
-            *(c.get("aliases") or []),
-            *(c.get("search_keywords") or []),
-        ]
-        for key in keys:
-            norm = " ".join(str(key).strip().lower().split())
-            if norm:
-                lookup.setdefault(norm, cid)
+        for key in [*(c.get("aliases") or []), *(c.get("search_keywords") or [])]:
+            add(key, cid)
     return lookup
 
 

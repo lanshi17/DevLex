@@ -266,6 +266,10 @@ files are in `artifacts/eval/ai_vague_300/`; the stress-test queries are in
   `test_strong_llm_baseline_with_mock_openai_server` to test the full
   `eval_llm_baseline.py` CLI over HTTP (zero-shot/few-shot/RAG, repeats,
   cost/latency, auth, schema, and prompt checks).
+- `python/devlex_ml/run_v5_mock_baseline.py`: runs the mock strong-LLM baseline
+  end-to-end on all three DevLex-Real-v5 splits (`agreed_only` 138,
+  `both_mapped` 217, `all` 326) with deterministic wrong/OOS injection and
+  writes checks + reports to `artifacts/runs/v5-mock-baseline/`.
 
 ### v4 experiment results summary (2026-12-27)
 

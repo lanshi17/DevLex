@@ -37,6 +37,7 @@ MCP (`resolve_term`) stack.
   `upload_devlex_real_to_labelstudio.py`, `import_devlex_real_annotations.py`,
   `build_v3_ext_catalog.py`, `prepare_v5_benchmark.py`,
   `build_adjudication_labelstudio.py`,
+  `run_v5_mock_baseline.py`,
   `catalog.py` profiles/tiers, `index_sqlite.py`, `retriever.py`),
   SQLite FTS5 + Dense indexer/retriever (`index_sqlite.py`, `retriever.py`), and JSON-RPC
   stdio MCP server (`mcp_server.py` exposing `resolve_term`).

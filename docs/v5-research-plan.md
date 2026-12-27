@@ -64,7 +64,7 @@
   - `data/eval_v5/labelstudio_adjudication_tasks.json`（188 条导入任务）
   - `data/eval_v5/labelstudio_adjudication_config.xml`（仲裁标注界面）
   - `data/eval_v5/labelstudio_adjudication_project.json`（项目创建元数据）
-- 强 LLM baseline 协议已通过本地 mock server 端到端测试（三分支 × repeats × 成本/延迟/OOS 校验）。
+- 强 LLM baseline 协议已通过本地 mock server 端到端测试（三分支 × repeats × 成本/延迟/OOS 校验），并在 v5 三个 split（138/217/326）上跑通 4,086 次 mock HTTP 请求；同时修复了 canonical-term 被 alias 覆盖的 lookup 优先级缺陷（例如 `Git` 应映射到 `fe.git` 而非 `ai.gitops`）。
 - 后续：将 188 条队列上传 Label Studio 做第三轮仲裁；把 174 条 OOS 按频率/概念归并为 v4 词库候选（不使用 DevLex-Real 结果调模型，只做 benchmark 修订）。
 - **判读**：若仲裁后 agreed-only 提升到 ≥217 条且 κ 仍 ≥0.6，则 v5 主表用扩展 core；否则保持 138 为 clean core，326 仅作敏感性。
 
