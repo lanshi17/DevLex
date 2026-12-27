@@ -24,6 +24,9 @@ MCP (`resolve_term`) stack.
 - `data/eval_v3/` — 3,000-concept / 15,000-query Qwen4-35B AI vague benchmark.
 - `data/eval_v4/` — DevLex-Real silver seed (343 real Stack Overflow titles) and
   500-query dual-annotation template with Cohen's κ merge tooling.
+- `data/eval_v5/` — frozen DevLex-Real-v5 splits (`agreed_only` 138,
+  `both_mapped` 217, `all` 326), adjudication queue (188), catalog-gap queue
+  (174), and local Label Studio adjudication JSON/config/project metadata.
 - `data/training/` — generated contrastive triplets (`train.jsonl`, `val.jsonl`,
   `eval_benchmark.jsonl`, `dataset_stats.json`) with 35/25/20/10/10 ratios and hard negatives.
 - `python/devlex_ml/` — PEFT LoRA fine-tuning/evaluation and production hybrid retrieval
@@ -32,7 +35,8 @@ MCP (`resolve_term`) stack.
   `eval_e3.py`, `build_devlex_real.py`, `eval_llm_baseline.py`,
   `agent_ab_eval.py`, `export_onnx_mrl.py`, `onnx_encoder.py`,
   `upload_devlex_real_to_labelstudio.py`, `import_devlex_real_annotations.py`,
-  `build_v3_ext_catalog.py`,
+  `build_v3_ext_catalog.py`, `prepare_v5_benchmark.py`,
+  `build_adjudication_labelstudio.py`,
   `catalog.py` profiles/tiers, `index_sqlite.py`, `retriever.py`),
   SQLite FTS5 + Dense indexer/retriever (`index_sqlite.py`, `retriever.py`), and JSON-RPC
   stdio MCP server (`mcp_server.py` exposing `resolve_term`).
@@ -43,7 +47,12 @@ MCP (`resolve_term`) stack.
   experiment plan.
 - `docs/v4-evaluation-implementation-path.md` — sourced implementation path for
   strong-LLM API baselines, real coding-agent task generation, and blind evaluation.
+- `docs/v5-research-plan.md` — v5 plan: frozen DevLex-Real-v5 splits, strong-LLM
+  API baseline, Coding Agent blind A/B, controlled v5 ablations, and end-to-end
+  ONNX packaging.
 - `tests/test_devlex_ml.py` — Python unit/integration test suite.
+- `tests/mock_openai_server.py` — local OpenAI-compatible mock server for
+  strong-LLM baseline protocol tests.
 - `artifacts/` (gitignored) — trained LoRA checkpoints, adapters, eval reports, `devlex.sqlite`.
 - `Cargo.toml` / `Cargo.lock` — Rust package metadata and committed lockfile.
 

@@ -1,0 +1,20 @@
+{
+  "title": "DevLex-Real-v5 术语双标仲裁 v1（188 条）",
+  "description": "DevLex-Real-v5 third-round terminology adjudication: resolve 79 both-mapped conflicts and review 109 single-annotator-mapped rows; source query provenance and dual annotation evidence are retained in each task.",
+  "label_config": "<View>\n  <Header value=\"DevLex-Real-v5 术语双标仲裁 v1（188 条）\" />\n  <Header value=\"仲裁说明：对比标注 A/B 的原始 concept_id 与映射后 catalog 结果；选择最终裁决，并填写最终期望概念（DevLex v3_ext 3,028 概念库的 concept_id 或 canonical_term，多个用英文逗号或换行分隔）。\" />\n  <Text name=\"meta\" value=\"$meta\" />\n  <Header value=\"查询文本\" />\n  <Text name=\"query\" value=\"$query\" />\n\n  <Header value=\"标注 A\" />\n  <Text name=\"a_task_domain_conf\" value=\"$a_task_domain_conf\" />\n  <Text name=\"a_raw_ids\" value=\"$a_raw_ids\" />\n  <Text name=\"a_mapped_ids\" value=\"$a_mapped_ids\" />\n  <Text name=\"a_unresolved\" value=\"$a_unresolved\" />\n  <Text name=\"a_aliases\" value=\"$a_aliases\" />\n  <Text name=\"a_notes\" value=\"$a_notes\" />\n\n  <Header value=\"标注 B\" />\n  <Text name=\"b_task_domain_conf\" value=\"$b_task_domain_conf\" />\n  <Text name=\"b_raw_ids\" value=\"$b_raw_ids\" />\n  <Text name=\"b_mapped_ids\" value=\"$b_mapped_ids\" />\n  <Text name=\"b_unresolved\" value=\"$b_unresolved\" />\n  <Text name=\"b_aliases\" value=\"$b_aliases\" />\n  <Text name=\"b_notes\" value=\"$b_notes\" />\n\n  <Header value=\"1. 仲裁决定（单选）\" />\n  <Choices name=\"decision\" toName=\"query\" choice=\"single\" required=\"true\">\n    <Choice value=\"use_a\" />\n    <Choice value=\"use_b\" />\n    <Choice value=\"merge_a_b\" />\n    <Choice value=\"replace_with_new\" />\n    <Choice value=\"catalog_gap\" />\n  </Choices>\n\n  <Header value=\"2. 最终期望概念（必填）\" />\n  <TextArea name=\"expected_ids\" toName=\"query\" required=\"true\" rows=\"3\"\n    placeholder=\"例如: se.http_caching, se.cache_control\" />\n\n  <Header value=\"3. 任务类型（单选）\" />\n  <Choices name=\"task\" toName=\"query\" choice=\"single\" required=\"true\">\n    <Choice value=\"one_to_one\" />\n    <Choice value=\"one_to_many\" />\n    <Choice value=\"n_to_one\" />\n    <Choice value=\"disambiguation\" />\n    <Choice value=\"reverse_search\" />\n  </Choices>\n\n  <Header value=\"4. 领域（单选）\" />\n  <Choices name=\"domain\" toName=\"query\" choice=\"single\" required=\"true\">\n    <Choice value=\"ai_agent\" />\n    <Choice value=\"software_engineering\" />\n    <Choice value=\"frontend_architecture\" />\n    <Choice value=\"visual_design\" />\n    <Choice value=\"ui_ux\" />\n    <Choice value=\"community_slang\" />\n    <Choice value=\"multiple\" />\n    <Choice value=\"unknown\" />\n  </Choices>\n\n  <Header value=\"5. 置信度\" />\n  <Choices name=\"confidence\" toName=\"query\" choice=\"single\" required=\"true\">\n    <Choice value=\"high\" />\n    <Choice value=\"medium\" />\n    <Choice value=\"low\" />\n  </Choices>\n\n  <Header value=\"6. 仲裁理由 / 备注\" />\n  <TextArea name=\"notes\" toName=\"query\" required=\"false\" rows=\"3\" />\n</View>\n",
+  "expert_instruction": "先阅读查询与 A/B 原始/映射标签，再选择 decision 并填写最终 expected_ids。优先保留 v3_ext catalog 内可检索的 concept_id；如均不准确可填写新 canonical term 并选择 catalog_gap 或 replace_with_new。",
+  "show_instruction": true,
+  "show_skip_button": true,
+  "enable_empty_annotation": false,
+  "maximum_annotations": 1,
+  "sampling": "Sequential sampling",
+  "task_count": 188,
+  "task_file": "labelstudio_adjudication_tasks.json",
+  "config_file": "labelstudio_adjudication_config.xml",
+  "source_queue": "/mnt/data/Projects/OpenSource/Admin/DevLex/data/eval_v5/devlex_real_v5_adjudication_queue.jsonl",
+  "adjudication_breakdown": {
+    "conflict_both_mapped": 79,
+    "single_annotator_mapped": 109
+  },
+  "upload_status": "not_uploaded_local_json_only"
+}

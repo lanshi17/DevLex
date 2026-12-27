@@ -5,6 +5,7 @@ retriever, MCP `resolve_term` server, and PEFT checkpoint compatibility.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -15,6 +16,7 @@ from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
+sys.path.insert(0, str(ROOT / "tests"))
 
 import torch
 import yaml
@@ -68,6 +70,12 @@ from devlex_ml.import_devlex_real_annotations import (  # noqa: E402
     parse_labelstudio_export,
     write_annotation_splits,
 )
+from devlex_ml.prepare_v5_benchmark import prepare_v5_benchmark  # noqa: E402
+from devlex_ml.build_adjudication_labelstudio import (  # noqa: E402
+    ADJUDICATION_LABEL_CONFIG,
+    build_labelstudio_adjudication,
+)
+from mock_openai_server import MockOpenAIServer  # noqa: E402
 from devlex_ml.multi_concept import ORCPConfig, build_concept_graph, select_multi_concepts  # noqa: E402
 from devlex_ml.catalog import (  # noqa: E402
     CATALOG_PROFILES,
@@ -1043,6 +1051,18 @@ class DevLexMLTests(unittest.TestCase):
             self.assertTrue(row["expected_ids"])
             self.assertTrue(set(row["expected_ids"]).issubset(valid_ids))
 
+        v5_manifest = prepare_v5_benchmark()
+        self.assertEqual(v5_manifest["source_queries"], 500)
+        self.assertEqual(v5_manifest["eval_ready_agreed_only"], 138)
+        self.assertEqual(v5_manifest["eval_ready_both_mapped"], 217)
+        self.assertEqual(v5_manifest["eval_ready_all"], 326)
+        self.assertEqual(v5_manifest["adjudication_queue"], 188)
+        self.assertEqual(v5_manifest["adjudication_breakdown"]["both_mapped_conflicts"], 79)
+        self.assertEqual(v5_manifest["adjudication_breakdown"]["single_annotator_mapped"], 109)
+        self.assertEqual(v5_manifest["catalog_gap_queue"], 174)
+        for key, rel in v5_manifest["outputs"].items():
+            self.assertTrue((ROOT / "data" / "eval_v5" / rel).is_file(), key)
+
     def test_export_onnx_mrl_tiny_model_fp32_and_int8(self) -> None:
         try:
             import onnx  # noqa: F401
@@ -1219,6 +1239,182 @@ class DevLexMLTests(unittest.TestCase):
         self.assertEqual(ab["mean_turns_b"], 2.5)
         self.assertEqual(ab["turn_reduction_pct"], 16.67)
         self.assertIn("terminology_accuracy", ab["score_deltas_a_minus_b"])
+
+    def test_v5_labelstudio_adjudication_tasks_json(self) -> None:
+        manifest = build_labelstudio_adjudication()
+        self.assertEqual(manifest["task_count"], 188)
+        self.assertEqual(manifest["adjudication_breakdown"]["conflict_both_mapped"], 79)
+        self.assertEqual(manifest["adjudication_breakdown"]["single_annotator_mapped"], 109)
+        self.assertEqual(manifest["upload_status"], "not_uploaded_local_json_only")
+        tasks_path = ROOT / "data" / "eval_v5" / "labelstudio_adjudication_tasks.json"
+        config_path = ROOT / "data" / "eval_v5" / "labelstudio_adjudication_config.xml"
+        project_path = ROOT / "data" / "eval_v5" / "labelstudio_adjudication_project.json"
+        tasks = json.loads(tasks_path.read_text(encoding="utf-8"))
+        self.assertEqual(len(tasks), 188)
+        self.assertEqual(len({t["data"]["query_id"] for t in tasks}), 188)
+        for task in tasks:
+            self.assertEqual(set(task), {"data"})
+            data = task["data"]
+            self.assertTrue(all(isinstance(v, str) for v in data.values()))
+            for field in (
+                "query_id",
+                "query",
+                "meta",
+                "a_raw_ids",
+                "a_mapped_ids",
+                "b_raw_ids",
+                "b_mapped_ids",
+                "a_notes",
+                "b_notes",
+            ):
+                self.assertIn(field, data)
+        config = config_path.read_text(encoding="utf-8")
+        for required in (
+            'name="decision"',
+            'name="expected_ids"',
+            'name="task"',
+            'name="domain"',
+            'name="confidence"',
+            'name="notes"',
+            'value="$a_raw_ids"',
+            'value="$b_mapped_ids"',
+        ):
+            self.assertIn(required, config)
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(config)
+        self.assertEqual(root.tag, "View")
+        self.assertEqual(len(root.findall(".//Choices[@name='decision']")), 1)
+        self.assertEqual(config, ADJUDICATION_LABEL_CONFIG)
+        project = json.loads(project_path.read_text(encoding="utf-8"))
+        self.assertEqual(project["task_count"], 188)
+        self.assertEqual(project["maximum_annotations"], 1)
+        self.assertEqual(project["task_file"], tasks_path.name)
+        self.assertEqual(project["config_file"], config_path.name)
+        self.assertEqual(project["label_config"], ADJUDICATION_LABEL_CONFIG)
+        self.assertEqual(project["upload_status"], "not_uploaded_local_json_only")
+
+    def test_strong_llm_baseline_with_mock_openai_server(self) -> None:
+        fixture_rows = [
+            {
+                "query": "给 AI 喂上下文",
+                "expected_ids": ["ai.context_engineering"],
+                "task": "one_to_one",
+            },
+            {
+                "query": "What is dependency injection?",
+                "expected_ids": ["se.dependency_injection"],
+                "task": "one_to_one",
+            },
+            {
+                "query": "How do hooks work?",
+                "expected_ids": ["fe.hooks"],
+                "task": "one_to_one",
+            },
+            {
+                "query": "How to mock with Mockito?",
+                "expected_ids": ["se.mockito"],
+                "task": "one_to_one",
+            },
+        ]
+        mock_responses = {
+            "给 AI 喂上下文": {"concepts": ["Context Engineering"]},
+            "What is dependency injection?": {"concepts": ["Dependency Injection"]},
+            "How do hooks work?": {"concepts": ["Hooks"]},
+            "How to mock with Mockito?": {"concepts": ["Nonexistent Foo Term"]},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            benchmark_path = tmp_path / "mock_benchmark.jsonl"
+            benchmark_path.write_text(
+                "\n".join(json.dumps(row, ensure_ascii=False) for row in fixture_rows) + "\n",
+                encoding="utf-8",
+            )
+            output_path = tmp_path / "mock_baseline_report.json"
+            with MockOpenAIServer(
+                mock_responses,
+                expected_api_key="mock-test-key",
+                expected_model="mock-strong-llm",
+            ) as server:
+                env = dict(os.environ)
+                env.update(
+                    {
+                        "PYTHONPATH": str(ROOT / "python"),
+                        "DEVLEX_LLM_BASE_URL": server.base_url,
+                        "DEVLEX_LLM_API_KEY": "mock-test-key",
+                        "DEVLEX_LLM_MODEL": "mock-strong-llm",
+                    }
+                )
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        "-m",
+                        "devlex_ml.eval_llm_baseline",
+                        "--benchmark",
+                        str(benchmark_path),
+                        "--concepts-dir",
+                        str(ROOT / "data" / "concepts_v3_ext"),
+                        "--modes",
+                        "zero_shot,few_shot,rag",
+                        "--repeats",
+                        "2",
+                        "--price-per-1m-input",
+                        "1.0",
+                        "--price-per-1m-output",
+                        "2.0",
+                        "--output",
+                        str(output_path),
+                    ],
+                    cwd=ROOT,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                )
+                self.assertEqual(
+                    proc.returncode,
+                    0,
+                    f"stdout={proc.stdout}\nstderr={proc.stderr}",
+                )
+                self.assertTrue(output_path.is_file())
+                report = json.loads(output_path.read_text(encoding="utf-8"))
+                self.assertEqual(report["model"], "mock-strong-llm")
+                self.assertEqual(report["benchmark_count"], 4)
+                self.assertEqual(set(report["results"]), {"zero_shot", "few_shot", "rag"})
+                for mode, result in report["results"].items():
+                    self.assertEqual(result["mode"], mode)
+                    self.assertEqual(result["queries"], 4)
+                    self.assertEqual(result["repeats"], 2)
+                    self.assertEqual(result["top_k"], 5)
+                    self.assertEqual(result["benchmark_overall"]["r1"], 0.75)
+                    self.assertEqual(result["benchmark_overall"]["r5"], 0.75)
+                    self.assertEqual(result["in_taxonomy_rate"], 0.75)
+                    self.assertEqual(result["out_of_taxonomy_rate"], 0.25)
+                    self.assertEqual(result["hallucination_query_rate"], 0.25)
+                    self.assertEqual(result["answered_query_rate"], 1.0)
+                    self.assertEqual(result["consistency_rate"], 1.0)
+                    self.assertEqual(result["mean_cost_usd_per_call"], 0.00014)
+                    self.assertEqual(result["cost_usd_per_1000_calls"], 0.14)
+                    self.assertIsNotNone(result["latency_ms_p50"])
+                    self.assertGreaterEqual(result["latency_ms_p50"], 0.0)
+                    self.assertEqual(len(result["sample_outputs"]), 4)
+                self.assertEqual(len(server.requests), 3 * 4 * 2)
+                self.assertTrue(
+                    all(req["authorization"] == "Bearer mock-test-key" for req in server.requests)
+                )
+                self.assertTrue(all(req["model"] == "mock-strong-llm" for req in server.requests))
+                self.assertTrue(
+                    all(req["path"] == "/v1/chat/completions" for req in server.requests)
+                )
+                message_lengths = {len(req["messages"]) for req in server.requests}
+                self.assertIn(2, message_lengths)
+                self.assertIn(8, message_lengths)
+                self.assertTrue(
+                    any(
+                        "Retrieved candidate concepts:"
+                        in str(req["messages"][-1]["content"])
+                        for req in server.requests
+                    )
+                )
 
     def test_v3_catalog_cleaning_and_cleaned_catalog_invariants(self) -> None:
         # Synthetic mini-catalog exercises every cleaning transform deterministically.

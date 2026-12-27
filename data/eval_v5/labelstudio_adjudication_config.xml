@@ -1,0 +1,67 @@
+<View>
+  <Header value="DevLex-Real-v5 术语双标仲裁 v1（188 条）" />
+  <Header value="仲裁说明：对比标注 A/B 的原始 concept_id 与映射后 catalog 结果；选择最终裁决，并填写最终期望概念（DevLex v3_ext 3,028 概念库的 concept_id 或 canonical_term，多个用英文逗号或换行分隔）。" />
+  <Text name="meta" value="$meta" />
+  <Header value="查询文本" />
+  <Text name="query" value="$query" />
+
+  <Header value="标注 A" />
+  <Text name="a_task_domain_conf" value="$a_task_domain_conf" />
+  <Text name="a_raw_ids" value="$a_raw_ids" />
+  <Text name="a_mapped_ids" value="$a_mapped_ids" />
+  <Text name="a_unresolved" value="$a_unresolved" />
+  <Text name="a_aliases" value="$a_aliases" />
+  <Text name="a_notes" value="$a_notes" />
+
+  <Header value="标注 B" />
+  <Text name="b_task_domain_conf" value="$b_task_domain_conf" />
+  <Text name="b_raw_ids" value="$b_raw_ids" />
+  <Text name="b_mapped_ids" value="$b_mapped_ids" />
+  <Text name="b_unresolved" value="$b_unresolved" />
+  <Text name="b_aliases" value="$b_aliases" />
+  <Text name="b_notes" value="$b_notes" />
+
+  <Header value="1. 仲裁决定（单选）" />
+  <Choices name="decision" toName="query" choice="single" required="true">
+    <Choice value="use_a" />
+    <Choice value="use_b" />
+    <Choice value="merge_a_b" />
+    <Choice value="replace_with_new" />
+    <Choice value="catalog_gap" />
+  </Choices>
+
+  <Header value="2. 最终期望概念（必填）" />
+  <TextArea name="expected_ids" toName="query" required="true" rows="3"
+    placeholder="例如: se.http_caching, se.cache_control" />
+
+  <Header value="3. 任务类型（单选）" />
+  <Choices name="task" toName="query" choice="single" required="true">
+    <Choice value="one_to_one" />
+    <Choice value="one_to_many" />
+    <Choice value="n_to_one" />
+    <Choice value="disambiguation" />
+    <Choice value="reverse_search" />
+  </Choices>
+
+  <Header value="4. 领域（单选）" />
+  <Choices name="domain" toName="query" choice="single" required="true">
+    <Choice value="ai_agent" />
+    <Choice value="software_engineering" />
+    <Choice value="frontend_architecture" />
+    <Choice value="visual_design" />
+    <Choice value="ui_ux" />
+    <Choice value="community_slang" />
+    <Choice value="multiple" />
+    <Choice value="unknown" />
+  </Choices>
+
+  <Header value="5. 置信度" />
+  <Choices name="confidence" toName="query" choice="single" required="true">
+    <Choice value="high" />
+    <Choice value="medium" />
+    <Choice value="low" />
+  </Choices>
+
+  <Header value="6. 仲裁理由 / 备注" />
+  <TextArea name="notes" toName="query" required="false" rows="3" />
+</View>

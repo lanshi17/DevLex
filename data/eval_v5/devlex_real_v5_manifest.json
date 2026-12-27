@@ -1,0 +1,40 @@
+{
+  "dataset": "DevLex-Real-v5",
+  "status": "benchmark_prepared_pending_adjudication",
+  "source_dual_annotations": "/mnt/data/Projects/OpenSource/Admin/DevLex/data/eval_v4/devlex_real_dual_annotations.jsonl",
+  "source_eval": "/mnt/data/Projects/OpenSource/Admin/DevLex/data/eval_v4/devlex_real_eval.jsonl",
+  "source_queries": 500,
+  "eval_ready_all": 326,
+  "eval_ready_agreed_only": 138,
+  "eval_ready_both_mapped": 217,
+  "adjudication_queue": 188,
+  "adjudication_breakdown": {
+    "both_mapped_conflicts": 79,
+    "single_annotator_mapped": 109
+  },
+  "catalog_gap_queue": 174,
+  "merge_status_counts": {
+    "agreed": 138,
+    "partial_overlap_needs_adjudication": 59,
+    "disjoint_needs_adjudication": 20,
+    "single_annotator_mapped": 109,
+    "out_of_taxonomy_only": 174
+  },
+  "recommended_primary_eval": "devlex_real_v5_eval_agreed_only.jsonl",
+  "recommended_sensitivity_eval": [
+    "devlex_real_v5_eval_both_mapped.jsonl",
+    "devlex_real_v5_eval_all.jsonl"
+  ],
+  "warnings": [
+    "agreed_only has 138 queries; all has 326; both_mapped has 217.",
+    "79 both-mapped conflicts and 109 single-annotator-mapped rows need adjudication before expanding the clean core.",
+    "174 out-of-taxonomy rows require catalog expansion or relabeling; keep them separate from taxonomy-constrained recall."
+  ],
+  "outputs": {
+    "adjudication_queue": "devlex_real_v5_adjudication_queue.jsonl",
+    "catalog_gap_queue": "devlex_real_v5_catalog_gap_queue.jsonl",
+    "eval_all": "devlex_real_v5_eval_all.jsonl",
+    "eval_agreed_only": "devlex_real_v5_eval_agreed_only.jsonl",
+    "eval_both_mapped": "devlex_real_v5_eval_both_mapped.jsonl"
+  }
+}

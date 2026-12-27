@@ -248,10 +248,24 @@ files are in `artifacts/eval/ai_vague_300/`; the stress-test queries are in
   - `python/devlex_ml/build_v3_ext_catalog.py`: builds `data/concepts_v3_ext/`
     (3,028 concepts = v3 3,000 + 28 high-frequency human-proposed concepts and
     43 aliases) without modifying the reproducible v3 baseline.
-  - `docs/v4-evaluation-implementation-path.md`: sourced roadmap for strong-LLM
-    API baselines (Inspect AI / Promptfoo / lm-eval), real coding-agent tasks
-    (SWE-bench Verified/Multimodal, SWE-smith, Terminal-Bench, Design2Code), and
-    human/LLM blind evaluation (Label Studio, Arena-Hard-Auto, Bradley-Terry).
+- `docs/v4-evaluation-implementation-path.md`: sourced roadmap for strong-LLM
+  API baselines (Inspect AI / Promptfoo / lm-eval), real coding-agent tasks
+  (SWE-bench Verified/Multimodal, SWE-smith, Terminal-Bench, Design2Code), and
+  human/LLM blind evaluation (Label Studio, Arena-Hard-Auto, Bradley-Terry).
+- `docs/v5-research-plan.md`: v5 plan grounded in v4 evidence — frozen
+  DevLex-Real-v5 splits, strong-LLM API baseline, real Coding Agent blind A/B,
+  controlled Qwen0.6B v5 ablations, and 3,028-concept end-to-end ONNX packaging.
+- `python/devlex_ml/prepare_v5_benchmark.py` + `data/eval_v5/`: frozen v5
+  benchmark splits (138 agreed-only core / 217 both-mapped / 326 all),
+  adjudication queue (188 rows) and catalog-gap queue (174 rows).
+- `python/devlex_ml/build_adjudication_labelstudio.py`: local-only generator for
+  `data/eval_v5/labelstudio_adjudication_tasks.json` (188 tasks),
+  `labelstudio_adjudication_config.xml`, and
+  `labelstudio_adjudication_project.json` (not uploaded).
+- `tests/mock_openai_server.py`: local OpenAI-compatible mock server used by
+  `test_strong_llm_baseline_with_mock_openai_server` to test the full
+  `eval_llm_baseline.py` CLI over HTTP (zero-shot/few-shot/RAG, repeats,
+  cost/latency, auth, schema, and prompt checks).
 
 ### v4 experiment results summary (2026-12-27)
 
