@@ -19,16 +19,30 @@ MCP (`resolve_term`) stack.
   `frontend_architecture`, `visual_design`, `ui_ux`, `community_slang`, 300 total).
 - `data/concepts_v3/` — default v3 catalog (3,000 concepts = 300 verified + 2,700
   web-extracted candidates; 500/domain; every entry enriched and schema-valid).
+- `data/concepts_v3_ext/` — v3_ext extension catalog (3,028 concepts; adds 28
+  high-frequency human-annotated concepts and 43 aliases for DevLex-Real remapping).
 - `data/eval_v3/` — 3,000-concept / 15,000-query Qwen4-35B AI vague benchmark.
+- `data/eval_v4/` — DevLex-Real silver seed (343 real Stack Overflow titles) and
+  500-query dual-annotation template with Cohen's κ merge tooling.
 - `data/training/` — generated contrastive triplets (`train.jsonl`, `val.jsonl`,
   `eval_benchmark.jsonl`, `dataset_stats.json`) with 35/25/20/10/10 ratios and hard negatives.
 - `python/devlex_ml/` — PEFT LoRA fine-tuning/evaluation and production hybrid retrieval
   (`build_dataset.py`, `train_encoder.py`, `eval_encoder.py`, `export_adapter.py`,
+  `distill_teacher_scores.py`, `multi_concept.py`, `clean_v3_catalog.py`,
+  `eval_e3.py`, `build_devlex_real.py`, `eval_llm_baseline.py`,
+  `agent_ab_eval.py`, `export_onnx_mrl.py`, `onnx_encoder.py`,
+  `upload_devlex_real_to_labelstudio.py`, `import_devlex_real_annotations.py`,
+  `build_v3_ext_catalog.py`,
   `catalog.py` profiles/tiers, `index_sqlite.py`, `retriever.py`),
   SQLite FTS5 + Dense indexer/retriever (`index_sqlite.py`, `retriever.py`), and JSON-RPC
   stdio MCP server (`mcp_server.py` exposing `resolve_term`).
 - `cluster/` — `peft-cluster-finetuning` Slurm config (`config.yaml`), resource plan
-  (`resource_plan.json`), and syntax-verified Slurm batch script (`job.sbatch`) for `furong`.
+  (`resource_plan.json`), syntax-verified Slurm batch scripts (`job.sbatch`,
+  `devlex_v4_experiment_template.sbatch`), and v3/v4 experiment configs for `furong`.
+- `docs/v4-research-plan.md` — v4 GP-CRA / ORCP / MRL-ListKD research and
+  experiment plan.
+- `docs/v4-evaluation-implementation-path.md` — sourced implementation path for
+  strong-LLM API baselines, real coding-agent task generation, and blind evaluation.
 - `tests/test_devlex_ml.py` — Python unit/integration test suite.
 - `artifacts/` (gitignored) — trained LoRA checkpoints, adapters, eval reports, `devlex.sqlite`.
 - `Cargo.toml` / `Cargo.lock` — Rust package metadata and committed lockfile.

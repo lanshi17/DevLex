@@ -52,6 +52,11 @@ RESOLVE_TERM_TOOL: dict[str, Any] = {
                 "maximum": 15,
                 "default": 5,
             },
+            "strategy": {
+                "type": "string",
+                "enum": ["topk", "mmr", "residual"],
+                "description": "Optional multi-concept selection strategy ('residual' enables ORCP 1:N decomposition).",
+            },
         },
         "required": ["query"],
     },
@@ -105,6 +110,7 @@ class DevLexMCPServer:
                     domain=arguments.get("domain"),
                     mode=str(arguments.get("mode", "resolve")),
                     top_k=int(arguments.get("top_k", 5)),
+                    multi_concept_strategy=arguments.get("strategy"),
                 )
             except Exception as exc:
                 return {
@@ -158,6 +164,14 @@ def main() -> None:
     )
     parser.add_argument("--no-reranker", action="store_true", help="Disable reranking.")
     parser.add_argument("--candidate-k", type=int, default=30, help="Candidates retrieved before reranking.")
+    parser.add_argument("--dense-dim", type=int, default=None, help="Stored MRL prefix dimension (128/256/512/1024).")
+    parser.add_argument("--onnx-model-dir", default=None, help="Optional exported ONNX encoder directory.")
+    parser.add_argument(
+        "--multi-concept-strategy",
+        choices=["topk", "mmr", "residual"],
+        default="topk",
+        help="Default multi-concept selection strategy (topk, mmr, or ORCP residual).",
+    )
     parser.add_argument("--device", default=None)
     args = parser.parse_args()
     retriever = DevLexRetriever(
@@ -166,6 +180,9 @@ def main() -> None:
         device=args.device,
         reranker_model=None if args.no_reranker else args.reranker_model,
         candidate_k=args.candidate_k,
+        multi_concept_strategy=args.multi_concept_strategy,
+        dense_dim=args.dense_dim,
+        onnx_model_dir=args.onnx_model_dir,
     )
     try:
         DevLexMCPServer(retriever).serve_stdio()

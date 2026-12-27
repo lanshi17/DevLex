@@ -1,10 +1,13 @@
 # DevLex Fine-Tuned Embedding Adapters — Comparative Evaluation Technical Report
 
 **Date:** 2026-12-23  
+**v4 update:** 2026-12-27 — follow-up v4 study (3,000-concept AI vague 15k, GP-CRA/CAM/ORCP/MRL-ListKD ablations, 500-query human dual-annotated DevLex-Real benchmark, and INT8 ONNX deployment) is summarized in [docs/v4-experiment-report.md](v4-experiment-report.md).
 **Evaluation artifacts:** [https://huggingface.co/datasets/lanshi/devlex-eval-results](https://huggingface.co/datasets/lanshi/devlex-eval-results)  
 **Model collection:** [DevLex Fine-tuned Adapters](https://huggingface.co/collections/lanshi/devlex-fine-tuned-adapters-6b2a7f4206b3e853ed4f6fb3)
 
 ## Executive summary
+
+> **v4 update (2026-12-27):** The v4 study extends evaluation beyond the 300-concept v2 benchmark. On the 3,000-concept / 15,000-query AI vague set, the existing Nemotron-8B v3 adapter remains the strongest overall R@1 (0.7238), while GP-CRA substantially reduces geometry drift (0.4348 → 0.2236) and improves unseen-concept R@1 over frozen-base (0.5721 → 0.6123); on Qwen3-Embedding-0.6B, CAM+ListKD (no MRL) reaches the best R@1 (0.5843). ORCP preserves Top-1 exactly while giving small multi-concept/NDCG gains; sweep shows `stop_ratio=0.35` restores cardinality F1 from 0.1328 to 0.5016. A 500-query human dual-annotated DevLex-Real benchmark yields 326 in-taxonomy evaluation queries after v3_ext catalog expansion (3,000 → 3,028 concepts; mapped token coverage 27.49% → 45.14%). On DevLex-Real, Nemotron-8B E0-v3 (R@1 0.6779) and Qwen0.6B GP-CRA (0.6595) lead their model families, revealing a distinct real-query ranking vs the synthetic set. ONNX INT8 exports cut CPU latency from 58.29ms to 25.99ms with 0.8197 mean cosine agreement. Full tables, protocols, and caveats are in [v4-experiment-report.md](v4-experiment-report.md).
 
 This report compares nine fine-tuned DevLex PEFT LoRA adapters across two dataset generations and five base encoder families: `multilingual-e5-small`, `Harrier-OSS-v1-0.6B`, `Qwen3-Embedding-0.6B`, `Qwen3-Embedding-4B`, and `Nemotron-3-Embed-8B-BF16`. All nine adapters were evaluated on a shared **720-query / 300-concept** v2 benchmark with 4,612 validation queries using the same dense-retrieval evaluation code and the same 300-concept catalog. The five v1 adapters were cross-evaluated on this v2 benchmark (Slurm Job 416586 on GPU1, 00:08:27); the four v2 adapters reuse their final v2 evaluation runs. Shared base models produce identical base R@1 across independent evaluations, confirming protocol consistency.
 
@@ -206,4 +209,3 @@ On this 60-query benchmark, Qwen3-Reranker-0.6B improved NDCG@5 (Harrier 0.9728�
 | Nemotron-8B v1 | 0.9167 | 0.9333 | 0.9861 | 0.9583 | 0.9611 |
 | Qwen3-0.6B v1 | 0.9000 | 0.9417 | 0.9806 | 0.9583 | 0.9569 |
 | e5-small v1 | 0.8833 | 0.9417 | 0.9750 | 0.9333 | 0.9472 |
-

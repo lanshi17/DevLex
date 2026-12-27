@@ -1,0 +1,13 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "project_id": 132,
+  "project_title": "DevLex-Real 术语双标盲标 v1（500 条）",
+  "created": true,
+  "imported_now": true,
+  "task_count": 500,
+  "finished_task_number": 0,
+  "total_annotations_number": 0,
+  "maximum_annotations": 2,
+  "overlap_cohort_percentage": 100,
+  "project_url": "http://127.0.0.1:8080/projects/132"
+}

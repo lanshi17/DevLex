@@ -29,7 +29,8 @@ from devlex_ml.catalog import (
     repo_root,
 )
 from devlex_ml.eval_encoder import encode_texts
-from devlex_ml.index_sqlite import cjk_tokenize, unpack_f32
+from devlex_ml.index_sqlite import cjk_tokenize, unpack_f32, unpack_int8
+from devlex_ml.multi_concept import ORCPConfig, build_concept_graph, select_multi_concepts
 from devlex_ml.reranker import load_reranker
 from devlex_ml.train_encoder import pooling_for_family
 
@@ -46,6 +47,10 @@ class DevLexRetriever:
         reranker: Any | None = None,
         reranker_model: str | None = None,
         candidate_k: int = 30,
+        multi_concept_strategy: str = "topk",
+        orcp_config: ORCPConfig | None = None,
+        dense_dim: int | None = None,
+        onnx_model_dir: str | Path | None = None,
     ) -> None:
         self.db_path = Path(db_path)
         if not self.db_path.is_file():
@@ -80,13 +85,40 @@ class DevLexRetriever:
 
         self.emb_ids: list[str] = []
         vecs: list[list[float]] = []
-        for row in self.conn.execute("SELECT concept_id, vector FROM concept_embeddings"):
-            self.emb_ids.append(row["concept_id"])
-            vecs.append(unpack_f32(row["vector"]))
+        self.dense_dim = dense_dim
+        mrl_loaded = False
+        if dense_dim is not None:
+            try:
+                mrl_rows = self.conn.execute(
+                    "SELECT concept_id, dtype, scale, vector FROM concept_embeddings_mrl WHERE dim = ?",
+                    (int(dense_dim),),
+                ).fetchall()
+            except sqlite3.OperationalError:
+                mrl_rows = []
+            if mrl_rows:
+                for row in mrl_rows:
+                    self.emb_ids.append(row["concept_id"])
+                    if row["dtype"] == "int8":
+                        vecs.append(unpack_int8(row["vector"], row["scale"] or 1.0))
+                    else:
+                        vecs.append(unpack_f32(row["vector"]))
+                mrl_loaded = True
+        if not mrl_loaded:
+            for row in self.conn.execute("SELECT concept_id, vector FROM concept_embeddings"):
+                self.emb_ids.append(row["concept_id"])
+                vecs.append(unpack_f32(row["vector"]))
+            self.dense_dim = None
+        self.emb_id_to_idx = {cid: idx for idx, cid in enumerate(self.emb_ids)}
         self.emb_matrix = torch.tensor(vecs, dtype=torch.float32) if vecs else None
+        self.related_adj, self.confusable_adj = build_concept_graph(self.concepts)
+        if orcp_config is not None:
+            self.orcp_config = orcp_config
+        else:
+            self.orcp_config = ORCPConfig(strategy=multi_concept_strategy)
 
         self.tokenizer = None
         self.model = None
+        self.onnx_encoder = None
         self.family = "e5"
         self.pooling = "mean"
         self.device = torch.device(device) if device else torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -95,18 +127,24 @@ class DevLexRetriever:
             ad = str(adapter_dir) if adapter_dir else (self.meta.get("adapter_dir") or None)
             self.family = detect_model_family(bm)
             self.pooling = pooling_for_family(self.family)
-            self.tokenizer = AutoTokenizer.from_pretrained(bm)
-            if self.family == "qwen3":
-                self.tokenizer.padding_side = "left"
-                if self.tokenizer.pad_token is None and self.tokenizer.eos_token is not None:
-                    self.tokenizer.pad_token = self.tokenizer.eos_token
-            load_kwargs: dict[str, Any] = {}
-            if self.device.type == "cuda" and torch.cuda.is_bf16_supported():
-                load_kwargs["dtype"] = torch.bfloat16
-            model = AutoModel.from_pretrained(bm, **load_kwargs).to(self.device)
-            if ad:
-                model = PeftModel.from_pretrained(model, ad).to(self.device)
-            self.model = model.eval()
+            onnx_dir = onnx_model_dir or self.meta.get("onnx_model_dir") or None
+            if onnx_dir:
+                from devlex_ml.onnx_encoder import OnnxEncoder
+
+                self.onnx_encoder = OnnxEncoder(onnx_dir)
+            else:
+                self.tokenizer = AutoTokenizer.from_pretrained(bm)
+                if self.family == "qwen3":
+                    self.tokenizer.padding_side = "left"
+                    if self.tokenizer.pad_token is None and self.tokenizer.eos_token is not None:
+                        self.tokenizer.pad_token = self.tokenizer.eos_token
+                load_kwargs: dict[str, Any] = {}
+                if self.device.type == "cuda" and torch.cuda.is_bf16_supported():
+                    load_kwargs["dtype"] = torch.bfloat16
+                model = AutoModel.from_pretrained(bm, **load_kwargs).to(self.device)
+                if ad:
+                    model = PeftModel.from_pretrained(model, ad).to(self.device)
+                self.model = model.eval()
         self.candidate_k = max(1, int(candidate_k))
         if reranker is not None and reranker_model is not None:
             raise ValueError("Pass either reranker or reranker_model, not both")
@@ -156,11 +194,29 @@ class DevLexRetriever:
             return []
         return [(r["concept_id"], float(-r["score"])) for r in rows]
 
-    def _dense_search(self, query: str, domain: str | None, mode: str, limit: int = 25) -> list[tuple[str, float]]:
+    def _encode_query(self, query: str, domain: str | None, mode: str) -> torch.Tensor | None:
+        if self.onnx_encoder is not None and self.emb_matrix is not None:
+            q_text = format_query_for_model(query, domain=domain, mode=mode, family=self.family)
+            return self.onnx_encoder.encode_texts([q_text], output_dim=self.dense_dim)[0]
         if self.model is None or self.tokenizer is None or self.emb_matrix is None:
-            return []
+            return None
         q_text = format_query_for_model(query, domain=domain, mode=mode, family=self.family)
-        q_emb = encode_texts(self.model, self.tokenizer, [q_text], self.device, pooling=self.pooling)[0]
+        return encode_texts(self.model, self.tokenizer, [q_text], self.device, pooling=self.pooling)[0]
+
+    def _dense_search(
+        self,
+        query: str,
+        domain: str | None,
+        mode: str,
+        limit: int = 25,
+        q_emb: torch.Tensor | None = None,
+    ) -> list[tuple[str, float]]:
+        if self.emb_matrix is None:
+            return []
+        if q_emb is None:
+            q_emb = self._encode_query(query, domain, mode)
+        if q_emb is None:
+            return []
         sims = torch.matmul(self.emb_matrix, q_emb).tolist()
         scored = [
             (cid, float(s))
@@ -197,6 +253,7 @@ class DevLexRetriever:
         domain: str | None = None,
         mode: str = "resolve",
         top_k: int = 5,
+        multi_concept_strategy: str | None = None,
     ) -> dict[str, Any]:
         if domain and domain not in DOMAINS:
             raise ValueError(f"Unknown domain {domain!r}; expected one of {sorted(DOMAINS)}")
@@ -204,7 +261,8 @@ class DevLexRetriever:
         search_limit = max(top_k, self.candidate_k)
         q_norm = query.strip().lower()
 
-        dense_hits = self._dense_search(query, domain, mode, limit=search_limit)
+        q_emb = self._encode_query(query, domain, mode)
+        dense_hits = self._dense_search(query, domain, mode, limit=search_limit, q_emb=q_emb)
         fts_hits = self._fts_search(query, domain, limit=search_limit)
 
         dense_rank = {cid: idx + 1 for idx, (cid, _) in enumerate(dense_hits)}
@@ -250,13 +308,58 @@ class DevLexRetriever:
             fused_rank = {cid: idx for idx, (cid, _) in enumerate(fused)}
             pool.sort(key=lambda item: (rerank_scores[item[0]], -fused_rank[item[0]]), reverse=True)
             fused = pool + fused[len(pool) :]
-        top = fused[:top_k]
+
+        pool_items = fused[:search_limit]
+        pool_cids = [cid for cid, _ in pool_items]
+        pool_priors = [
+            float(rerank_scores[cid]) if cid in rerank_scores else float(sc)
+            for cid, sc in pool_items
+        ]
+
+        cfg = (
+            ORCPConfig(
+                strategy=multi_concept_strategy,
+                alpha=self.orcp_config.alpha,
+                beta=self.orcp_config.beta,
+                gamma_rel=self.orcp_config.gamma_rel,
+                gamma_conf=self.orcp_config.gamma_conf,
+                lambda_red=self.orcp_config.lambda_red,
+                stop_ratio=self.orcp_config.stop_ratio,
+                mmr_lambda=self.orcp_config.mmr_lambda,
+                use_graph=self.orcp_config.use_graph,
+            )
+            if multi_concept_strategy is not None
+            else self.orcp_config
+        )
+        pool_embs = None
+        if (
+            q_emb is not None
+            and self.emb_matrix is not None
+            and pool_cids
+            and all(cid in self.emb_id_to_idx for cid in pool_cids)
+        ):
+            idx_list = [self.emb_id_to_idx[cid] for cid in pool_cids]
+            pool_embs = self.emb_matrix[idx_list]
+
+        selection = select_multi_concepts(
+            q_emb,
+            pool_cids,
+            pool_embs,
+            pool_priors,
+            top_k=top_k,
+            related_adj=self.related_adj,
+            confusable_adj=self.confusable_adj,
+            mode=mode,
+            config=cfg,
+        )
 
         results: list[dict[str, Any]] = []
         reverse_keywords: list[str] = []
         seen_kw: set[str] = set()
 
-        for cid, score in top:
+        for sel in selection["selected"]:
+            cid = sel["concept_id"]
+            score = sel["score"]
             c = self.concepts[cid]
             for kw in c["search_keywords"]:
                 if kw.lower() not in seen_kw:
@@ -277,6 +380,8 @@ class DevLexRetriever:
                         "fts_bm25": round(fts_score[cid], 4) if cid in fts_score else None,
                         "exact_match": cid in exact_hits,
                         "rerank_score": round(rerank_scores[cid], 4) if cid in rerank_scores else None,
+                        "residual_sim": round(sel["residual_sim"], 4) if sel["residual_sim"] is not None else None,
+                        "graph_adjustment": round(sel["graph_adjustment"], 4),
                     },
                     "definition": c["definition"],
                     "aliases": c["aliases"],
@@ -288,12 +393,32 @@ class DevLexRetriever:
                 }
             )
 
+        disambiguation_warnings = [
+            {
+                "concept_id": w["concept_id"],
+                "canonical_term": self.concepts[w["concept_id"]]["canonical_term"],
+                "chinese_term": self.concepts[w["concept_id"]]["chinese_term"],
+                "confused_with": w["confused_with"],
+                "disambiguation": self.concepts[w["concept_id"]].get("disambiguation", ""),
+            }
+            for w in selection["suppressed_confusables"]
+            if w["concept_id"] in self.concepts
+        ]
+
         payload: dict[str, Any] = {
             "query": query,
             "mode": mode,
             "domain_filter": domain,
-            "retriever": "hybrid_dense_fts5" if self.model is not None else "fts5_only",
+            "retriever": (
+                "hybrid_dense_fts5"
+                if (self.model is not None or self.onnx_encoder is not None)
+                else "fts5_only"
+            ),
             "reranker": self.reranker_name,
+            "multi_concept_strategy": selection["strategy"],
+            "intent_cardinality": selection["intent_cardinality"],
+            "primary_count": selection["primary_count"],
+            "disambiguation_warnings": disambiguation_warnings,
             "catalog_concepts": int(self.meta.get("concepts_count", len(self.concepts))),
             "results": results,
         }
@@ -320,12 +445,23 @@ def main() -> None:
     )
     parser.add_argument("--no-reranker", action="store_true", help="Disable reranking.")
     parser.add_argument("--candidate-k", type=int, default=30, help="Candidates retrieved before reranking.")
+    parser.add_argument("--dense-dim", type=int, default=None, help="Use a stored MRL prefix dimension.")
+    parser.add_argument("--onnx-model-dir", default=None, help="Use an exported ONNX encoder directory.")
+    parser.add_argument(
+        "--multi-concept-strategy",
+        choices=["topk", "mmr", "residual"],
+        default="topk",
+        help="Multi-concept selection strategy (topk, mmr, or ORCP residual).",
+    )
     args = parser.parse_args()
     ret = DevLexRetriever(
         args.db,
         enable_dense=not args.fts_only,
         reranker_model=None if args.no_reranker else args.reranker_model,
         candidate_k=args.candidate_k,
+        multi_concept_strategy=args.multi_concept_strategy,
+        dense_dim=args.dense_dim,
+        onnx_model_dir=args.onnx_model_dir,
     )
     try:
         out = ret.resolve(args.query, domain=args.domain, mode=args.mode, top_k=args.top_k)

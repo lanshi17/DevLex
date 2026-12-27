@@ -1,0 +1,263 @@
+{
+  "queries": 500,
+  "annotation_pairs": 1000,
+  "mapped_coverage": 0.4514,
+  "mapped_tokens": 711,
+  "total_tokens": 1575,
+  "mapping_methods": {
+    "exact_id": 391,
+    "term_domain_match": 164,
+    "term_unique": 61,
+    "unresolved": 864,
+    "explicit_override": 14,
+    "suffix_domain_match": 40,
+    "suffix_unique": 41
+  },
+  "merge_status_counts": {
+    "agreed": 138,
+    "partial_overlap_needs_adjudication": 59,
+    "disjoint_needs_adjudication": 20,
+    "single_annotator_mapped": 109,
+    "out_of_taxonomy_only": 174
+  },
+  "in_taxonomy_queries": 326,
+  "both_annotators_mapped_queries": 217,
+  "task_agreement_rate": 0.7,
+  "domain_agreement_rate": 0.984,
+  "raw_agreement": {
+    "n_queries": 500,
+    "exact_match_rate": 0.254,
+    "cohen_kappa_exact": 0.253409,
+    "cohen_kappa_per_concept": 0.433288,
+    "mean_jaccard": 0.389233
+  },
+  "mapped_agreement": {
+    "n_queries": 500,
+    "exact_match_rate": 0.624,
+    "cohen_kappa_exact": 0.521755,
+    "cohen_kappa_per_concept": 0.652398,
+    "mean_jaccard": 0.681333
+  },
+  "mapped_agreement_in_taxonomy_queries": {
+    "n_queries": 326,
+    "exact_match_rate": 0.423313,
+    "cohen_kappa_exact": 0.399549,
+    "cohen_kappa_per_concept": 0.651499,
+    "mean_jaccard": 0.511247
+  },
+  "mapped_agreement_both_mapped": {
+    "n_queries": 217,
+    "exact_match_rate": 0.635945,
+    "cohen_kappa_exact": 0.629741,
+    "cohen_kappa_per_concept": 0.791418,
+    "mean_jaccard": 0.768049
+  },
+  "top_unresolved_labels": [
+    [
+      "se.cache_optimization",
+      2
+    ],
+    [
+      "se.builder_pattern",
+      2
+    ],
+    [
+      "se.code_coverage",
+      2
+    ],
+    [
+      "se.gradle_cache",
+      2
+    ],
+    [
+      "se.internal_access_modifier",
+      2
+    ],
+    [
+      "se.unit_test_naming",
+      2
+    ],
+    [
+      "se.functional_test",
+      2
+    ],
+    [
+      "ux.navigation_drawer",
+      2
+    ],
+    [
+      "se.domain_service",
+      2
+    ],
+    [
+      "se.application_service",
+      2
+    ],
+    [
+      "se.mock_framework",
+      2
+    ],
+    [
+      "se.unit_test_framework",
+      2
+    ],
+    [
+      "se.dead_code_detection",
+      2
+    ],
+    [
+      "se.database_design_patterns",
+      2
+    ],
+    [
+      "se.logger_mocking",
+      2
+    ],
+    [
+      "se.soa",
+      2
+    ],
+    [
+      "se.state_pattern",
+      2
+    ],
+    [
+      "se.graphql",
+      2
+    ],
+    [
+      "se.factory_method_pattern",
+      2
+    ],
+    [
+      "se.nunit",
+      2
+    ],
+    [
+      "se.microservice_orchestration",
+      2
+    ],
+    [
+      "se.no_cache",
+      2
+    ],
+    [
+      "se.must_revalidate",
+      2
+    ],
+    [
+      "se.http_status_code",
+      2
+    ],
+    [
+      "se.not_modified",
+      2
+    ],
+    [
+      "se.cache_clearing",
+      2
+    ],
+    [
+      "se.template_cache",
+      2
+    ],
+    [
+      "se.view_cache",
+      2
+    ],
+    [
+      "se.buffer_memory",
+      2
+    ],
+    [
+      "se.cache_memory",
+      2
+    ],
+    [
+      "se.spring_cache",
+      2
+    ],
+    [
+      "se.decorator_pattern",
+      2
+    ],
+    [
+      "se.write_back_cache",
+      2
+    ],
+    [
+      "se.write_through_cache",
+      2
+    ],
+    [
+      "se.mysql_query_cache",
+      2
+    ],
+    [
+      "ai.embedding_lookup",
+      2
+    ],
+    [
+      "se.apc_cache",
+      2
+    ],
+    [
+      "se.event_listener",
+      2
+    ],
+    [
+      "ai.punctuation_removal",
+      2
+    ],
+    [
+      "se.foreign_key",
+      2
+    ],
+    [
+      "se.ci_cd_cache",
+      2
+    ],
+    [
+      "se.database_join",
+      2
+    ],
+    [
+      "se.webview_cache",
+      2
+    ],
+    [
+      "se.jit_compilation",
+      2
+    ],
+    [
+      "se.code_refactoring",
+      2
+    ],
+    [
+      "se.elixir",
+      2
+    ],
+    [
+      "se.compiler_optimization",
+      2
+    ],
+    [
+      "se.docker_build_cache",
+      2
+    ],
+    [
+      "se.back_forward_cache",
+      2
+    ],
+    [
+      "se.npm_cache",
+      2
+    ]
+  ],
+  "outputs": {
+    "dual_annotations": "devlex_real_dual_annotations.jsonl",
+    "eval_rows": 326,
+    "agreed_rows": 138,
+    "disagreement_or_unmapped_rows": 362
+  }
+}

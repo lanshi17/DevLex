@@ -1,0 +1,66 @@
+{
+  "total_concepts": 3000,
+  "translation_fixes": {
+    "fe.advance_measure": {
+      "old": "提前措施",
+      "new": "字宽推进量"
+    },
+    "se.composition": {
+      "old": "成分",
+      "new": "构图/构成"
+    },
+    "visual.widow_orphan": {
+      "old": "寡妇/孤儿",
+      "new": "孤行/寡行"
+    },
+    "visual.scale": {
+      "old": "规模",
+      "new": "比例/尺度"
+    }
+  },
+  "definition_fixes": [
+    "se.composition"
+  ],
+  "aliases": {
+    "removed": 261,
+    "removed_by_reason": {
+      "duplicate": 11,
+      "sentence_like": 13,
+      "foreign": 220,
+      "too_long": 17
+    }
+  },
+  "slang": {
+    "removed": 0,
+    "removed_by_reason": {}
+  },
+  "search_keywords": {
+    "removed": 95,
+    "removed_by_reason": {
+      "duplicate": 91,
+      "sentence_like": 4
+    }
+  },
+  "template_fallback_slang_filled": 360,
+  "relations": {
+    "related_terms": {
+      "refs_before": 8960,
+      "unresolved_removed": 23,
+      "cross_domain_removed": 94,
+      "lower_similarity_removed": 38,
+      "selected_edges": 7471,
+      "truncated": 1155,
+      "refs_after": 13787
+    },
+    "confusable_terms": {
+      "refs_before": 5998,
+      "unresolved_removed": 137,
+      "cross_domain_removed": 74,
+      "lower_similarity_removed": 19,
+      "selected_edges": 4615,
+      "truncated": 444,
+      "refs_after": 8786
+    }
+  },
+  "dry_run": false
+}

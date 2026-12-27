@@ -39,7 +39,15 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, Dataset, DistributedSampler
 from transformers import AutoModel, AutoTokenizer, get_cosine_schedule_with_warmup
 
-from devlex_ml.catalog import DEFAULT_EMBEDDING_MODEL, detect_model_family, format_query_for_model
+from devlex_ml.catalog import (
+    DEFAULT_EMBEDDING_MODEL,
+    detect_model_family,
+    format_passage_for_model,
+    format_query_for_model,
+    load_concepts,
+    repo_root,
+)
+from devlex_ml.multi_concept import build_concept_graph
 
 
 def pool_and_normalize(
@@ -91,11 +99,80 @@ def _strip_e5_prefix(text: str) -> str:
     return text
 
 
+def slice_and_normalize(emb: torch.Tensor, dim: int) -> torch.Tensor:
+    """Matryoshka prefix slice followed by L2 re-normalization."""
+    if dim <= 0 or dim >= emb.size(-1):
+        return emb
+    return F.normalize(emb[..., :dim], p=2, dim=-1)
+
+
+def resolve_mrl_specs(
+    hidden_dim: int,
+    matryoshka_dims: list[int] | None,
+    matryoshka_weights: list[float] | None = None,
+) -> list[tuple[int, float]]:
+    """Return normalized ``[(dim, weight), ...]`` schedule for Matryoshka training."""
+    if not matryoshka_dims:
+        return [(int(hidden_dim), 1.0)]
+    paired: list[tuple[int, float]] = []
+    seen: set[int] = set()
+    for idx, raw_d in enumerate(matryoshka_dims):
+        d = int(raw_d)
+        if d <= 0 or d > hidden_dim or d in seen:
+            continue
+        seen.add(d)
+        w = float(matryoshka_weights[idx]) if (matryoshka_weights and idx < len(matryoshka_weights)) else 1.0
+        paired.append((d, max(w, 0.0)))
+    if not paired:
+        return [(int(hidden_dim), 1.0)]
+    if hidden_dim not in seen:
+        paired.append((int(hidden_dim), 1.0))
+    total_w = sum(w for _, w in paired)
+    if total_w <= 0.0:
+        uniform = 1.0 / len(paired)
+        return [(d, uniform) for d, _ in paired]
+    return [(d, w / total_w) for d, w in paired]
+
+
+def load_teacher_score_cache(
+    path: str | Path,
+) -> tuple[dict[int, dict[str, Any]], dict[tuple[str, str], dict[str, Any]]]:
+    """Load offline teacher soft-ranking cache keyed by ``query_idx`` and ``(raw_query, concept_id)``."""
+    by_idx: dict[int, dict[str, Any]] = {}
+    by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    with Path(path).open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            if "query_idx" in row:
+                by_idx[int(row["query_idx"])] = row
+            raw_q = str(row.get("raw_query", ""))
+            cid = str(row.get("concept_id", ""))
+            if raw_q and cid:
+                by_key[(raw_q, cid)] = row
+    return by_idx, by_key
+
+
 class ContrastiveTripletDataset(Dataset):
-    def __init__(self, path: str | Path, num_hard_negatives: int = 1, family: str = "e5") -> None:
+    def __init__(
+        self,
+        path: str | Path,
+        num_hard_negatives: int = 1,
+        family: str = "e5",
+        confusable_adj: dict[str, set[str]] | None = None,
+        teacher_cache_by_idx: dict[int, dict[str, Any]] | None = None,
+        teacher_cache_by_key: dict[tuple[str, str], dict[str, Any]] | None = None,
+        distill_top_m: int = 16,
+    ) -> None:
         self.rows: list[dict[str, Any]] = []
         self.num_hard_negatives = num_hard_negatives
         self.family = family
+        self.confusable_adj = confusable_adj or {}
+        self.teacher_cache_by_idx = teacher_cache_by_idx or {}
+        self.teacher_cache_by_key = teacher_cache_by_key or {}
+        self.distill_top_m = max(2, int(distill_top_m))
         with Path(path).open("r", encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
@@ -107,31 +184,83 @@ class ContrastiveTripletDataset(Dataset):
 
     def __getitem__(self, idx: int) -> dict[str, Any]:
         r = self.rows[idx]
+        cid = str(r["concept_id"])
+        raw_q = str(r.get("raw_query") or _strip_e5_prefix(str(r["query"])))
         negs = list(r.get("hard_negatives") or [])[: self.num_hard_negatives]
+        raw_neg_ids = list(r.get("hard_negative_ids") or [])[: len(negs)]
+        neg_ids = [str(x) for x in raw_neg_ids] + [""] * max(0, len(negs) - len(raw_neg_ids))
+        category = str(r.get("category", ""))
+        conf_set = self.confusable_adj.get(cid, set())
+        neg_is_conf = [
+            (category == "confusable_contrast") or (bool(nid) and nid in conf_set)
+            for nid in neg_ids
+        ]
         if self.family == "e5":
             query = r["query"]
             positive = r["positive"]
         else:
-            raw_q = r.get("raw_query") or _strip_e5_prefix(r["query"])
-            dom_hint = r["domain"] if r.get("category") == "confusable_contrast" else None
+            dom_hint = r["domain"] if category == "confusable_contrast" else None
             query = format_query_for_model(raw_q, domain=dom_hint, mode=r.get("mode", "resolve"), family=self.family)
             positive = _strip_e5_prefix(r["positive"])
             negs = [_strip_e5_prefix(n) for n in negs]
+
+        distill_cids: list[str] = []
+        distill_scores: list[float] = []
+        t_row = self.teacher_cache_by_idx.get(idx)
+        if t_row is not None and str(t_row.get("concept_id", "")) != cid:
+            t_row = None
+        if t_row is None:
+            t_row = self.teacher_cache_by_key.get((raw_q, cid))
+        if t_row is not None:
+            raw_cids = [str(x) for x in (t_row.get("candidate_ids") or [])]
+            raw_scores = [float(x) for x in (t_row.get("teacher_scores") or [])]
+            if len(raw_cids) == len(raw_scores) and raw_cids:
+                # Always preserve gold positive first, then highest-scoring negatives up to distill_top_m
+                gold_pair = [(c, s) for c, s in zip(raw_cids, raw_scores) if c == cid]
+                other_pairs = sorted(
+                    [(c, s) for c, s in zip(raw_cids, raw_scores) if c != cid],
+                    key=lambda item: item[1],
+                    reverse=True,
+                )
+                chosen = (gold_pair[:1] + other_pairs)[: self.distill_top_m]
+                distill_cids = [c for c, _ in chosen]
+                distill_scores = [s for _, s in chosen]
+
         return {
             "query": query,
             "positive": positive,
             "hard_negatives": negs,
-            "concept_id": r["concept_id"],
+            "concept_id": cid,
+            "hard_negative_ids": neg_ids,
+            "hard_neg_is_confusable": neg_is_conf,
+            "distill_candidate_ids": distill_cids,
+            "distill_teacher_scores": distill_scores,
         }
 
 
-def make_collate_fn(tokenizer: Any, max_seq_length: int):
+def make_collate_fn(
+    tokenizer: Any,
+    max_seq_length: int,
+    concept_passage_map: dict[str, str] | None = None,
+):
+    passage_map = concept_passage_map or {}
+
     def collate(batch: list[dict[str, Any]]) -> dict[str, Any]:
         queries = [b["query"] for b in batch]
         positives = [b["positive"] for b in batch]
         hard_negs: list[str] = []
-        for b in batch:
-            hard_negs.extend(b["hard_negatives"])
+        hard_neg_concept_ids: list[str] = []
+        hard_neg_owner_idx: list[int] = []
+        hard_neg_is_confusable: list[bool] = []
+        for owner_i, b in enumerate(batch):
+            negs = b["hard_negatives"]
+            neg_ids = b.get("hard_negative_ids") or [""] * len(negs)
+            neg_conf = b.get("hard_neg_is_confusable") or [False] * len(negs)
+            for text, nid, is_c in zip(negs, neg_ids, neg_conf):
+                hard_negs.append(text)
+                hard_neg_concept_ids.append(nid)
+                hard_neg_owner_idx.append(owner_i)
+                hard_neg_is_confusable.append(bool(is_c))
 
         q_tok = tokenizer(
             queries,
@@ -158,11 +287,85 @@ def make_collate_fn(tokenizer: Any, max_seq_length: int):
             if hard_negs
             else None
         )
+
+        # Deduplicated teacher candidate passages across the batch (for MRL-ListKD)
+        distill_unique_cids: list[str] = []
+        distill_cid_to_u: dict[str, int] = {}
+        per_row_filtered: list[tuple[list[int], list[float], int]] = []
+        max_m = 0
+        for b in batch:
+            dcids = b.get("distill_candidate_ids") or []
+            dscores = b.get("distill_teacher_scores") or []
+            u_indices: list[int] = []
+            scores_f: list[float] = []
+            pos_slot = -1
+            for cid_i, sc_i in zip(dcids, dscores):
+                text = passage_map.get(cid_i)
+                if text is None and cid_i == b["concept_id"]:
+                    text = b["positive"]
+                if text is None:
+                    continue
+                if cid_i not in distill_cid_to_u:
+                    distill_cid_to_u[cid_i] = len(distill_unique_cids)
+                    distill_unique_cids.append(cid_i)
+                if cid_i == b["concept_id"] and pos_slot < 0:
+                    pos_slot = len(u_indices)
+                u_indices.append(distill_cid_to_u[cid_i])
+                scores_f.append(float(sc_i))
+            if len(u_indices) >= 2:
+                max_m = max(max_m, len(u_indices))
+                per_row_filtered.append((u_indices, scores_f, pos_slot))
+            else:
+                per_row_filtered.append(([], [], -1))
+
+        distill_payload: dict[str, Any] | None = None
+        if max_m >= 2 and distill_unique_cids:
+            bsz = len(batch)
+            cand_idx_t = torch.zeros((bsz, max_m), dtype=torch.long)
+            t_scores_t = torch.zeros((bsz, max_m), dtype=torch.float32)
+            cand_mask_t = torch.zeros((bsz, max_m), dtype=torch.bool)
+            pos_slot_t = torch.full((bsz,), -1, dtype=torch.long)
+            for row_i, (u_indices, scores_f, pos_slot) in enumerate(per_row_filtered):
+                if not u_indices:
+                    continue
+                m_i = len(u_indices)
+                cand_idx_t[row_i, :m_i] = torch.tensor(u_indices, dtype=torch.long)
+                t_scores_t[row_i, :m_i] = torch.tensor(scores_f, dtype=torch.float32)
+                cand_mask_t[row_i, :m_i] = True
+                pos_slot_t[row_i] = pos_slot
+
+            unique_texts = [
+                passage_map[cid_i]
+                if cid_i in passage_map
+                else next(b["positive"] for b in batch if b["concept_id"] == cid_i)
+                for cid_i in distill_unique_cids
+            ]
+            unique_tok = tokenizer(
+                unique_texts,
+                padding=True,
+                truncation=True,
+                max_length=max_seq_length,
+                return_tensors="pt",
+            )
+            distill_payload = {
+                "unique_tok": unique_tok,
+                "unique_cids": distill_unique_cids,
+                "cand_idx": cand_idx_t,
+                "teacher_scores": t_scores_t,
+                "cand_mask": cand_mask_t,
+                "pos_slot_idx": pos_slot_t,
+            }
+
         return {
             "q_tok": q_tok,
             "p_tok": p_tok,
             "n_tok": n_tok,
             "concept_ids": [b["concept_id"] for b in batch],
+            "hard_neg_concept_ids": hard_neg_concept_ids,
+            "hard_neg_owner_idx": hard_neg_owner_idx,
+            "hard_neg_is_confusable": hard_neg_is_confusable,
+            "hard_neg_texts": hard_negs,
+            "distill": distill_payload,
         }
 
     return collate
@@ -175,14 +378,32 @@ def contrastive_infonce_loss(
     concept_ids: list[str],
     temperature: float = 0.05,
     hard_neg_weight: float = 1.5,
+    *,
+    hard_neg_concept_ids: list[str] | None = None,
+    hard_neg_owner_idx: list[int] | None = None,
+    hard_neg_is_confusable: list[bool] | None = None,
+    loss_mode: str = "standard",
+    confusable_margin: float = 0.0,
+    sibling_margin: float = 0.0,
+    positive_margin: float = 0.0,
 ) -> torch.Tensor:
-    """In-batch + explicit hard-negative InfoNCE loss.
+    """In-batch + explicit hard-negative InfoNCE / Confusable-Aware Margin (CAM) loss.
 
-    Masks false negatives when two items in the same batch share `concept_id`.
+    - ``standard``: legacy v1-v3 InfoNCE behavior (masks duplicate in-batch positives).
+    - ``cam`` / ``gp_cra``:
+        1) Masks false hard negatives when ``hard_neg_concept_ids[k] == concept_ids[i]``.
+        2) Applies ``hard_neg_weight`` and additive cosine margins (``confusable_margin`` /
+           ``sibling_margin``) strictly to query ``i``'s *own* hard negatives
+           (``hard_neg_owner_idx[k] == i``), rather than globally across the batch.
     """
     bsz = q_emb.size(0)
     # (B, B) similarity against in-batch positives
-    sim_pos = torch.matmul(q_emb, p_emb.T) / temperature
+    sim_pos = torch.matmul(q_emb, p_emb.T)
+    if loss_mode != "standard" and positive_margin > 0.0:
+        diag_idx = torch.arange(bsz, device=q_emb.device)
+        sim_pos = sim_pos.clone()
+        sim_pos[diag_idx, diag_idx] = sim_pos[diag_idx, diag_idx] - positive_margin
+    sim_pos = sim_pos / temperature
 
     # Mask off-diagonal entries that actually refer to the same concept_id
     for i in range(bsz):
@@ -191,13 +412,204 @@ def contrastive_infonce_loss(
                 sim_pos[i, j] = -1e4
 
     if n_emb is not None and n_emb.size(0) > 0:
-        sim_neg = (torch.matmul(q_emb, n_emb.T) / temperature) + math.log(max(hard_neg_weight, 1e-6))
+        n_count = n_emb.size(0)
+        sim_neg_raw = torch.matmul(q_emb, n_emb.T)
+        if loss_mode == "standard":
+            sim_neg = (sim_neg_raw / temperature) + math.log(max(hard_neg_weight, 1e-6))
+        else:
+            sim_neg = sim_neg_raw / temperature
+            log_w = math.log(max(hard_neg_weight, 1e-6))
+            owners = hard_neg_owner_idx or []
+            hn_cids = hard_neg_concept_ids or []
+            hn_conf = hard_neg_is_confusable or []
+
+            margin_add = torch.zeros_like(sim_neg)
+            fn_mask = torch.zeros((bsz, n_count), dtype=torch.bool, device=q_emb.device)
+            for k in range(n_count):
+                owner_i = owners[k] if k < len(owners) else -1
+                if 0 <= owner_i < bsz:
+                    is_conf = hn_conf[k] if k < len(hn_conf) else False
+                    m = confusable_margin if is_conf else sibling_margin
+                    margin_add[owner_i, k] = (m / temperature) + log_w
+                hn_cid = hn_cids[k] if k < len(hn_cids) else ""
+                if hn_cid:
+                    for i in range(bsz):
+                        if concept_ids[i] == hn_cid:
+                            fn_mask[i, k] = True
+            sim_neg = sim_neg + margin_add
+            if fn_mask.any():
+                sim_neg = sim_neg.masked_fill(fn_mask, -1e4)
         logits = torch.cat([sim_pos, sim_neg], dim=1)
     else:
         logits = sim_pos
 
     labels = torch.arange(bsz, device=q_emb.device)
     return F.cross_entropy(logits, labels)
+
+
+def geometry_preservation_loss(
+    p_emb: torch.Tensor,
+    p_base_emb: torch.Tensor,
+    concept_ids: list[str],
+    *,
+    anchor_weight: float = 0.25,
+    rel_weight: float = 0.25,
+    geo_temperature: float = 0.10,
+) -> tuple[torch.Tensor, dict[str, float]]:
+    """Anchor-preserving + pairwise relational topology KL regularization on canonical passages."""
+    p_base = p_base_emb.to(device=p_emb.device, dtype=p_emb.dtype)
+    anchor_loss = (1.0 - (p_emb * p_base).sum(dim=-1)).mean()
+
+    # Deduplicate concepts within batch for inter-concept topology KL
+    seen_cids: set[str] = set()
+    uniq_idx: list[int] = []
+    for idx, cid in enumerate(concept_ids):
+        if cid not in seen_cids:
+            seen_cids.add(cid)
+            uniq_idx.append(idx)
+
+    if len(uniq_idx) >= 3 and rel_weight > 0.0:
+        idx_t = torch.tensor(uniq_idx, device=p_emb.device, dtype=torch.long)
+        p_cur_u = p_emb.index_select(0, idx_t)
+        p_base_u = p_base.index_select(0, idx_t)
+        m = len(uniq_idx)
+        eye = torch.eye(m, dtype=torch.bool, device=p_emb.device)
+        sim_base = (torch.matmul(p_base_u, p_base_u.T) / geo_temperature).masked_fill(eye, -1e4)
+        sim_cur = (torch.matmul(p_cur_u, p_cur_u.T) / geo_temperature).masked_fill(eye, -1e4)
+        target_prob = F.softmax(sim_base, dim=-1)
+        pred_log_prob = F.log_softmax(sim_cur, dim=-1)
+        rel_loss = F.kl_div(pred_log_prob, target_prob, reduction="batchmean")
+    else:
+        rel_loss = p_emb.new_tensor(0.0)
+
+    total = anchor_weight * anchor_loss + rel_weight * rel_loss
+    return total, {
+        "anchor_drift": float(anchor_loss.detach().item()),
+        "rel_kl": float(rel_loss.detach().item()),
+    }
+
+
+def listwise_distillation_loss(
+    q_emb: torch.Tensor,
+    cand_embs: torch.Tensor,
+    teacher_scores: torch.Tensor,
+    cand_mask: torch.Tensor,
+    pos_slot_idx: torch.Tensor,
+    *,
+    teacher_temp: float = 1.0,
+    student_temp: float = 0.05,
+    kl_weight: float = 1.0,
+    margin_mse_weight: float = 0.5,
+    margin_scale: float = 0.15,
+) -> tuple[torch.Tensor, dict[str, float]]:
+    """ListNet KL + Margin-MSE distillation over per-query teacher candidate rankings."""
+    bsz, m = teacher_scores.shape
+    s_sim = torch.einsum("bd,bmd->bm", q_emb, cand_embs)
+    c_mask = cand_mask.to(device=s_sim.device)
+    valid_row_mask = c_mask.sum(dim=-1) >= 2
+    if not bool(valid_row_mask.any().item()):
+        zero = q_emb.new_tensor(0.0)
+        return zero, {"distill_kl": 0.0, "distill_margin_mse": 0.0}
+
+    t_scores = teacher_scores.to(device=s_sim.device, dtype=s_sim.dtype)
+    p_slot = pos_slot_idx.to(device=s_sim.device)
+
+    # 1. ListNet KL over valid candidates
+    t_masked = t_scores.masked_fill(~c_mask, -1e4)
+    s_masked = s_sim.masked_fill(~c_mask, -1e4)
+    p_teacher = F.softmax(t_masked / max(teacher_temp, 1e-4), dim=-1)
+    log_p_student = F.log_softmax(s_masked / max(student_temp, 1e-4), dim=-1)
+    kl_per_row = F.kl_div(log_p_student, p_teacher, reduction="none").sum(dim=-1)
+    kl_loss = (kl_per_row[valid_row_mask].mean()) * (teacher_temp ** 2)
+
+    # 2. Margin-MSE aligning positive-vs-negative similarity margins with teacher score gaps
+    has_pos_row = valid_row_mask & (p_slot >= 0) & (p_slot < m)
+    if margin_mse_weight > 0.0 and bool(has_pos_row.any().item()):
+        safe_slot = p_slot.clamp(min=0, max=m - 1)
+        row_arange = torch.arange(bsz, device=s_sim.device)
+        s_pos = s_sim[row_arange, safe_slot].unsqueeze(1)
+        t_pos = t_scores[row_arange, safe_slot].unsqueeze(1)
+        slot_arange = torch.arange(m, device=s_sim.device).unsqueeze(0)
+        neg_mask = c_mask & (slot_arange != safe_slot.unsqueeze(1)) & has_pos_row.unsqueeze(1)
+        if bool(neg_mask.any().item()):
+            student_margin = s_pos - s_sim
+            teacher_margin = margin_scale * (t_pos - t_scores)
+            sq_err = ((student_margin - teacher_margin) ** 2) * neg_mask.type_as(s_sim)
+            margin_mse = sq_err.sum() / neg_mask.sum().clamp(min=1)
+        else:
+            margin_mse = q_emb.new_tensor(0.0)
+    else:
+        margin_mse = q_emb.new_tensor(0.0)
+
+    total = kl_weight * kl_loss + margin_mse_weight * margin_mse
+    return total, {
+        "distill_kl": float(kl_loss.detach().item()),
+        "distill_margin_mse": float(margin_mse.detach().item()),
+    }
+
+
+@torch.no_grad()
+def precompute_base_passage_embeddings(
+    base_model: nn.Module,
+    tokenizer: Any,
+    datasets: list[ContrastiveTripletDataset],
+    device: torch.device,
+    *,
+    max_seq_length: int = 192,
+    batch_size: int = 32,
+    amp_dtype: torch.dtype | None = None,
+    pooling: str = "mean",
+    include_hard_negatives: bool = False,
+) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
+    """Precompute frozen base embeddings for unique concept passages before LoRA updates.
+
+    Returns ``(by_concept_id, by_text)`` stored on CPU float32 (~5 MB for 300 concepts).
+    """
+    cid_to_text: dict[str, str] = {}
+    extra_texts: dict[str, str] = {}
+    for ds in datasets:
+        if ds is None:
+            continue
+        for idx in range(len(ds)):
+            item = ds[idx]
+            cid = item["concept_id"]
+            if cid not in cid_to_text:
+                cid_to_text[cid] = item["positive"]
+            if include_hard_negatives:
+                for text, nid in zip(item["hard_negatives"], item["hard_negative_ids"]):
+                    if nid and nid not in cid_to_text:
+                        cid_to_text[nid] = text
+                    if text not in extra_texts:
+                        extra_texts[text] = text
+
+    unique_texts: list[str] = []
+    seen_t: set[str] = set()
+    for text in list(cid_to_text.values()) + list(extra_texts.values()):
+        if text not in seen_t:
+            seen_t.add(text)
+            unique_texts.append(text)
+
+    base_model.eval()
+    text_to_emb: dict[str, torch.Tensor] = {}
+    for i in range(0, len(unique_texts), batch_size):
+        chunk = unique_texts[i : i + batch_size]
+        tok = tokenizer(
+            chunk,
+            padding=True,
+            truncation=True,
+            max_length=max_seq_length,
+            return_tensors="pt",
+        )
+        tok = {k: v.to(device) for k, v in tok.items()}
+        with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=amp_dtype is not None):
+            out = base_model(**tok)
+            emb = pool_and_normalize(out.last_hidden_state, tok["attention_mask"], pooling=pooling)
+        emb_cpu = emb.float().cpu()
+        for t, vec in zip(chunk, emb_cpu):
+            text_to_emb[t] = vec
+
+    by_cid = {cid: text_to_emb[text] for cid, text in cid_to_text.items()}
+    return by_cid, text_to_emb
 
 
 def _setup_distributed() -> tuple[int, int, int, bool]:
@@ -259,6 +671,15 @@ def evaluate_loss(
     temperature: float,
     amp_dtype: torch.dtype | None,
     pooling: str = "mean",
+    *,
+    hard_neg_weight: float = 1.5,
+    loss_mode: str = "standard",
+    passage_mode: str = "shared_lora",
+    base_by_cid: dict[str, torch.Tensor] | None = None,
+    base_by_text: dict[str, torch.Tensor] | None = None,
+    confusable_margin: float = 0.0,
+    sibling_margin: float = 0.0,
+    positive_margin: float = 0.0,
 ) -> float:
     model.eval()
     total_loss = 0.0
@@ -269,13 +690,38 @@ def evaluate_loss(
         n_tok = {k: v.to(device) for k, v in batch["n_tok"].items()} if batch["n_tok"] is not None else None
         with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=amp_dtype is not None):
             q_emb = pool_and_normalize(model(**q_tok).last_hidden_state, q_tok["attention_mask"], pooling=pooling)
-            p_emb = pool_and_normalize(model(**p_tok).last_hidden_state, p_tok["attention_mask"], pooling=pooling)
-            n_emb = (
-                pool_and_normalize(model(**n_tok).last_hidden_state, n_tok["attention_mask"], pooling=pooling)
-                if n_tok is not None
-                else None
+            if passage_mode == "frozen_base" and base_by_cid is not None:
+                p_emb = torch.stack([base_by_cid[cid] for cid in batch["concept_ids"]]).to(
+                    device=q_emb.device, dtype=q_emb.dtype
+                )
+                if batch["hard_neg_texts"] and base_by_text is not None:
+                    n_emb = torch.stack([base_by_text[t] for t in batch["hard_neg_texts"]]).to(
+                        device=q_emb.device, dtype=q_emb.dtype
+                    )
+                else:
+                    n_emb = None
+            else:
+                p_emb = pool_and_normalize(model(**p_tok).last_hidden_state, p_tok["attention_mask"], pooling=pooling)
+                n_emb = (
+                    pool_and_normalize(model(**n_tok).last_hidden_state, n_tok["attention_mask"], pooling=pooling)
+                    if n_tok is not None
+                    else None
+                )
+            loss = contrastive_infonce_loss(
+                q_emb,
+                p_emb,
+                n_emb,
+                batch["concept_ids"],
+                temperature=temperature,
+                hard_neg_weight=hard_neg_weight,
+                hard_neg_concept_ids=batch.get("hard_neg_concept_ids"),
+                hard_neg_owner_idx=batch.get("hard_neg_owner_idx"),
+                hard_neg_is_confusable=batch.get("hard_neg_is_confusable"),
+                loss_mode=loss_mode,
+                confusable_margin=confusable_margin,
+                sibling_margin=sibling_margin,
+                positive_margin=positive_margin,
             )
-            loss = contrastive_infonce_loss(q_emb, p_emb, n_emb, batch["concept_ids"], temperature=temperature)
         total_loss += float(loss.item())
         n_batches += 1
     model.train()
@@ -284,7 +730,13 @@ def evaluate_loss(
 
 def resolve_path(value: str, base_dir: Path) -> Path:
     p = Path(os.path.expandvars(value)).expanduser()
-    return p if p.is_absolute() else (base_dir / p).resolve()
+    if p.is_absolute():
+        return p
+    cand = (base_dir / p).resolve()
+    if cand.exists():
+        return cand
+    repo_cand = (repo_root() / p).resolve()
+    return repo_cand if repo_cand.exists() else cand
 
 
 def run_training(config_path: str | Path, output_root: str | Path | None = None, device_override: str | None = None) -> dict[str, Any]:
@@ -328,6 +780,30 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
     temperature = float(train_cfg.get("temperature", 0.05))
     hard_neg_weight = float(train_cfg.get("hard_neg_weight", 1.5))
     num_hard_neg = int(train_cfg.get("num_hard_negatives", 1))
+    loss_mode = str(train_cfg.get("loss_mode", "standard")).lower()
+    passage_mode = str(train_cfg.get("passage_mode", "shared_lora")).lower()
+    if loss_mode not in {"standard", "cam", "gp_cra"}:
+        raise ValueError(f"Unsupported loss_mode: {loss_mode!r}")
+    if passage_mode not in {"shared_lora", "frozen_base"}:
+        raise ValueError(f"Unsupported passage_mode: {passage_mode!r}")
+    confusable_margin = float(train_cfg.get("confusable_margin", 0.06 if loss_mode != "standard" else 0.0))
+    sibling_margin = float(train_cfg.get("sibling_margin", 0.02 if loss_mode != "standard" else 0.0))
+    positive_margin = float(train_cfg.get("positive_margin", 0.0))
+    geo_anchor_weight = float(train_cfg.get("geo_anchor_weight", 0.25 if loss_mode == "gp_cra" else 0.0))
+    geo_rel_weight = float(train_cfg.get("geo_rel_weight", 0.25 if loss_mode == "gp_cra" else 0.0))
+    geo_temperature = float(train_cfg.get("geo_temperature", 0.10))
+    concepts_dir_cfg = train_cfg.get("concepts_dir") or data_cfg.get("concepts_dir")
+    teacher_scores_cfg = data_cfg.get("teacher_scores_file") or train_cfg.get("teacher_scores_file")
+    matryoshka_dims_cfg = train_cfg.get("matryoshka_dims")
+    matryoshka_weights_cfg = train_cfg.get("matryoshka_weights")
+    distill_top_m = int(train_cfg.get("distill_top_m", 16))
+    cam_weight = float(train_cfg.get("cam_weight", 1.0))
+    distill_weight = float(train_cfg.get("distill_weight", 1.0 if teacher_scores_cfg else 0.0))
+    distill_kl_weight = float(train_cfg.get("distill_kl_weight", 1.0))
+    distill_margin_mse_weight = float(train_cfg.get("distill_margin_mse_weight", 0.5))
+    distill_teacher_temp = float(train_cfg.get("distill_teacher_temp", 1.0))
+    distill_student_temp = float(train_cfg.get("distill_student_temp", temperature))
+    distill_margin_scale = float(train_cfg.get("distill_margin_scale", 0.15))
     save_steps = int(train_cfg.get("save_steps", 50))
     logging_steps = int(train_cfg.get("logging_steps", 10))
     use_bf16 = bool(train_cfg.get("bf16", True)) and device.type == "cuda" and torch.cuda.is_bf16_supported()
@@ -366,6 +842,78 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
         if hasattr(base_model, "enable_input_require_grads"):
             base_model.enable_input_require_grads()
 
+    confusable_adj: dict[str, set[str]] = {}
+    concept_passage_map: dict[str, str] = {}
+    if concepts_dir_cfg:
+        concepts_path = resolve_path(str(concepts_dir_cfg), cfg_dir)
+        if concepts_path.is_dir():
+            loaded_concepts = load_concepts(concepts_path)
+            _, confusable_adj = build_concept_graph(loaded_concepts)
+            for c in loaded_concepts:
+                concept_passage_map[str(c["concept_id"])] = format_passage_for_model(c, family=family)
+
+    teacher_by_idx: dict[int, dict[str, Any]] = {}
+    teacher_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+    if teacher_scores_cfg:
+        ts_path = resolve_path(str(teacher_scores_cfg), cfg_dir)
+        if not ts_path.is_file():
+            raise FileNotFoundError(f"Teacher score cache not found: {ts_path}")
+        teacher_by_idx, teacher_by_key = load_teacher_score_cache(ts_path)
+        if is_main:
+            print(f"[devlex-train] loaded {len(teacher_by_idx)} teacher soft-ranking rows from {ts_path}")
+
+    train_ds = ContrastiveTripletDataset(
+        train_file,
+        num_hard_negatives=num_hard_neg,
+        family=family,
+        confusable_adj=confusable_adj,
+        teacher_cache_by_idx=teacher_by_idx,
+        teacher_cache_by_key=teacher_by_key,
+        distill_top_m=distill_top_m,
+    )
+    for idx in range(len(train_ds)):
+        item = train_ds[idx]
+        concept_passage_map[item["concept_id"]] = item["positive"]
+    val_ds = (
+        ContrastiveTripletDataset(
+            val_file,
+            num_hard_negatives=num_hard_neg,
+            family=family,
+            confusable_adj=confusable_adj,
+        )
+        if val_file and val_file.is_file()
+        else None
+    )
+
+    need_base_bank = (loss_mode == "gp_cra" and (geo_anchor_weight > 0.0 or geo_rel_weight > 0.0)) or (
+        passage_mode == "frozen_base"
+    )
+    base_by_cid: dict[str, torch.Tensor] | None = None
+    base_by_text: dict[str, torch.Tensor] | None = None
+    if need_base_bank:
+        base_model.to(device)
+        if is_main:
+            print(
+                f"[devlex-train] precomputing frozen base passage bank "
+                f"(loss_mode={loss_mode}, passage_mode={passage_mode})..."
+            )
+        base_by_cid, base_by_text = precompute_base_passage_embeddings(
+            base_model,
+            tokenizer,
+            [ds for ds in (train_ds, val_ds) if ds is not None],
+            device,
+            max_seq_length=max_seq_length,
+            batch_size=eval_batch_size,
+            amp_dtype=amp_dtype,
+            pooling=pooling,
+            include_hard_negatives=(passage_mode == "frozen_base"),
+        )
+        if is_main:
+            print(
+                f"[devlex-train] cached {len(base_by_cid)} concept base anchors "
+                f"({len(base_by_text)} unique passage texts)"
+            )
+
     resume_ckpt = train_cfg.get("resume_from_checkpoint")
     if resume_ckpt:
         resume_path = resolve_path(str(resume_ckpt), exp_root)
@@ -390,20 +938,14 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
     if is_main:
         print(
             f"[devlex-train] LoRA trainable params: {trainable_params:,} / {total_params:,} "
-            f"({100.0 * trainable_params / total_params:.2f}%)"
+            f"({100.0 * trainable_params / total_params:.2f}%) | loss_mode={loss_mode} | passage_mode={passage_mode}"
         )
 
     model.to(device)
     if is_dist:
         model = DDP(model, device_ids=[local_rank] if device.type == "cuda" else None)
 
-    train_ds = ContrastiveTripletDataset(train_file, num_hard_negatives=num_hard_neg, family=family)
-    val_ds = (
-        ContrastiveTripletDataset(val_file, num_hard_negatives=num_hard_neg, family=family)
-        if val_file and val_file.is_file()
-        else None
-    )
-    collate = make_collate_fn(tokenizer, max_seq_length)
+    collate = make_collate_fn(tokenizer, max_seq_length, concept_passage_map=concept_passage_map)
 
     train_sampler = DistributedSampler(train_ds, num_replicas=world_size, rank=rank, shuffle=True) if is_dist else None
     train_loader = DataLoader(
@@ -441,8 +983,18 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
         if ts_file.is_file():
             global_step = int(json.loads(ts_file.read_text(encoding="utf-8")).get("global_step", 0))
 
+    eval_kwargs = dict(
+        hard_neg_weight=hard_neg_weight,
+        loss_mode=loss_mode,
+        passage_mode=passage_mode,
+        base_by_cid=base_by_cid,
+        base_by_text=base_by_text,
+        confusable_margin=confusable_margin,
+        sibling_margin=sibling_margin,
+        positive_margin=positive_margin,
+    )
     init_val_loss = (
-        evaluate_loss(model, val_loader, device, temperature, amp_dtype, pooling=pooling)
+        evaluate_loss(model, val_loader, device, temperature, amp_dtype, pooling=pooling, **eval_kwargs)
         if (val_loader and is_main)
         else None
     )
@@ -454,6 +1006,10 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
     optimizer.zero_grad(set_to_none=True)
     loss_history: list[dict[str, float]] = []
     running_loss = 0.0
+    running_anchor_drift = 0.0
+    running_rel_kl = 0.0
+    running_distill_kl = 0.0
+    running_distill_mse = 0.0
     micro = 0
     epoch_idx = 0
 
@@ -465,23 +1021,137 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
             q_tok = {k: v.to(device) for k, v in batch["q_tok"].items()}
             p_tok = {k: v.to(device) for k, v in batch["p_tok"].items()}
             n_tok = {k: v.to(device) for k, v in batch["n_tok"].items()} if batch["n_tok"] is not None else None
+            distill_info = batch.get("distill")
 
             with torch.amp.autocast(device_type=device.type, dtype=amp_dtype, enabled=amp_dtype is not None):
                 q_emb = pool_and_normalize(model(**q_tok).last_hidden_state, q_tok["attention_mask"], pooling=pooling)
-                p_emb = pool_and_normalize(model(**p_tok).last_hidden_state, p_tok["attention_mask"], pooling=pooling)
-                n_emb = (
-                    pool_and_normalize(model(**n_tok).last_hidden_state, n_tok["attention_mask"], pooling=pooling)
-                    if n_tok is not None
+
+                u_emb = None
+                u_cid_to_idx: dict[str, int] = {}
+                if distill_info is not None and distill_weight > 0.0:
+                    u_tok = {k: v.to(device) for k, v in distill_info["unique_tok"].items()}
+                    u_emb = pool_and_normalize(
+                        model(**u_tok).last_hidden_state,
+                        u_tok["attention_mask"],
+                        pooling=pooling,
+                    )
+                    u_cid_to_idx = {cid_u: i_u for i_u, cid_u in enumerate(distill_info["unique_cids"])}
+
+                if passage_mode == "frozen_base" and base_by_cid is not None:
+                    p_emb = torch.stack([base_by_cid[cid] for cid in batch["concept_ids"]]).to(
+                        device=q_emb.device, dtype=q_emb.dtype
+                    )
+                    if batch["hard_neg_texts"] and base_by_text is not None:
+                        n_emb = torch.stack([base_by_text[t] for t in batch["hard_neg_texts"]]).to(
+                            device=q_emb.device, dtype=q_emb.dtype
+                        )
+                    else:
+                        n_emb = None
+                else:
+                    if u_emb is not None and all(cid in u_cid_to_idx for cid in batch["concept_ids"]):
+                        p_idx = torch.tensor(
+                            [u_cid_to_idx[cid] for cid in batch["concept_ids"]],
+                            device=u_emb.device,
+                            dtype=torch.long,
+                        )
+                        p_emb = u_emb.index_select(0, p_idx)
+                    else:
+                        p_emb = pool_and_normalize(
+                            model(**p_tok).last_hidden_state,
+                            p_tok["attention_mask"],
+                            pooling=pooling,
+                        )
+                    hn_cids_b = batch.get("hard_neg_concept_ids") or []
+                    if (
+                        u_emb is not None
+                        and hn_cids_b
+                        and all(nid and nid in u_cid_to_idx for nid in hn_cids_b)
+                    ):
+                        n_idx = torch.tensor(
+                            [u_cid_to_idx[nid] for nid in hn_cids_b],
+                            device=u_emb.device,
+                            dtype=torch.long,
+                        )
+                        n_emb = u_emb.index_select(0, n_idx)
+                    elif n_tok is not None:
+                        n_emb = pool_and_normalize(
+                            model(**n_tok).last_hidden_state,
+                            n_tok["attention_mask"],
+                            pooling=pooling,
+                        )
+                    else:
+                        n_emb = None
+
+                mrl_specs = resolve_mrl_specs(
+                    int(q_emb.size(-1)),
+                    matryoshka_dims_cfg,
+                    matryoshka_weights_cfg,
+                )
+                loss = q_emb.new_tensor(0.0)
+                distill_stats_acc = {"distill_kl": 0.0, "distill_margin_mse": 0.0}
+                cand_idx_dev = (
+                    distill_info["cand_idx"].to(device)
+                    if (distill_info is not None and u_emb is not None and distill_weight > 0.0)
                     else None
                 )
-                loss = contrastive_infonce_loss(
-                    q_emb,
-                    p_emb,
-                    n_emb,
-                    batch["concept_ids"],
-                    temperature=temperature,
-                    hard_neg_weight=hard_neg_weight,
-                )
+                for mrl_dim, mrl_w in mrl_specs:
+                    q_d = slice_and_normalize(q_emb, mrl_dim)
+                    p_d = slice_and_normalize(p_emb, mrl_dim)
+                    n_d = slice_and_normalize(n_emb, mrl_dim) if n_emb is not None else None
+                    dim_loss = q_emb.new_tensor(0.0)
+                    if cam_weight > 0.0:
+                        dim_loss = dim_loss + cam_weight * contrastive_infonce_loss(
+                            q_d,
+                            p_d,
+                            n_d,
+                            batch["concept_ids"],
+                            temperature=temperature,
+                            hard_neg_weight=hard_neg_weight,
+                            hard_neg_concept_ids=batch.get("hard_neg_concept_ids"),
+                            hard_neg_owner_idx=batch.get("hard_neg_owner_idx"),
+                            hard_neg_is_confusable=batch.get("hard_neg_is_confusable"),
+                            loss_mode=loss_mode,
+                            confusable_margin=confusable_margin,
+                            sibling_margin=sibling_margin,
+                            positive_margin=positive_margin,
+                        )
+                    if cand_idx_dev is not None and u_emb is not None and distill_info is not None:
+                        u_d = slice_and_normalize(u_emb, mrl_dim)
+                        cand_embs_d = u_d[cand_idx_dev]
+                        kd_loss, kd_stats = listwise_distillation_loss(
+                            q_d,
+                            cand_embs_d,
+                            distill_info["teacher_scores"],
+                            distill_info["cand_mask"],
+                            distill_info["pos_slot_idx"],
+                            teacher_temp=distill_teacher_temp,
+                            student_temp=distill_student_temp,
+                            kl_weight=distill_kl_weight,
+                            margin_mse_weight=distill_margin_mse_weight,
+                            margin_scale=distill_margin_scale,
+                        )
+                        dim_loss = dim_loss + distill_weight * kd_loss
+                        distill_stats_acc["distill_kl"] += mrl_w * kd_stats["distill_kl"]
+                        distill_stats_acc["distill_margin_mse"] += mrl_w * kd_stats["distill_margin_mse"]
+                    loss = loss + mrl_w * dim_loss
+
+                geo_stats = {"anchor_drift": 0.0, "rel_kl": 0.0}
+                if (
+                    loss_mode == "gp_cra"
+                    and passage_mode == "shared_lora"
+                    and base_by_cid is not None
+                    and (geo_anchor_weight > 0.0 or geo_rel_weight > 0.0)
+                ):
+                    p_base = torch.stack([base_by_cid[cid] for cid in batch["concept_ids"]])
+                    geo_loss, geo_stats = geometry_preservation_loss(
+                        p_emb,
+                        p_base,
+                        batch["concept_ids"],
+                        anchor_weight=geo_anchor_weight,
+                        rel_weight=geo_rel_weight,
+                        geo_temperature=geo_temperature,
+                    )
+                    loss = loss + geo_loss
                 scaled_loss = loss / grad_accum
 
             if use_fp16:
@@ -490,6 +1160,10 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
                 scaled_loss.backward()
 
             running_loss += float(loss.item())
+            running_anchor_drift += geo_stats["anchor_drift"]
+            running_rel_kl += geo_stats["rel_kl"]
+            running_distill_kl += distill_stats_acc["distill_kl"]
+            running_distill_mse += distill_stats_acc["distill_margin_mse"]
             micro += 1
 
             if micro % grad_accum == 0:
@@ -506,15 +1180,41 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
                 global_step += 1
 
                 avg_step_loss = running_loss / grad_accum
+                avg_anchor_drift = running_anchor_drift / grad_accum
+                avg_rel_kl = running_rel_kl / grad_accum
+                avg_distill_kl = running_distill_kl / grad_accum
+                avg_distill_mse = running_distill_mse / grad_accum
                 running_loss = 0.0
+                running_anchor_drift = 0.0
+                running_rel_kl = 0.0
+                running_distill_kl = 0.0
+                running_distill_mse = 0.0
                 if is_main and (global_step % logging_steps == 0 or global_step == 1 or global_step == total_steps):
                     cur_lr = scheduler.get_last_lr()[0]
-                    loss_history.append({"step": global_step, "loss": round(avg_step_loss, 6), "lr": cur_lr})
-                    print(f"[devlex-train] step={global_step}/{total_steps} loss={avg_step_loss:.4f} lr={cur_lr:.2e}")
+                    entry: dict[str, float] = {
+                        "step": global_step,
+                        "loss": round(avg_step_loss, 6),
+                        "lr": cur_lr,
+                    }
+                    extra_parts: list[str] = []
+                    if loss_mode == "gp_cra" and passage_mode == "shared_lora":
+                        entry["anchor_drift"] = round(avg_anchor_drift, 6)
+                        entry["rel_kl"] = round(avg_rel_kl, 6)
+                        extra_parts.append(f"anchor_drift={avg_anchor_drift:.4f} rel_kl={avg_rel_kl:.4f}")
+                    if teacher_scores_cfg and distill_weight > 0.0:
+                        entry["distill_kl"] = round(avg_distill_kl, 6)
+                        entry["distill_margin_mse"] = round(avg_distill_mse, 6)
+                        extra_parts.append(f"kd_kl={avg_distill_kl:.4f} kd_mse={avg_distill_mse:.4f}")
+                    loss_history.append(entry)
+                    extra_msg = (" " + " ".join(extra_parts)) if extra_parts else ""
+                    print(
+                        f"[devlex-train] step={global_step}/{total_steps} loss={avg_step_loss:.4f}"
+                        f"{extra_msg} lr={cur_lr:.2e}"
+                    )
 
                 if is_main and save_steps > 0 and (global_step % save_steps == 0 or global_step == total_steps):
                     vloss = (
-                        evaluate_loss(model, val_loader, device, temperature, amp_dtype, pooling=pooling)
+                        evaluate_loss(model, val_loader, device, temperature, amp_dtype, pooling=pooling, **eval_kwargs)
                         if val_loader
                         else None
                     )
@@ -537,7 +1237,7 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
 
     elapsed = time.time() - t0
     final_val_loss = (
-        evaluate_loss(model, val_loader, device, temperature, amp_dtype, pooling=pooling)
+        evaluate_loss(model, val_loader, device, temperature, amp_dtype, pooling=pooling, **eval_kwargs)
         if (val_loader and is_main)
         else None
     )
@@ -552,6 +1252,15 @@ def run_training(config_path: str | Path, output_root: str | Path | None = None,
         summary = {
             "base_model": base_model_name,
             "peft_method": str(peft_cfg.get("method", "lora")),
+            "loss_mode": loss_mode,
+            "passage_mode": passage_mode,
+            "confusable_margin": confusable_margin,
+            "sibling_margin": sibling_margin,
+            "geo_anchor_weight": geo_anchor_weight,
+            "geo_rel_weight": geo_rel_weight,
+            "matryoshka_dims": list(matryoshka_dims_cfg) if matryoshka_dims_cfg else None,
+            "distill_weight": distill_weight,
+            "teacher_scores_file": str(teacher_scores_cfg) if teacher_scores_cfg else None,
             "lora_r": int(peft_cfg.get("r", 16)),
             "lora_alpha": int(peft_cfg.get("lora_alpha", 32)),
             "trainable_params": trainable_params,

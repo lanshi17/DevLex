@@ -5,7 +5,14 @@
   "candidates_with_slang": 2700,
   "candidates_missing_slang": 0,
   "slang_qwen4": 2340,
-  "slang_template_fallback": 360,
+  "slang_template_fallback": 0,
+  "slang_template_fallback_replaced_v4": 360,
+  "slang_deterministic_rule_v4": 360,
+  "cleaned_v4": true,
+  "cleaning_report": "data/concepts_v3_cleaning_report.json",
+  "deep_cleaned_v4": true,
+  "deep_cleaning_report": "data/concepts_v3_deep_cleaning_report.json",
+  "merged_entry_fixes": 23,
   "domains": {
     "ai_agent": {
       "total": 500,
@@ -24,8 +31,8 @@
       "with_chinese": 500,
       "with_slang": 500,
       "with_aliases": 500,
-      "with_related": 500,
-      "with_confusable": 500,
+      "with_related": 499,
+      "with_confusable": 496,
       "with_disambiguation": 500,
       "with_keywords": 500
     },
@@ -36,7 +43,7 @@
       "with_slang": 500,
       "with_aliases": 500,
       "with_related": 500,
-      "with_confusable": 500,
+      "with_confusable": 493,
       "with_disambiguation": 500,
       "with_keywords": 500
     },
@@ -46,8 +53,8 @@
       "with_chinese": 500,
       "with_slang": 500,
       "with_aliases": 500,
-      "with_related": 500,
-      "with_confusable": 500,
+      "with_related": 499,
+      "with_confusable": 491,
       "with_disambiguation": 500,
       "with_keywords": 500
     },
@@ -58,7 +65,7 @@
       "with_slang": 500,
       "with_aliases": 500,
       "with_related": 500,
-      "with_confusable": 500,
+      "with_confusable": 499,
       "with_disambiguation": 500,
       "with_keywords": 500
     },

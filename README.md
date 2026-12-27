@@ -168,10 +168,15 @@ files are in `artifacts/eval/ai_vague_300/`; the stress-test queries are in
   - `chinese_term`: 3000/3000 nonempty (2,525 translated, 475 source/existing)
   - `aliases`, `slang`, `related_terms`, `confusable_terms`,
     `disambiguation`, `search_keywords`: 3000/3000 nonempty
-  - `slang`: 2,340 candidates generated with Qwen4-35B; 360 visual-design
-    candidates use a deterministic term-based fallback because the shared
-    Qwen4 server was interrupted
-  - Relations are embedding/lexical nearest-neighbour enrichments; aliases,
+  - `slang`: 2,340 candidates generated with Qwen4-35B; the 360 visual-design
+    fallback entries were replaced by the deterministic v4 visual slang set
+    (`python/devlex_ml/clean_v3_catalog.py`)
+  - v4 cleaning removed 220 Persian/non-CJK-Latin aliases, 261 invalid/duplicate
+    aliases, 95 duplicate/sentence-like keywords, applied curated translation
+    fixes (`Widow / Orphan → 孤行/寡行`, `Scale → 比例/尺度`), and kept only
+    same-domain, lexically plausible symmetric relations; report:
+    `data/concepts_v3_cleaning_report.json`
+  - Relations remain enrichment signals pending human review; aliases,
     keywords, and disambiguation are programmatic enrichments
   - Still requires human review before removing the `web_extracted_candidate`
     distinction; exact catalog size is 3,000 (>= 3,000 requirement, not less).
@@ -191,6 +196,99 @@ files are in `artifacts/eval/ai_vague_300/`; the stress-test queries are in
   val R@1 0.7901 → **0.9235**. Results are also under
   `lanshi/devlex-eval-results/v3/` and the adapter is in the Hugging Face
   collection (11 entries total).
+- **v4 research implementation and completed experiments:**
+  - `python/devlex_ml/train_encoder.py`: false hard-negative masking +
+    query-owned hard-negative margins (CAM), GP-CRA geometry preservation
+    (base anchor + relative topology KL), `passage_mode=frozen_base` query-only
+    LoRA ablation, and Matryoshka `ListKL + Margin-MSE` distillation.
+  - `python/devlex_ml/distill_teacher_scores.py`: offline 8B + Qwen3-Reranker
+    Top-M teacher soft-ranking cache builder (always includes gold + all hard
+    negatives; supports sharding).
+  - `python/devlex_ml/multi_concept.py`: ORCP orthogonal residual selection
+    with taxonomy graph modulation, MMR baseline, adaptive `1:1` / `1:N`
+    cardinality, and disambiguation warnings; wired into
+    `retriever.py` / `mcp_server.py` (`strategy=topk|mmr|residual`,
+    `intent_cardinality`, `primary_count`, `disambiguation_warnings`,
+    `residual_sim`, `graph_adjustment`).
+  - `python/devlex_ml/eval_encoder.py` / `eval_retriever.py`: Seen-300 vs
+    Unseen-2,700 split metrics with bootstrap CI, geometry drift diagnostics,
+    `--eval-dims 128,256,512,1024` MRL Pareto evaluation, `topk/mmr/residual`
+    comparison, and P50/P95 latency.
+  - `cluster/*_v4_*.yaml` + `cluster/devlex_v4_experiment_template.sbatch`:
+    E1 (CAM), E2a (`frozen_base`), E2b (GP-CRA), E4 (MRL-ListKD) configs for
+    `furong`, all awaiting explicit confirmation before `sbatch`.
+  - `python/devlex_ml/clean_v3_catalog.py`: reproducible v3 catalog cleaner;
+    `python/devlex_ml/multi_concept.py` has no trained-model dependency, so
+    ORCP can be exercised locally on existing vectors with
+    `--multi-concept-strategy residual`.
+  - `python/devlex_ml/eval_e3.py`: single-pass E3 comparison of
+    `topk / mmr / residual_no_graph / residual` with per-task metrics,
+    cardinality F1, selection latency, and ORCP parameter sweeps.
+  - `python/devlex_ml/build_devlex_real.py`: builds the `data/eval_v4/`
+    DevLex-Real silver seed + 500-query dual-annotation template, computes
+    Cohen's κ, and merges adjudicated annotations.
+  - `python/devlex_ml/export_onnx_mrl.py` + `onnx_encoder.py`:
+    exports Qwen3-Embedding-0.6B MRL-ListKD to ONNX FP32/INT8 with
+    verification manifest; `index_sqlite.py` / `retriever.py` support
+    ONNX-encoded quantized MRL embeddings (`concept_embeddings_mrl`) and
+    `--dense-dim` / `--onnx-model-dir` local retrieval.
+  - `python/devlex_ml/eval_llm_baseline.py` + `agent_ab_eval.py`:
+    strong-LLM Zero-shot/Few-shot/RAG baseline harness (recall, OOS /
+    hallucination rate, consistency, latency, cost) and blinded Coding-Agent
+    A/B aggregation (win rates, paired bootstrap deltas, turn reduction).
+  - `python/devlex_ml/upload_devlex_real_to_labelstudio.py`: uploads the
+    500-query DevLex-Real dual-annotation template to Label Studio; project 132
+    uploaded on `lab-frp:8080` (`data/eval_v4/labelstudio_upload_manifest.json`).
+  - `python/devlex_ml/import_devlex_real_annotations.py`: imports the completed
+    project-132 dual annotations, resolves annotator IDs to the DevLex catalog,
+    computes Cohen's κ / agreement, and writes `devlex_real_eval.jsonl` (326
+    in-taxonomy rows), `devlex_real_agreed.jsonl` (138 agreed rows),
+    `devlex_real_disagreements.jsonl`, and
+    `data/eval_v4/devlex_real_annotation_report.json`.
+  - `python/devlex_ml/build_v3_ext_catalog.py`: builds `data/concepts_v3_ext/`
+    (3,028 concepts = v3 3,000 + 28 high-frequency human-proposed concepts and
+    43 aliases) without modifying the reproducible v3 baseline.
+  - `docs/v4-evaluation-implementation-path.md`: sourced roadmap for strong-LLM
+    API baselines (Inspect AI / Promptfoo / lm-eval), real coding-agent tasks
+    (SWE-bench Verified/Multimodal, SWE-smith, Terminal-Bench, Design2Code), and
+    human/LLM blind evaluation (Label Studio, Arena-Hard-Auto, Bradley-Terry).
+
+### v4 experiment results summary (2026-12-27)
+
+完整实验报告见 [docs/v4-experiment-report.md](docs/v4-experiment-report.md)（含执行矩阵、全部表格、协议、局限与复现命令）。
+
+**15,000 AI vague 查询集（3,000 概念）主结果**
+
+| Model / 实验 | Base R@1 | FT R@1 | FT R@5 | FT NDCG@5 | Drift |
+|---|---:|---:|---:|---:|---:|
+| Nem8B E0 v3 adapter | 0.6331 | **0.7238** | **0.9311** | **0.8392** | — |
+| Nem8B E1 CAM | 0.6317 | 0.7122 | 0.9251 | 0.8306 | 0.4348 |
+| Nem8B E2a frozen_base | 0.6317 | 0.5845 | 0.8481 | 0.7287 | 0.3915 |
+| Nem8B E2b GP-CRA | 0.6317 | 0.6204 | 0.8781 | 0.7615 | **0.2236** |
+| Qwen0.6B CAM | 0.3324 | 0.5339 | 0.8060 | 0.6815 | 0.4183 |
+| Qwen0.6B CAM+ListKD (no MRL) | 0.3324 | **0.5843** | 0.8421 | 0.7259 | 0.2671 |
+| Qwen0.6B E4 GP-CRA+MRL-ListKD | 0.3321 | 0.5350 | 0.8156 | 0.6875 | 0.0697 |
+| Qwen0.6B CAM+MRL (no KD) | 0.3324 | 0.5459 | 0.8169 | 0.6930 | 0.3946 |
+| Qwen0.6B GP-CRA+ListKD (no MRL) | 0.3324 | 0.5463 | 0.8206 | 0.6957 | 0.0653 |
+
+Qwen MRL-ListKD 15k 维度扫描：128d `0.4482` / 256d `0.4839` / 512d `0.5255` / 1024d `0.5350`。GP-CRA 在 Nem8B/Qwen 上显著降低 geometry drift，但 15k 集上以 R@1 为代价。
+
+**E3 ORCP / MMR**
+
+- 7 个模型上 top-1 零损伤（R@1 完全一致）；ORCP 在 E0 Nem8B `multi-R@5 0.7819 → 0.7832` / NDCG@5 `0.8042 → 0.8053`，E2b Nem8B `0.7656 → 0.7688`，E4 `0.7950 → 0.7956`，收益有限。
+- 默认 `stop_ratio=0.58` 基数 F1 `0.13–0.14`；Qwen sweep `stop_ratio=0.35` 提升至 `0.5016`；延迟 topk p50 `~0.20ms` vs ORCP/MMR `~4.1–4.4ms`。
+
+**DevLex-Real 人类双标与真实查询评测（326 in-taxonomy 查询 × 3,028 `v3_ext` 概念）**
+
+- 500 题 × 2 标注 = 1,000 条；v3_ext 新增 28 条高频概念 + 43 条别名（3,000 → 3,028），映射覆盖率 `27.49% → 45.14%`；in-taxonomy 查询 `233 → 326`，agreed `103 → 138`。
+- 映射后全体双标 κ_exact `0.5218` / per-concept κ `0.6524` / Jaccard `0.6813`；双方均有映射（n=217）κ_exact `0.6297` / Jaccard `0.7680`。原始归一化标签 κ_exact `0.2534`。
+- DevLex-Real 评测：Nem8B E0 v3 R@1 `0.6779` 最高；Qwen0.6B 上 GP-CRA R@1 `0.6595` 最高（base `0.6166`），E4 MRL-ListKD 1024d `0.6350`、256d `0.6288`；真实查询 Seen/Unseen R@1 约 `0.70–0.82` / `0.37–0.51`。完整 11 个适配器表见实验报告。
+
+**端侧 ONNX INT8 / MRL**
+
+- `model_int8.onnx` ~571 MiB 自包含；INT8 vs FP32 cosine mean `0.8197` / min `0.7767`；CPU p50 `25.99ms` vs `58.29ms`；SQLite `artifacts/devlex_onnx_qwen06_mrl.sqlite` ~36 MB；300 概念 dense R@1 `0.9806`。
+
+**仍待执行**：真实强 LLM API baseline（需 API endpoint/key）、Coding Agent 真实任务 A/B 与盲评（任务集/沙箱）、DevLex-Real 尾部 174 条 out-of-taxonomy 与 79 条冲突仲裁。
 
 The v1 results below were measured before the v2 catalog/dataset expansion
 and should not be treated as scores on the 720-query benchmark. Hybrid retrieval can be evaluated end-to-end on the same benchmark (dense +

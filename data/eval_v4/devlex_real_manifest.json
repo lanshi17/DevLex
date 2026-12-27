@@ -1,0 +1,41 @@
+{
+  "dataset": "DevLex-Real",
+  "status": "human_dual_annotated_remapped_to_v3_ext",
+  "source": "Stack Overflow public question titles (CC BY-SA)",
+  "cross_family_reference": "data/external/ai_vague_queries_300_qwen3_4b.jsonl",
+  "cross_family_set": {
+    "train_family_generator": "Qwen4-35B-A3B (same-family training/eval)",
+    "cross_family_generator": "Qwen3-4B",
+    "queries": 1500,
+    "catalog": "data/concepts (verified 300)"
+  },
+  "seed_queries": 343,
+  "template_queries": 500,
+  "target_template_queries": 500,
+  "seed_label_status": "silver_seed",
+  "domains": {
+    "software_engineering": 232,
+    "visual_design": 9,
+    "frontend_architecture": 9,
+    "ui_ux": 50,
+    "community_slang": 3,
+    "ai_agent": 40
+  },
+  "licenses": {
+    "CC BY-SA 3.0": 122,
+    "CC BY-SA 4.0": 206,
+    "CC BY-SA 2.5": 15
+  },
+  "requires_human_dual_annotation": false,
+  "human_annotation": {
+    "labelstudio_project_id": 132,
+    "annotations": 1000,
+    "annotated_queries": 500,
+    "in_taxonomy_queries": 326,
+    "agreed_queries": 138,
+    "catalog_profile": "v3_ext",
+    "catalog_size": 3028,
+    "report": "data/eval_v4/devlex_real_annotation_report.json",
+    "eval_split": "data/eval_v4/devlex_real_eval.jsonl"
+  }
+}

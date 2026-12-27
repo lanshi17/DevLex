@@ -1,0 +1,98 @@
+{
+  "total_concepts": 3000,
+  "translation_fixes": {
+    "fe.advance_measure": {
+      "old": "字宽推进量",
+      "new": "字宽推进量"
+    },
+    "se.composition": {
+      "old": "构图/构成",
+      "new": "构图/构成"
+    },
+    "visual.widow_orphan": {
+      "old": "孤行/寡行",
+      "new": "孤行/寡行"
+    },
+    "visual.scale": {
+      "old": "比例/尺度",
+      "new": "比例/尺度"
+    },
+    "visual.swiss_grid_editorial_layout": {
+      "old": "瑞士电网编辑布局",
+      "new": "瑞士网格编辑排版"
+    },
+    "visual.editorial_fashion_layout": {
+      "old": "编辑时尚布局",
+      "new": "时尚编辑排版"
+    },
+    "visual.editorial_magazine_cover": {
+      "old": "编辑杂志封面",
+      "new": "杂志封面编辑排版"
+    }
+  },
+  "merged_entry_fixes": [
+    "se.bit_rate_r_also_bitrate_in_telecommunications_and_computing_the_",
+    "se.conditional_also_conditional_statement_conditional_expression_an",
+    "se.executable_also_executable_code_executable_file_executable_progr",
+    "se.instruction_cycle_also_fetchdecodeexecute_cycle_or_simply_fetch_",
+    "se.integrated_development_environment_ide_a_software_application_th",
+    "se.modem_portmanteau_of_modulator_demodulator_a_hardware_device_tha",
+    "se.round_off_error_also_rounding_error_the_difference_between_the_r",
+    "se.virtual_machine_vm_an_emulation_of_a_computer_system_virtual_mac",
+    "se.binary_search_algorithm_also_simply_binary_search_half_interval_",
+    "se.for_loop_also_for_loop_a_control_flow_statement_for_specifying_i",
+    "se.waveform_audio_file_format_also_wave_or_wav_due_to_its_filename_",
+    "se.closure_also_lexical_closure_or_function_closure_a_technique_for",
+    "se.quicksort_also_partition_exchange_sort_an_efficient_sorting_algo",
+    "se.computational_neuroscience_also_theoretical_neuroscience_or_math",
+    "se.merge_sort_also_mergesort_an_efficient_general_purpose_compariso",
+    "se.linear_search_also_sequential_search_a_method_for_finding_an_ele",
+    "se.internet_bot_also_web_robot_robot_or_simply_bot_a_software_appli",
+    "se.radix_also_base_in_digital_numeral_systems_the_number_of_unique_",
+    "se.computational_science_also_scientific_computing_and_scientific_c",
+    "se.domain_name_system_dns_a_hierarchical_and_decentralized_naming_s",
+    "se.computer_network_also_data_network_a_digital_telecommunications_",
+    "se.input_output_i_o_also_informally_io_or_io_the_communication_betw",
+    "se.cyberbullying_also_cyberharassment_or_online_bullying_a_form_of_"
+  ],
+  "definition_fixes": [
+    "se.composition"
+  ],
+  "aliases": {
+    "removed": 19,
+    "removed_by_reason": {
+      "sentence_like": 9,
+      "too_long": 10
+    }
+  },
+  "slang": {
+    "removed": 0,
+    "removed_by_reason": {}
+  },
+  "search_keywords": {
+    "removed": 0,
+    "removed_by_reason": {}
+  },
+  "template_fallback_slang_filled": 0,
+  "relations": {
+    "related_terms": {
+      "refs_before": 13787,
+      "unresolved_removed": 58,
+      "cross_domain_removed": 0,
+      "lower_similarity_removed": 0,
+      "selected_edges": 7428,
+      "truncated": 1078,
+      "refs_after": 13778
+    },
+    "confusable_terms": {
+      "refs_before": 8786,
+      "unresolved_removed": 38,
+      "cross_domain_removed": 0,
+      "lower_similarity_removed": 0,
+      "selected_edges": 4594,
+      "truncated": 414,
+      "refs_after": 8774
+    }
+  },
+  "dry_run": false
+}

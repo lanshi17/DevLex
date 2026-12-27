@@ -43,6 +43,7 @@ DEFAULT_ADAPTER_REPO = MODEL_TIERS[DEFAULT_MODEL_TIER]["adapter"]
 CATALOG_PROFILES: dict[str, str] = {
     "verified": "data/concepts",
     "v3": "data/concepts_v3",
+    "v3_ext": "data/concepts_v3_ext",
 }
 DEFAULT_CATALOG_PROFILE = "v3"
 DEFAULT_CONCEPTS_DIR = CATALOG_PROFILES[DEFAULT_CATALOG_PROFILE]
