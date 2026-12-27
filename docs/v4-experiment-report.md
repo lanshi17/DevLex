@@ -1,7 +1,7 @@
 # DevLex v4 实验报告摘要与结果汇总
 
-**日期**：2026-12-27  
-**范围**：v3 3,000 概念 / 15,000 AI vague 查询集上的 v4 方法实验；真实人类双标基准 DevLex-Real；v3_ext 词库扩展；ORCP/MMR 检索策略；ONNX INT8/MRL 端侧；强 LLM 与 Coding Agent 盲评工具链。  
+**日期**：2026-12-27
+**范围**：v3 3,000 概念 / 15,000 AI vague 查询集上的 v4 方法实验；真实人类双标基准 DevLex-Real；v3_ext 词库扩展；ORCP/MMR 检索策略；ONNX INT8/MRL 端侧；强 LLM 与 Coding Agent 盲评工具链。
 **相关文件**：[v4-research-plan.md](v4-research-plan.md) · [technical-report.md](technical-report.md) · [v4-evaluation-implementation-path.md](v4-evaluation-implementation-path.md) · [README.md](../README.md)
 
 ---
@@ -138,7 +138,7 @@ Base R@1 约 `0.3324`（部分前序评测 `0.3321`）。
 | Qwen0.6 GP-CRA+ListKD (no MRL) | 0.6166 | 0.6166 | 0.8405 | 0.6794 | 0.7095 | 0.4715 | 0.0650 |
 
 关键发现：
-- 真实查询上 **Nem8B E0 v3 仍最佳（R@1 0.6779）**，而 E1 CAM 略低（`0.6687`）；与 15k AI vague 集排序相比，CAM 在真实集上并未超过 v3。 
+- 真实查询上 **Nem8B E0 v3 仍最佳（R@1 0.6779）**，而 E1 CAM 略低（`0.6687`）；与 15k AI vague 集排序相比，CAM 在真实集上并未超过 v3。
 - Qwen0.6B 上 **E2b GP-CRA 最佳（`0.6595`）**，比 base（`0.6166`）+4.29pp，且 drift 仅 `0.0361`；与 15k 合成集上 GP-CRA 退化的现象相反，提示真实跨语域查询与合成模板查询存在分布差异。
 - 真实查询 Seen/Unseen 落差很大（Seen R@1 ≈ `0.70–0.82`，Unseen ≈ `0.37–0.51`），真实查询大量指向未见概念。
 - Qwen MRL：128d `0.5920` / 256d `0.6288` / 512d `0.6043` / 1024d `0.6350`；256d 几乎保住 1024d 的 99.0% R@1，适合端侧。

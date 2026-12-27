@@ -1,7 +1,7 @@
 # DevLex v4：强 LLM Baseline、Coding Agent 真实任务与盲评实现路径
 
-**日期**：2026-12-27  
-**范围**：方向 2（DevLex-Real / 去偏评测）与方向 4（强 LLM 对照、Coding Agent 下游实证）  
+**日期**：2026-12-27
+**范围**：方向 2（DevLex-Real / 去偏评测）与方向 4（强 LLM 对照、Coding Agent 下游实证）
 **依据**：公开文档与论文调研（见文末来源），结合现有 DevLex 代码与 `lab-frp:8080` Label Studio 平台。
 
 ---
@@ -23,9 +23,9 @@
 
 **备选/互补**：
 
-- **Promptfoo** — 声明式 YAML 配置，CLI/库/CI 集成，支持 OpenAI/Anthropic/Azure/Google/自定义 LLM API、缓存与并发；适合做 Prompt × Model 矩阵对比。  
+- **Promptfoo** — 声明式 YAML 配置，CLI/库/CI 集成，支持 OpenAI/Anthropic/Azure/Google/自定义 LLM API、缓存与并发；适合做 Prompt × Model 矩阵对比。
   <https://www.promptfoo.dev/docs/intro/> · <https://github.com/promptfoo/promptfoo>
-- **lm-evaluation-harness** — 若需与公开标准基准对齐（MMLU 等）或复用其 OpenAI-compatible API 后端与 SQLite response cache（`--use_cache`、`--log_samples`）。  
+- **lm-evaluation-harness** — 若需与公开标准基准对齐（MMLU 等）或复用其 OpenAI-compatible API 后端与 SQLite response cache（`--use_cache`、`--log_samples`）。
   <https://github.com/EleutherAI/lm-evaluation-harness/blob/main/docs/interface.md>
 
 ### 1.2 具体落地方案（DevLex）
@@ -118,13 +118,13 @@
 
 ### 3.1 方法论依据
 
-- **Chatbot Arena**：人工成对盲评 + 随机位置 + Elo/Bradley-Terry 排名；已被验证与专家评估一致。  
+- **Chatbot Arena**：人工成对盲评 + 随机位置 + Elo/Bradley-Terry 排名；已被验证与专家评估一致。
   <https://arxiv.org/abs/2403.04132>
-- **MT-Bench / LLM-as-a-Judge**：强 LLM 评审可与人类偏好达到 >80% 一致；需处理位置偏差、冗长偏差、自增强偏差。  
+- **MT-Bench / LLM-as-a-Judge**：强 LLM 评审可与人类偏好达到 >80% 一致；需处理位置偏差、冗长偏差、自增强偏差。
   <https://arxiv.org/abs/2306.05685>
-- **Arena-Hard-Auto**：自动化 LLM benchmark 与 LLM judge 流程，适合规模化自动盲评。  
+- **Arena-Hard-Auto**：自动化 LLM benchmark 与 LLM judge 流程，适合规模化自动盲评。
   <https://github.com/Arena-OSS/arena-hard-auto>
-- **Inspect AI Agents**：支持 ReAct/Deep Agent、SWE agents、MCP tools、sandbox、human agent、intervention，适合统一自动评分与人类盲评编排。  
+- **Inspect AI Agents**：支持 ReAct/Deep Agent、SWE agents、MCP tools、sandbox、human agent、intervention，适合统一自动评分与人类盲评编排。
   <https://inspect.aisi.org.uk/agents.html>
 
 ### 3.2 人工盲评路径（结合 lab-frp Label Studio）
